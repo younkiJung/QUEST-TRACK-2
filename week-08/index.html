@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실시간 채팅방</title>
+<title>끝말잇기 채팅방</title>
 <style>
   :root {
     --bg: #eef5fb;
@@ -59,7 +59,7 @@
   #code-input { text-transform: uppercase; letter-spacing: 3px; font-family: ui-monospace, Consolas, monospace; }
   .hint { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
 
-  .room { display: grid; grid-template-columns: 220px 1fr; gap: 12px; }
+  .room { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; }
   .room-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .room-head .code { font-size: 26px; letter-spacing: 4px; }
   .people ul { list-style: none; margin: 0; padding: 0; }
@@ -80,14 +80,37 @@
   #messages .empty { align-self: center; background: none; color: var(--sub); font-size: 14px; }
   @media (max-width: 640px) {
     .room { grid-template-columns: 1fr; }
-    #messages { height: 45vh; }
+    #messages { height: 40vh; }
   }
+  .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .side .card { margin-bottom: 0; }
+  .room > .card { margin-bottom: 0; align-self: start; }
+  .turn { text-align: center; padding: 8px 0 4px; }
+  .turn .label { font-size: 15px; color: var(--sub); }
+  .turn .who { font-size: 38px; font-weight: 800; line-height: 1.25; color: var(--main); }
+  .turn.mine .who { color: #b4470d; }
+  .turn .next { font-size: 18px; margin-top: 2px; }
+  .turn .next b { font-size: 26px; color: var(--ink); }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; padding: 10px 0 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
+  .chain li { background: var(--theirs); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 17px; font-weight: 600; }
+  .chain li small { font-weight: 400; color: var(--sub); font-size: 13px; margin-left: 4px; }
+  .chain li.last { background: var(--mine); border-color: var(--main); }
+  .chain .arrow { background: none; border: 0; padding: 0; color: var(--sub); font-weight: 400; }
+  .chain .empty { background: none; border: 0; font-weight: 400; font-size: 15px; color: var(--sub); }
+  .miss { background: #fff1dc; color: #7a3300; border: 2px solid #f0a040; border-radius: 12px; padding: 10px 12px; margin-top: 10px; text-align: center; }
+  .miss .big { font-size: 24px; font-weight: 800; }
+  .miss .why { font-size: 14px; }
+  .miss.flash { animation: shake .45s; }
+  @keyframes shake { 0%,100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .miss.flash { animation: none; } }
+  .game-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  @media (max-width: 640px) { .turn .who { font-size: 32px; } }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <h1>💬 실시간 채팅방</h1>
+  <h1>🔤 끝말잇기 채팅방</h1>
   <div id="status" class="status"><span class="dot"></span><span id="status-text">익명으로 로그인하는 중…</span></div>
   <div id="error" class="error" role="alert" hidden><p id="error-text"></p><button id="error-close" aria-label="오류 글 닫기">✕</button></div>
 
@@ -123,20 +146,34 @@
         <h2>③ 방에 있는 사람</h2>
         <ul id="people"></ul>
       </div>
+      <div class="side">
+      <div class="card game">
+        <h2>끝말잇기</h2>
+        <div id="turn" class="turn"></div>
+        <div id="miss" class="miss" role="status" hidden><div class="big" id="miss-big"></div><div class="why" id="miss-why"></div></div>
+        <ol id="chain" class="chain"></ol>
+        <div class="game-tools">
+          <button id="new-game" class="plain">새 게임 시작</button>
+          <button id="pass" class="plain" hidden>차례 넘기기</button>
+        </div>
+        <p class="hint">차례인 사람이 대화창에 보낸 말이 낱말로 쓰여요. 앞 낱말의 끝 글자로 시작하는, 띄어쓰기 없는 한글 낱말(2~10글자)을 보내요. 다른 사람은 그동안 그냥 대화해요.</p>
+      </div>
       <div class="card talk">
         <h2>④ 대화</h2>
         <ul id="messages" aria-live="polite"></ul>
         <form id="send-form" class="row" autocomplete="off">
-          <div class="grow"><label for="text-input">보낼 말 (200글자까지)</label><input id="text-input" maxlength="200" placeholder="말을 적고 Enter"></div>
+          <div class="grow"><label for="text-input">보낼 말 · 내 차례면 낱말</label><input id="text-input" maxlength="200" placeholder="말을 적고 Enter"></div>
           <button id="send" class="main" type="submit">보내기</button>
         </form>
+      </div>
       </div>
     </div>
   </section>
 </main>
 
 <script type="module">
-import { start, createRoom, joinRoom, rejoinRoom, leaveRoom, sendMessage, normalizeCode } from './chat.js';
+import { start, createRoom, joinRoom, rejoinRoom, leaveRoom, sendMessage, startGame, passTurn, normalizeCode } from './chat.js';
+import { lastLetter } from './wordchain.js';
 
 const $ = (id) => document.getElementById(id);
 let signedIn = false;
@@ -144,6 +181,7 @@ let everConnected = false;
 let inRoomCode = null;
 let lastView = null; // 서버에서 받은 마지막 방 모습
 let lastKey = null;
+let lastMissN = null; // 마지막으로 흔든 "다시!" 번호
 let opening = 0; // 주소가 빨리 바뀔 때 늦게 끝난 것은 무시하려고
 
 // ---------- 오류 글 ----------
@@ -177,6 +215,7 @@ function showRoom(code, name) {
   $('people').replaceChildren();
   $('messages').replaceChildren();
   lastKey = null;
+  lastMissN = null;
   drawRoom(lastView);
   $('text-input').focus();
 }
@@ -254,6 +293,79 @@ $('send-form').onsubmit = async (ev) => {
   finally { $('send').disabled = false; input.focus(); }
 };
 
+// ---------- 끝말잇기 단추 ----------
+$('new-game').onclick = async () => {
+  const g = lastView && lastView.game;
+  if (g && g.words.length && !confirm('지금 낱말 줄을 지우고 새 게임을 시작할까요? (내가 첫 차례가 돼요)')) return;
+  $('new-game').disabled = true;
+  try { await startGame(); clearError(); $('text-input').focus(); }
+  catch (e) { showError(e.message); }
+  finally { $('new-game').disabled = false; }
+};
+$('pass').onclick = async () => {
+  $('pass').disabled = true;
+  try { await passTurn(); clearError(); }
+  catch (e) { showError(e.message); }
+  finally { $('pass').disabled = false; }
+};
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function drawGame(g) {
+  const turn = $('turn');
+  const chain = $('chain');
+  $('pass').hidden = !(g && g.turn && !g.turnOnline);
+  if (!g || !g.turn) {
+    turn.className = 'turn';
+    turn.replaceChildren(el('div', 'label', '아직 게임이 없어요'), el('div', 'next', '"새 게임 시작"을 누르면 누른 사람이 첫 차례예요.'));
+    chain.replaceChildren();
+    $('miss').hidden = true;
+    $('new-game').textContent = '새 게임 시작';
+    return;
+  }
+  $('new-game').textContent = '새 게임';
+  // 다음 차례를 크게
+  turn.className = 'turn' + (g.myTurn ? ' mine' : '');
+  const who = el('div', 'who', g.myTurn ? '내 차례예요!' : `${g.turnName} 님 차례`);
+  const parts = [el('div', 'label', '다음 차례'), who];
+  const last = g.words[g.words.length - 1];
+  const next = el('div', 'next');
+  if (last) { next.append('"'); next.append(el('b', '', lastLetter(last.w))); next.append('"(으)로 시작하는 낱말'); }
+  else next.textContent = '첫 낱말은 아무 글자로나 시작해요';
+  parts.push(next);
+  if (!g.turnOnline) parts.push(el('div', 'label', `${g.turnName} 님이 나갔어요. "차례 넘기기"를 누를 수 있어요.`));
+  turn.replaceChildren(...parts);
+
+  // 이어진 낱말 줄
+  const items = [];
+  g.words.forEach((x, i) => {
+    if (i) items.push(el('li', 'arrow', '→'));
+    const li = el('li', i === g.words.length - 1 ? 'last' : '', x.w);
+    li.append(el('small', '', x.name));
+    items.push(li);
+  });
+  if (!items.length) items.push(el('li', 'empty', '아직 낱말이 없어요.'));
+  chain.replaceChildren(...items);
+
+  // "(별명) 님 다시!"
+  const box = $('miss');
+  if (g.miss) {
+    $('miss-big').textContent = `${g.miss.name} 님 다시!`;
+    $('miss-why').textContent = `"${g.miss.word}" → ${g.miss.why}`;
+    box.hidden = false;
+    if (lastMissN !== null && g.miss.n !== lastMissN) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); }
+    lastMissN = g.miss.n;
+  } else {
+    box.hidden = true;
+    lastMissN = -1;
+  }
+}
+
 // ---------- 서버 값 그리기 ----------
 function timeText(at) {
   const d = new Date(at);
@@ -265,6 +377,7 @@ function timeText(at) {
 
 function drawRoom(view) {
   if (!view || view.code !== inRoomCode) return;
+  drawGame(view.game);
 
   const people = view.members.map((m) => {
     const li = document.createElement('li');
