@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실시간 채팅방</title>
+<style>
+  :root {
+    --bg: #eef5fb;
+    --card: #ffffff;
+    --ink: #142033;
+    --sub: #4a5a70;
+    --line: #cfdbe8;
+    --main: #1665c0;
+    --main-ink: #ffffff;
+    --mine: #dcebfc;
+    --theirs: #f3f6fa;
+    --on: #1b7a3a;
+    --off: #6b7785;
+    --err-bg: #fde8e8;
+    --err-ink: #9b1c1c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 4px 0 12px; }
+  h2 { font-size: 18px; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .status { font-size: 14px; color: var(--sub); margin-bottom: 12px; }
+  .status .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--off); margin-right: 6px; vertical-align: 0; }
+  .status.on .dot { background: var(--on); }
+  .error { background: var(--err-bg); color: var(--err-ink); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .error p { margin: 0; flex: 1; }
+  .error button { background: none; border: 0; color: var(--err-ink); font-size: 18px; cursor: pointer; padding: 0 4px; }
+  button.main, button.plain {
+    font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 16px; cursor: pointer; min-height: 44px;
+  }
+  button.main { background: var(--main); color: var(--main-ink); border: 0; }
+  button.plain { background: var(--card); color: var(--main); border: 2px solid var(--main); }
+  button:disabled { opacity: .55; cursor: default; }
+  label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px; }
+  input {
+    font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; color: var(--ink); background: #fff;
+  }
+  input:focus, button:focus-visible { outline: 3px solid #8fbdf0; outline-offset: 1px; }
+  .row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+  .row > .grow { flex: 1 1 160px; }
+  .made { margin-top: 12px; font-size: 15px; }
+  .code { font-size: 34px; font-weight: 800; letter-spacing: 6px; font-family: ui-monospace, Consolas, monospace; color: var(--main); }
+  #code-input { text-transform: uppercase; letter-spacing: 3px; font-family: ui-monospace, Consolas, monospace; }
+  .hint { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
+
+  .room { display: grid; grid-template-columns: 220px 1fr; gap: 12px; }
+  .room-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .room-head .code { font-size: 26px; letter-spacing: 4px; }
+  .people ul { list-style: none; margin: 0; padding: 0; }
+  .people li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .people li:last-child { border-bottom: 0; }
+  .people .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--off); flex: none; }
+  .people .on .dot { background: var(--on); }
+  .people .state { margin-left: auto; font-size: 13px; color: var(--off); white-space: nowrap; }
+  .people .on .state { color: var(--on); font-weight: 600; }
+  .people .me-tag { font-size: 13px; color: var(--sub); }
+  .talk { display: flex; flex-direction: column; min-height: 0; }
+  #messages { list-style: none; margin: 0 0 12px; padding: 0; height: 52vh; min-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  #messages li { max-width: 85%; align-self: flex-start; background: var(--theirs); border-radius: 12px; padding: 8px 12px; }
+  #messages li.me { align-self: flex-end; background: var(--mine); }
+  #messages .who { font-size: 13px; color: var(--sub); display: flex; gap: 8px; }
+  #messages .who b { color: var(--ink); }
+  #messages .text { white-space: pre-wrap; }
+  #messages .empty { align-self: center; background: none; color: var(--sub); font-size: 14px; }
+  @media (max-width: 640px) {
+    .room { grid-template-columns: 1fr; }
+    #messages { height: 45vh; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>💬 실시간 채팅방</h1>
+  <div id="status" class="status"><span class="dot"></span><span id="status-text">익명으로 로그인하는 중…</span></div>
+  <div id="error" class="error" role="alert" hidden><p id="error-text"></p><button id="error-close" aria-label="오류 글 닫기">✕</button></div>
+
+  <!-- 로비: ① 방 만들기 ② 들어가기 -->
+  <section id="lobby" hidden>
+    <div class="card">
+      <h2>① 방 만들기</h2>
+      <button id="create" class="plain">새 방 만들기</button>
+      <div id="made" class="made" hidden>
+        새 방 코드: <span id="made-code" class="code"></span>
+        <p class="hint">이 코드를 친구들에게 알려 주고, 아래에서 별명을 적고 들어가요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>② 방 코드와 별명으로 들어가기</h2>
+      <form id="join-form" class="row" autocomplete="off">
+        <div class="grow"><label for="code-input">방 코드 (네 글자)</label><input id="code-input" maxlength="4" inputmode="text" placeholder="예: AB12"></div>
+        <div class="grow"><label for="name-input">별명 (1~10글자)</label><input id="name-input" maxlength="10" placeholder="예: 토끼"></div>
+        <button id="join" class="main" type="submit">들어가기</button>
+      </form>
+      <p class="hint">이름이나 메일은 묻지 않아요. 별명에는 실명이나 학교 이름을 쓰지 마세요.</p>
+    </div>
+  </section>
+
+  <!-- 방 안: ③ 사람들 ④ 대화 -->
+  <section id="room" hidden>
+    <div class="room-head">
+      <span>방 코드</span><span id="room-code" class="code"></span>
+      <span class="hint" style="margin:0">내 별명: <b id="my-name"></b></span>
+    </div>
+    <div class="room">
+      <div class="card people">
+        <h2>③ 방에 있는 사람</h2>
+        <ul id="people"></ul>
+      </div>
+      <div class="card talk">
+        <h2>④ 대화</h2>
+        <ul id="messages" aria-live="polite"></ul>
+        <form id="send-form" class="row" autocomplete="off">
+          <div class="grow"><label for="text-input">보낼 말 (200글자까지)</label><input id="text-input" maxlength="200" placeholder="말을 적고 Enter"></div>
+          <button id="send" class="main" type="submit">보내기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { start, createRoom, joinRoom, rejoinRoom, leaveRoom, sendMessage, normalizeCode } from './chat.js';
+
+const $ = (id) => document.getElementById(id);
+let signedIn = false;
+let everConnected = false;
+let inRoomCode = null;
+let lastView = null; // 서버에서 받은 마지막 방 모습
+let lastKey = null;
+let opening = 0; // 주소가 빨리 바뀔 때 늦게 끝난 것은 무시하려고
+
+// ---------- 오류 글 ----------
+function showError(text) { $('error-text').textContent = text; $('error').hidden = false; }
+function clearError() { $('error').hidden = true; }
+$('error-close').onclick = clearError;
+
+function setStatus(text, on) {
+  $('status-text').textContent = text;
+  $('status').classList.toggle('on', !!on);
+}
+
+// 별명은 이 브라우저에만 기억해 둔다(다음에 칸을 채워 주려고)
+function rememberName(n) { try { localStorage.setItem('week08-name', n); } catch (e) {} }
+function recallName() { try { return localStorage.getItem('week08-name') || ''; } catch (e) { return ''; } }
+
+// ---------- 화면 바꾸기 ----------
+function showLobby(code) {
+  inRoomCode = null;
+  $('room').hidden = true;
+  $('lobby').hidden = false;
+  if (code) $('code-input').value = code;
+  if (!$('name-input').value) $('name-input').value = recallName();
+}
+function showRoom(code, name) {
+  inRoomCode = code;
+  $('lobby').hidden = true;
+  $('room').hidden = false;
+  $('room-code').textContent = code;
+  $('my-name').textContent = name;
+  $('people').replaceChildren();
+  $('messages').replaceChildren();
+  lastKey = null;
+  drawRoom(lastView);
+  $('text-input').focus();
+}
+
+// 주소 끝(#방코드)으로 어느 방인지 정한다. 뒤로 가면 # 이 사라지며 방에서 나온다.
+async function followAddress() {
+  if (!signedIn) return;
+  const code = normalizeCode(location.hash.slice(1));
+  if (code === inRoomCode && code) return;
+  const my = ++opening;
+  leaveRoom();
+  if (!/^[A-Z0-9]{4}$/.test(code)) { showLobby(''); return; }
+  setStatus('방을 여는 중…', true);
+  try {
+    const got = await rejoinRoom(code);   // 전에 들어온 방이면 바로 들어간다
+    if (my !== opening) return;
+    if (got) { clearError(); showRoom(got.code, got.name); }
+    else showLobby(code);
+  } catch (e) {
+    if (my !== opening) return;
+    showError(e.message);
+    showLobby(code);
+  } finally {
+    if (my === opening) setStatus('연결됨', true);
+  }
+}
+window.addEventListener('hashchange', followAddress);
+
+// ---------- ① 방 만들기 ----------
+$('create').onclick = async () => {
+  $('create').disabled = true;
+  try {
+    const code = await createRoom();
+    clearError();
+    $('made-code').textContent = code;
+    $('made').hidden = false;
+    $('code-input').value = code;
+    $('name-input').focus();
+  } catch (e) { showError(e.message); }
+  finally { $('create').disabled = false; }
+};
+
+// ---------- ② 들어가기 ----------
+$('code-input').addEventListener('input', () => {
+  const el = $('code-input');
+  const v = normalizeCode(el.value).slice(0, 4);
+  if (el.value !== v) el.value = v;
+});
+$('join-form').onsubmit = async (ev) => {
+  ev.preventDefault();
+  $('join').disabled = true;
+  try {
+    opening++;
+    const got = await joinRoom($('code-input').value, $('name-input').value);
+    clearError();
+    rememberName(got.name);
+    showRoom(got.code, got.name);
+    if (location.hash !== '#' + got.code) location.hash = got.code; // 주소에 방 코드를 남긴다(뒤로 가기 = 나가기)
+  } catch (e) { showError(e.message); }
+  finally { $('join').disabled = false; }
+};
+
+// ---------- ④ 보내기 ----------
+$('send-form').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const input = $('text-input');
+  const text = input.value;
+  if (!text.trim()) return;
+  $('send').disabled = true;
+  try {
+    await sendMessage(text);              // 서버가 받아 준 뒤에야 지운다
+    clearError();
+    if (input.value === text) input.value = '';
+  } catch (e) { showError(e.message); }
+  finally { $('send').disabled = false; input.focus(); }
+};
+
+// ---------- 서버 값 그리기 ----------
+function timeText(at) {
+  const d = new Date(at);
+  const now = new Date();
+  const t = d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
+  if (d.toDateString() === now.toDateString()) return t;
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${t}`;
+}
+
+function drawRoom(view) {
+  if (!view || view.code !== inRoomCode) return;
+
+  const people = view.members.map((m) => {
+    const li = document.createElement('li');
+    if (m.online) li.className = 'on';
+    const dot = document.createElement('span'); dot.className = 'dot';
+    const name = document.createElement('span'); name.textContent = m.name;
+    li.append(dot, name);
+    if (m.me) { const tag = document.createElement('span'); tag.className = 'me-tag'; tag.textContent = '(나)'; li.append(tag); }
+    const st = document.createElement('span'); st.className = 'state'; st.textContent = m.online ? '들어와 있음' : '나감';
+    li.append(st);
+    return li;
+  });
+  $('people').replaceChildren(...people);
+
+  const box = $('messages');
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  const items = view.messages.map((m) => {
+    const li = document.createElement('li');
+    if (m.me) li.className = 'me';
+    const who = document.createElement('div'); who.className = 'who';
+    const b = document.createElement('b'); b.textContent = m.name;
+    const time = document.createElement('time'); time.dateTime = new Date(m.at).toISOString(); time.textContent = timeText(m.at);
+    who.append(b, time);
+    const text = document.createElement('div'); text.className = 'text'; text.textContent = m.text;
+    li.append(who, text);
+    return li;
+  });
+  if (!items.length) {
+    const li = document.createElement('li'); li.className = 'empty'; li.textContent = '아직 대화가 없어요. 첫 말을 보내 보세요.';
+    items.push(li);
+  }
+  box.replaceChildren(...items);
+  const last = view.messages[view.messages.length - 1];
+  const newMine = last && last.me && last.key !== lastKey;
+  lastKey = last ? last.key : null;
+  if (nearBottom || newMine) box.scrollTop = box.scrollHeight;
+}
+
+start({
+  onSignedIn() {
+    signedIn = true;
+    setStatus('연결됨', true);
+    followAddress();
+  },
+  onConnection(on) {
+    if (on) everConnected = true;
+    if (!signedIn) return;
+    if (on) setStatus('연결됨', true);
+    else if (everConnected) setStatus('서버와 연결이 끊겼어요. 다시 연결하는 중…', false);
+  },
+  onRoom(view) { lastView = view; drawRoom(view); },
+  onError: showError,
+});
+</script>
+</body>
+</html>
