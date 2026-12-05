@@ -5,20 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>끝말잇기 채팅방</title>
 <style>
+  /* ---------- 색: 밝은 종이 바탕 + 차분한 청록(주 색) + 호박색(바뀐 것 강조) ---------- */
   :root {
-    --bg: #eef5fb;
+    --bg: #f6f3ec;
     --card: #ffffff;
-    --ink: #142033;
-    --sub: #4a5a70;
-    --line: #cfdbe8;
-    --main: #1665c0;
+    --chat-bg: #f2efe7;
+    --ink: #1e2530;
+    --sub: #556070;
+    --line: #e3ddd0;
+    --main: #0e7468;
+    --main-hover: #0b5f55;
     --main-ink: #ffffff;
-    --mine: #dcebfc;
-    --theirs: #f3f6fa;
-    --on: #1b7a3a;
-    --off: #6b7785;
-    --err-bg: #fde8e8;
-    --err-ink: #9b1c1c;
+    --main-soft: #e1f2ee;
+    --hi: #f59e0b;          /* 바뀐 것 강조 테두리·빛 */
+    --hi-soft: #fff3d1;
+    --hi-ink: #7a4300;
+    --mine: #0e7468;
+    --mine-ink: #ffffff;
+    --theirs: #ffffff;
+    --on: #15803d;
+    --off: #6b7280;
+    --err-bg: #fdecea;
+    --err-ink: #a1261b;
+    --shadow: 0 1px 2px rgba(30, 37, 48, .06), 0 4px 14px rgba(30, 37, 48, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181d; --card: #1e232b; --chat-bg: #191d23; --ink: #e8ebef; --sub: #a9b3bf; --line: #2f3641;
+      --main: #3cc4b2; --main-hover: #5fd6c6; --main-ink: #08231f; --main-soft: #173832;
+      --hi: #fbbf24; --hi-soft: #3a2f12; --hi-ink: #ffd98a;
+      --mine: #1f6f66; --mine-ink: #ffffff; --theirs: #262c35;
+      --on: #4ade80; --off: #8b95a3; --err-bg: #3b1a18; --err-ink: #ffb4a8;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+    }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -27,119 +46,193 @@
     color: var(--ink);
     font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.55;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  main { max-width: 860px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 24px; margin: 4px 0 12px; }
-  h2 { font-size: 18px; margin: 0 0 8px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
-  .status { font-size: 14px; color: var(--sub); margin-bottom: 12px; }
-  .status .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--off); margin-right: 6px; vertical-align: 0; }
+  main { max-width: 920px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 26px; margin: 4px 0 10px; letter-spacing: -0.5px; }
+  h1 .tile { display: inline-block; background: var(--main); color: var(--main-ink); border-radius: 8px; padding: 0 8px; margin: 0 2px; }
+  h2 { font-size: 17px; margin: 0 0 10px; color: var(--sub); font-weight: 700; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+
+  /* 연결 상태 알약 */
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; transition: background .3s, color .3s; }
+  .status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--off); }
   .status.on .dot { background: var(--on); }
-  .error { background: var(--err-bg); color: var(--err-ink); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .status.bad { background: var(--err-bg); color: var(--err-ink); border-color: transparent; }
+
+  .error { background: var(--err-bg); color: var(--err-ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 15px; display: flex; gap: 8px; align-items: flex-start; animation: drop .3s ease-out; }
   .error p { margin: 0; flex: 1; }
-  .error button { background: none; border: 0; color: var(--err-ink); font-size: 18px; cursor: pointer; padding: 0 4px; }
-  button.main, button.plain {
-    font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 16px; cursor: pointer; min-height: 44px;
+  .error button { background: none; border: 0; color: var(--err-ink); font-size: 18px; cursor: pointer; padding: 0 4px; min-height: 0; }
+
+  /* 단추: 둥글고 크게, 누르면 살짝 들어감 */
+  button.main, button.plain, button.ghost {
+    font: inherit; font-weight: 700; border-radius: 999px; padding: 10px 18px; cursor: pointer; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background .15s, color .15s, transform .08s, box-shadow .15s;
   }
-  button.main { background: var(--main); color: var(--main-ink); border: 0; }
-  button.plain { background: var(--card); color: var(--main); border: 2px solid var(--main); }
-  button:disabled { opacity: .55; cursor: default; }
+  button.main { background: var(--main); color: var(--main-ink); border: 0; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  button.main:hover:not(:disabled) { background: var(--main-hover); }
+  button.plain { background: var(--main-soft); color: var(--main); border: 2px solid transparent; }
+  button.plain:hover:not(:disabled) { border-color: var(--main); }
+  button.ghost { background: transparent; color: var(--sub); border: 1px solid var(--line); padding: 6px 14px; min-height: 36px; font-size: 14px; }
+  button.ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--sub); }
+  button:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+  button:disabled { opacity: .5; cursor: default; }
+  button .ico { font-size: 1.1em; line-height: 1; }
+
   label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px; }
   input {
-    font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; color: var(--ink); background: #fff;
+    font: inherit; width: 100%; padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px; min-height: 46px; color: var(--ink); background: var(--card);
+    transition: border-color .15s;
   }
-  input:focus, button:focus-visible { outline: 3px solid #8fbdf0; outline-offset: 1px; }
+  input:focus { border-color: var(--main); outline: none; }
+  button:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
   .row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
   .row > .grow { flex: 1 1 160px; }
-  .made { margin-top: 12px; font-size: 15px; }
-  .code { font-size: 34px; font-weight: 800; letter-spacing: 6px; font-family: ui-monospace, Consolas, monospace; color: var(--main); }
+  .made { margin-top: 12px; font-size: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; animation: pop .35s ease-out; }
+  .code { font-size: 32px; font-weight: 800; letter-spacing: 6px; font-family: ui-monospace, Consolas, monospace; color: var(--main); }
   #code-input { text-transform: uppercase; letter-spacing: 3px; font-family: ui-monospace, Consolas, monospace; }
   .hint { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
+  .lobby-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+  .lobby-grid .card { margin-bottom: 0; }
 
+  /* 방 */
+  .room-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px; box-shadow: var(--shadow); }
+  .room-head .code { font-size: 24px; letter-spacing: 4px; }
+  .room-head .me-name { color: var(--sub); font-size: 14px; }
+  .room-head .spacer { flex: 1; }
   .room { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; }
-  .room-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .room-head .code { font-size: 26px; letter-spacing: 4px; }
-  .people ul { list-style: none; margin: 0; padding: 0; }
-  .people li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .people li:last-child { border-bottom: 0; }
-  .people .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--off); flex: none; }
-  .people .on .dot { background: var(--on); }
-  .people .state { margin-left: auto; font-size: 13px; color: var(--off); white-space: nowrap; }
-  .people .on .state { color: var(--on); font-weight: 600; }
-  .people .me-tag { font-size: 13px; color: var(--sub); }
-  .talk { display: flex; flex-direction: column; min-height: 0; }
-  #messages { list-style: none; margin: 0 0 12px; padding: 0; height: 52vh; min-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  #messages li { max-width: 85%; align-self: flex-start; background: var(--theirs); border-radius: 12px; padding: 8px 12px; }
-  #messages li.me { align-self: flex-end; background: var(--mine); }
-  #messages .who { font-size: 13px; color: var(--sub); display: flex; gap: 8px; }
-  #messages .who b { color: var(--ink); }
-  #messages .text { white-space: pre-wrap; }
-  #messages .empty { align-self: center; background: none; color: var(--sub); font-size: 14px; }
-  @media (max-width: 640px) {
-    .room { grid-template-columns: 1fr; }
-    #messages { height: 40vh; }
-  }
+  .room > .card { margin-bottom: 0; align-self: start; }
   .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .side .card { margin-bottom: 0; }
-  .room > .card { margin-bottom: 0; align-self: start; }
-  .turn { text-align: center; padding: 8px 0 4px; }
-  .turn .label { font-size: 15px; color: var(--sub); }
-  .turn .who { font-size: 38px; font-weight: 800; line-height: 1.25; color: var(--main); }
-  .turn.mine .who { color: #b4470d; }
-  .turn .next { font-size: 18px; margin-top: 2px; }
-  .turn .next b { font-size: 26px; color: var(--ink); }
-  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; padding: 10px 0 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
-  .chain li { background: var(--theirs); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 17px; font-weight: 600; }
+
+  /* ③ 사람 */
+  .people ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .people li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; font-size: 15px; transition: background .4s; }
+  .people .avatar { width: 30px; height: 30px; font-size: 14px; }
+  .people li:not(.on) .avatar { filter: grayscale(1); opacity: .55; }
+  .people .who-col { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .people .state { font-size: 13px; color: var(--off); }
+  .people .on .state { color: var(--on); font-weight: 600; }
+  .people .me-tag { font-size: 13px; color: var(--sub); font-weight: 400; }
+  .people .turn-tag { margin-left: auto; font-size: 13px; background: var(--hi-soft); color: var(--hi-ink); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .people li.changed { background: var(--hi-soft); }
+  .people .news { font-size: 13px; color: var(--hi-ink); font-weight: 700; }
+
+  /* 끝말잇기 */
+  .turn { text-align: center; padding: 10px 8px 8px; border-radius: 16px; background: var(--main-soft); transition: background .3s; }
+  .turn .label { font-size: 14px; color: var(--sub); }
+  .turn .who { font-size: 36px; font-weight: 800; line-height: 1.25; color: var(--main); }
+  .turn.mine { background: var(--hi-soft); }
+  .turn.mine .who { color: var(--hi-ink); }
+  .turn .next { font-size: 17px; margin-top: 2px; }
+  .turn .next b { display: inline-block; font-size: 26px; color: var(--main-ink); background: var(--main); border-radius: 10px; padding: 0 10px; margin: 0 2px; }
+  .turn.changed { animation: pulse 1.2s ease-out; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; padding: 12px 0 0; margin: 12px 0 0; border-top: 1px dashed var(--line); }
+  .chain li { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 3px 10px; font-size: 18px; font-weight: 700; }
   .chain li small { font-weight: 400; color: var(--sub); font-size: 13px; margin-left: 4px; }
-  .chain li.last { background: var(--mine); border-color: var(--main); }
+  .chain li .first, .chain li .end { color: var(--main); }
+  .chain li.last { border-color: var(--main); background: var(--main-soft); }
+  .chain li.fresh { border-color: var(--hi); background: var(--hi-soft); animation: pop .4s ease-out; }
   .chain .arrow { background: none; border: 0; padding: 0; color: var(--sub); font-weight: 400; }
   .chain .empty { background: none; border: 0; font-weight: 400; font-size: 15px; color: var(--sub); }
-  .miss { background: #fff1dc; color: #7a3300; border: 2px solid #f0a040; border-radius: 12px; padding: 10px 12px; margin-top: 10px; text-align: center; }
+  .miss { background: var(--err-bg); color: var(--err-ink); border-radius: 14px; padding: 10px 12px; margin-top: 10px; text-align: center; }
   .miss .big { font-size: 24px; font-weight: 800; }
   .miss .why { font-size: 14px; }
   .miss.flash { animation: shake .45s; }
+  .game-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  /* ④ 대화: 말풍선 */
+  .talk { display: flex; flex-direction: column; min-height: 0; }
+  #messages { list-style: none; margin: 0 0 12px; padding: 12px; height: 50vh; min-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; background: var(--chat-bg); border-radius: 14px; }
+  #messages li.msg { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; align-self: flex-start; margin-top: 8px; }
+  #messages li.msg.cont { margin-top: 2px; }
+  #messages li.msg.cont .avatar { visibility: hidden; }
+  #messages li.msg.cont .who { display: none; }
+  #messages li.me { align-self: flex-end; flex-direction: row-reverse; }
+  #messages li.me .avatar { display: none; }
+  #messages li.me .who { display: none; }
+  #messages .body { display: flex; flex-direction: column; min-width: 0; }
+  #messages li.me .body { align-items: flex-end; }
+  #messages .who { font-size: 13px; color: var(--sub); margin: 0 6px 2px; }
+  #messages .who b { color: var(--ink); margin-right: 6px; }
+  #messages .line { display: flex; align-items: flex-end; gap: 6px; }
+  #messages li.me .line { flex-direction: row-reverse; }
+  #messages .bubble { position: relative; background: var(--theirs); border: 1px solid var(--line); border-radius: 18px 18px 18px 6px; padding: 8px 14px; white-space: pre-wrap; }
+  #messages li.me .bubble { background: var(--mine); color: var(--mine-ink); border-color: transparent; border-radius: 18px 18px 6px 18px; }
+  #messages li.cont .bubble { border-radius: 18px; }
+  #messages time { font-size: 13px; color: var(--sub); white-space: nowrap; }
+  #messages li.fresh .bubble { animation: arrive .5s ease-out, glow 2.2s ease-out; }
+  #messages li.me.fresh .bubble { animation: arrive .5s ease-out; }
+  #messages .empty { align-self: center; color: var(--sub); font-size: 14px; margin: auto; }
+  .avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 15px; }
+  #send-form input { border-radius: 999px; }
+
+  /* ✨ 이 작품만의 효과: 끝 글자가 날아가 새 낱말 첫 글자에 붙는다 */
+  .fly { position: fixed; z-index: 50; pointer-events: none; font-weight: 800; color: var(--main-ink); background: var(--main); border-radius: 10px; padding: 0 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .spark { position: fixed; z-index: 49; pointer-events: none; width: 8px; height: 8px; border-radius: 50%; background: var(--hi); }
+  .chain li .first.linked { display: inline-block; animation: linked 1.2s ease-out; border-radius: 6px; }
+
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
+  @keyframes arrive { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes glow { 0%, 40% { box-shadow: 0 0 0 3px var(--hi); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--hi); } 30% { box-shadow: 0 0 0 6px var(--hi); } 100% { box-shadow: 0 0 0 14px transparent; } }
+  @keyframes linked { 0% { background: var(--hi); color: #3a2200; transform: scale(1.4); } 100% { background: transparent; transform: none; } }
   @keyframes shake { 0%,100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
-  @media (prefers-reduced-motion: reduce) { .miss.flash { animation: none; } }
-  .game-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  @media (max-width: 640px) { .turn .who { font-size: 32px; } }
+  @keyframes drop { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+  @media (max-width: 640px) {
+    .lobby-grid { grid-template-columns: 1fr; }
+    .room { grid-template-columns: 1fr; }
+    .room .people { order: 2; }
+    .turn .who { font-size: 30px; }
+    #messages { height: 42vh; }
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <h1>🔤 끝말잇기 채팅방</h1>
+  <h1><span class="tile">끝</span><span class="tile">말</span>잇기 채팅방</h1>
   <div id="status" class="status"><span class="dot"></span><span id="status-text">익명으로 로그인하는 중…</span></div>
   <div id="error" class="error" role="alert" hidden><p id="error-text"></p><button id="error-close" aria-label="오류 글 닫기">✕</button></div>
 
   <!-- 로비: ① 방 만들기 ② 들어가기 -->
   <section id="lobby" hidden>
-    <div class="card">
-      <h2>① 방 만들기</h2>
-      <button id="create" class="plain">새 방 만들기</button>
-      <div id="made" class="made" hidden>
-        새 방 코드: <span id="made-code" class="code"></span>
-        <p class="hint">이 코드를 친구들에게 알려 주고, 아래에서 별명을 적고 들어가요.</p>
+    <div class="lobby-grid">
+      <div class="card">
+        <h2>① 방 만들기</h2>
+        <button id="create" class="plain"><span class="ico">✨</span>새 방 만들기</button>
+        <div id="made" class="made" hidden>
+          <span>새 방 코드</span><span id="made-code" class="code"></span>
+          <button id="made-copy" class="ghost" type="button"><span class="ico">📋</span>코드 복사</button>
+          <p class="hint" style="flex-basis:100%;margin:0">이 코드를 친구들에게 알려 주고, 옆에서 별명을 적고 들어가요.</p>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <h2>② 방 코드와 별명으로 들어가기</h2>
-      <form id="join-form" class="row" autocomplete="off">
-        <div class="grow"><label for="code-input">방 코드 (네 글자)</label><input id="code-input" maxlength="4" inputmode="text" placeholder="예: AB12"></div>
-        <div class="grow"><label for="name-input">별명 (1~10글자)</label><input id="name-input" maxlength="10" placeholder="예: 토끼"></div>
-        <button id="join" class="main" type="submit">들어가기</button>
-      </form>
-      <p class="hint">이름이나 메일은 묻지 않아요. 별명에는 실명이나 학교 이름을 쓰지 마세요.</p>
+      <div class="card">
+        <h2>② 방 코드와 별명으로 들어가기</h2>
+        <form id="join-form" class="row" autocomplete="off">
+          <div class="grow"><label for="code-input">방 코드 (네 글자)</label><input id="code-input" maxlength="4" inputmode="text" placeholder="예: AB12"></div>
+          <div class="grow"><label for="name-input">별명 (1~10글자)</label><input id="name-input" maxlength="10" placeholder="예: 토끼"></div>
+          <button id="join" class="main" type="submit"><span class="ico">🚪</span>들어가기</button>
+        </form>
+        <p class="hint">이름이나 메일은 묻지 않아요. 별명에는 실명이나 학교 이름을 쓰지 마세요.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 방 안: ③ 사람들 ④ 대화 -->
+  <!-- 방 안: ③ 사람들 · 끝말잇기 · ④ 대화 -->
   <section id="room" hidden>
     <div class="room-head">
-      <span>방 코드</span><span id="room-code" class="code"></span>
-      <span class="hint" style="margin:0">내 별명: <b id="my-name"></b></span>
+      <span class="me-name">방 코드</span><span id="room-code" class="code"></span>
+      <button id="copy-code" class="ghost" type="button"><span class="ico">📋</span>코드 복사</button>
+      <span class="spacer"></span>
+      <span class="me-name">내 별명 <b id="my-name"></b></span>
+      <button id="leave" class="ghost" type="button"><span class="ico">↩</span>방 나가기</button>
     </div>
     <div class="room">
       <div class="card people">
@@ -147,25 +240,25 @@
         <ul id="people"></ul>
       </div>
       <div class="side">
-      <div class="card game">
-        <h2>끝말잇기</h2>
-        <div id="turn" class="turn"></div>
-        <div id="miss" class="miss" role="status" hidden><div class="big" id="miss-big"></div><div class="why" id="miss-why"></div></div>
-        <ol id="chain" class="chain"></ol>
-        <div class="game-tools">
-          <button id="new-game" class="plain">새 게임 시작</button>
-          <button id="pass" class="plain" hidden>차례 넘기기</button>
+        <div class="card game">
+          <h2>🔤 끝말잇기</h2>
+          <div id="turn" class="turn"></div>
+          <div id="miss" class="miss" role="status" hidden><div class="big" id="miss-big"></div><div class="why" id="miss-why"></div></div>
+          <ol id="chain" class="chain"></ol>
+          <div class="game-tools">
+            <button id="new-game" class="plain"><span class="ico">🎲</span><span id="new-game-text">새 게임 시작</span></button>
+            <button id="pass" class="plain" hidden><span class="ico">⏭</span>차례 넘기기</button>
+          </div>
+          <p class="hint">차례인 사람이 대화창에 보낸 말이 낱말로 쓰여요. 앞 낱말의 끝 글자로 시작하는, 띄어쓰기 없는 한글 낱말(2~10글자)을 보내요. 다른 사람은 그동안 그냥 대화해요.</p>
         </div>
-        <p class="hint">차례인 사람이 대화창에 보낸 말이 낱말로 쓰여요. 앞 낱말의 끝 글자로 시작하는, 띄어쓰기 없는 한글 낱말(2~10글자)을 보내요. 다른 사람은 그동안 그냥 대화해요.</p>
-      </div>
-      <div class="card talk">
-        <h2>④ 대화</h2>
-        <ul id="messages" aria-live="polite"></ul>
-        <form id="send-form" class="row" autocomplete="off">
-          <div class="grow"><label for="text-input">보낼 말 · 내 차례면 낱말</label><input id="text-input" maxlength="200" placeholder="말을 적고 Enter"></div>
-          <button id="send" class="main" type="submit">보내기</button>
-        </form>
-      </div>
+        <div class="card talk">
+          <h2>④ 대화</h2>
+          <ul id="messages" aria-live="polite"></ul>
+          <form id="send-form" class="row" autocomplete="off">
+            <div class="grow"><label for="text-input">보낼 말 · 내 차례면 낱말</label><input id="text-input" maxlength="200" placeholder="말을 적고 Enter"></div>
+            <button id="send" class="main" type="submit">보내기<span class="ico">➤</span></button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -192,6 +285,7 @@ $('error-close').onclick = clearError;
 function setStatus(text, on) {
   $('status-text').textContent = text;
   $('status').classList.toggle('on', !!on);
+  $('status').classList.toggle('bad', on === false && everConnected);
 }
 
 // 별명은 이 브라우저에만 기억해 둔다(다음에 칸을 채워 주려고)
@@ -214,6 +308,8 @@ function showRoom(code, name) {
   $('my-name').textContent = name;
   $('people').replaceChildren();
   $('messages').replaceChildren();
+  $('chain').replaceChildren();
+  resetSeen();
   lastKey = null;
   lastMissN = null;
   drawRoom(lastView);
@@ -309,11 +405,64 @@ $('pass').onclick = async () => {
   finally { $('pass').disabled = false; }
 };
 
+// ---------- 코드 복사 · 방 나가기 ----------
+async function copyCode(code, btn) {
+  const old = btn.innerHTML;
+  try { await navigator.clipboard.writeText(code); btn.textContent = '✅ 복사했어요'; }
+  catch (e) { btn.textContent = `코드: ${code}`; }
+  setTimeout(() => { btn.innerHTML = old; }, 1600);
+}
+$('made-copy').onclick = () => copyCode($('made-code').textContent, $('made-copy'));
+$('copy-code').onclick = () => copyCode(inRoomCode || '', $('copy-code'));
+$('leave').onclick = () => { location.hash = ''; }; // 주소의 #방코드 를 지우면 방에서 나온다(뒤로 가기와 같다)
+
+// ---------- 그리기 도움 ----------
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+}
+
+// 잠깐 붙였다가 떼는 강조 표시
+function flash(node, cls, ms) {
+  node.classList.remove(cls);
+  void node.offsetWidth;
+  node.classList.add(cls);
+  clearTimeout(node['_t_' + cls]);
+  node['_t_' + cls] = setTimeout(() => node.classList.remove(cls), ms);
+}
+
+// 별명 첫 글자 동그라미. 색은 uid 로 정해서 누구 화면에서나 같다
+const AVATAR_COLORS = ['#c2410c', '#7c3aed', '#0369a1', '#be185d', '#15803d', '#a16207', '#4338ca', '#0f766e'];
+function avatar(uid, name) {
+  let h = 0;
+  for (const ch of String(uid)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const a = el('span', 'avatar', [...String(name || '?')][0] || '?');
+  a.style.background = AVATAR_COLORS[h % AVATAR_COLORS.length];
+  a.setAttribute('aria-hidden', 'true');
+  return a;
+}
+
+// 바뀐 것을 알아보려고 지난번 모습을 기억해 둔다(방마다 새로)
+let seen = null;
+function resetSeen() {
+  // 방에 들어온 뒤 1.5초 동안은 처음 받아 오는 값이라 "바뀜"으로 치지 않는다
+  seen = { first: true, quietUntil: Date.now() + 1500, msgNodes: new Map(), people: new Map(), chain: [], turn: undefined };
+}
+resetSeen();
+
+// ---------- 끝말잇기 그리기 ----------
+function wordChip(x, i, count) {
+  const li = el('li', i === count - 1 ? 'last' : '');
+  const chars = [...x.w];
+  li.append(el('span', 'first', chars[0]));
+  if (chars.length > 2) li.append(chars.slice(1, -1).join(''));
+  if (chars.length > 1) li.append(el('span', 'end', chars[chars.length - 1]));
+  li.append(el('small', '', x.name));
+  return li;
 }
 
 function drawGame(g) {
@@ -324,45 +473,98 @@ function drawGame(g) {
     turn.className = 'turn';
     turn.replaceChildren(el('div', 'label', '아직 게임이 없어요'), el('div', 'next', '"새 게임 시작"을 누르면 누른 사람이 첫 차례예요.'));
     chain.replaceChildren();
+    seen.chain = [];
+    seen.turn = null;
     $('miss').hidden = true;
-    $('new-game').textContent = '새 게임 시작';
+    $('new-game-text').textContent = '새 게임 시작';
     return;
   }
-  $('new-game').textContent = '새 게임';
-  // 다음 차례를 크게
+  $('new-game-text').textContent = '새 게임';
+
+  // 다음 차례를 크게. 차례가 바뀌면 상자가 한 번 빛난다
   turn.className = 'turn' + (g.myTurn ? ' mine' : '');
-  const who = el('div', 'who', g.myTurn ? '내 차례예요!' : `${g.turnName} 님 차례`);
+  const who = el('div', 'who', g.myTurn ? '🙋 내 차례예요!' : `${g.turnName} 님 차례`);
   const parts = [el('div', 'label', '다음 차례'), who];
   const last = g.words[g.words.length - 1];
   const next = el('div', 'next');
-  if (last) { next.append('"'); next.append(el('b', '', lastLetter(last.w))); next.append('"(으)로 시작하는 낱말'); }
+  if (last) { next.append(el('b', '', lastLetter(last.w))); next.append(' (으)로 시작하는 낱말'); }
   else next.textContent = '첫 낱말은 아무 글자로나 시작해요';
   parts.push(next);
   if (!g.turnOnline) parts.push(el('div', 'label', `${g.turnName} 님이 나갔어요. "차례 넘기기"를 누를 수 있어요.`));
   turn.replaceChildren(...parts);
+  if (!seen.first && seen.turn !== undefined && seen.turn !== g.turn) flash(turn, 'changed', 1300);
+  seen.turn = g.turn;
 
-  // 이어진 낱말 줄
-  const items = [];
-  g.words.forEach((x, i) => {
-    if (i) items.push(el('li', 'arrow', '→'));
-    const li = el('li', i === g.words.length - 1 ? 'last' : '', x.w);
-    li.append(el('small', '', x.name));
-    items.push(li);
-  });
-  if (!items.length) items.push(el('li', 'empty', '아직 낱말이 없어요.'));
-  chain.replaceChildren(...items);
+  // 이어진 낱말 줄: 한 낱말만 늘었으면 그것만 붙이고 ✨효과, 아니면 새로 그린다
+  const old = seen.chain;
+  const words = g.words.map((x) => x.w);
+  const grewByOne = words.length === old.length + 1 && old.every((w, i) => w === words[i]);
+  if (grewByOne && old.length && chain.children.length) {
+    const prevChip = chain.lastElementChild;
+    prevChip.classList.remove('last');
+    const chip = wordChip(g.words[words.length - 1], words.length - 1, words.length);
+    chain.append(el('li', 'arrow', '→'), chip);
+    if (!seen.first) { flash(chip, 'fresh', 2200); linkLetters(prevChip.querySelector('.end') || prevChip.querySelector('.first'), chip.querySelector('.first')); }
+  } else if (!(words.length === old.length && old.every((w, i) => w === words[i]))) {
+    const items = [];
+    g.words.forEach((x, i) => { if (i) items.push(el('li', 'arrow', '→')); items.push(wordChip(x, i, g.words.length)); });
+    if (!items.length) items.push(el('li', 'empty', '아직 낱말이 없어요.'));
+    chain.replaceChildren(...items);
+    if (!seen.first && grewByOne) flash(chain.lastElementChild, 'fresh', 2200); // 첫 낱말
+  }
+  seen.chain = words;
 
   // "(별명) 님 다시!"
   const box = $('miss');
   if (g.miss) {
-    $('miss-big').textContent = `${g.miss.name} 님 다시!`;
+    $('miss-big').textContent = `🙅 ${g.miss.name} 님 다시!`;
     $('miss-why').textContent = `"${g.miss.word}" → ${g.miss.why}`;
     box.hidden = false;
-    if (lastMissN !== null && g.miss.n !== lastMissN) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); }
+    if (lastMissN !== null && g.miss.n !== lastMissN) flash(box, 'flash', 500);
     lastMissN = g.miss.n;
   } else {
     box.hidden = true;
     lastMissN = -1;
+  }
+}
+
+// ✨ 이 작품만의 효과: 앞 낱말의 끝 글자가 날아가 새 낱말의 첫 글자에 "착" 붙고 불꽃이 튄다
+function linkLetters(fromEl, toEl) {
+  if (!fromEl || !toEl) return;
+  const done = () => { toEl.style.visibility = ''; flash(toEl, 'linked', 1300); sparks(toEl); };
+  if (reduceMotion || !toEl.animate) { done(); return; }
+  const a = fromEl.getBoundingClientRect();
+  const b = toEl.getBoundingClientRect();
+  if (!a.width || !b.width) { done(); return; }
+  const fly = el('span', 'fly', fromEl.textContent);
+  fly.style.left = a.left - 6 + 'px';
+  fly.style.top = a.top + 'px';
+  fly.style.fontSize = getComputedStyle(toEl).fontSize;
+  document.body.append(fly);
+  toEl.style.visibility = 'hidden';
+  const dx = b.left - a.left, dy = b.top - a.top;
+  const lift = Math.min(-40, dy / 2 - 50);
+  fly.animate([
+    { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+    { transform: `translate(${dx / 2}px, ${lift}px) scale(1.8) rotate(-12deg)`, offset: 0.5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(1) rotate(0deg)` },
+  ], { duration: 750, easing: 'cubic-bezier(.3,.7,.4,1)' }).onfinish = () => { fly.remove(); done(); };
+}
+
+function sparks(target) {
+  if (reduceMotion || !target.animate) return;
+  const r = target.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 10; i++) {
+    const d = el('span', 'spark');
+    d.style.left = cx - 4 + 'px';
+    d.style.top = cy - 4 + 'px';
+    document.body.append(d);
+    const ang = (Math.PI * 2 * i) / 10, dist = 28 + Math.random() * 18;
+    d.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) scale(.3)`, opacity: 0 },
+    ], { duration: 600, easing: 'ease-out' }).onfinish = () => d.remove();
   }
 }
 
@@ -375,45 +577,94 @@ function timeText(at) {
   return `${d.getMonth() + 1}월 ${d.getDate()}일 ${t}`;
 }
 
-function drawRoom(view) {
-  if (!view || view.code !== inRoomCode) return;
-  drawGame(view.game);
-
-  const people = view.members.map((m) => {
-    const li = document.createElement('li');
-    if (m.online) li.className = 'on';
-    const dot = document.createElement('span'); dot.className = 'dot';
-    const name = document.createElement('span'); name.textContent = m.name;
-    li.append(dot, name);
-    if (m.me) { const tag = document.createElement('span'); tag.className = 'me-tag'; tag.textContent = '(나)'; li.append(tag); }
-    const st = document.createElement('span'); st.className = 'state'; st.textContent = m.online ? '들어와 있음' : '나가 있음';
-    li.append(st);
+function drawPeople(view) {
+  const ul = $('people');
+  const turnUid = view.game && view.game.turn;
+  const nodes = view.members.map((m) => {
+    const before = seen.people.get(m.uid);
+    const li = el('li', m.online ? 'on' : '');
+    const col = el('span', 'who-col');
+    const name = el('span', '', m.name);
+    if (m.me) name.append(' ', el('span', 'me-tag', '(나)'));
+    const st = el('span', 'state', m.online ? '들어와 있음' : '나가 있음');
+    col.append(name, st);
+    li.append(avatar(m.uid, m.name), col);
+    if (turnUid === m.uid) li.append(el('span', 'turn-tag', '차례'));
+    // 들어오고 나간 것이 바뀌었으면 몇 초 동안 노랗게 + "방금"
+    let news = null;
+    if (!seen.first && before && before.online !== m.online) news = { text: m.online ? '방금 들어왔어요' : '방금 나갔어요', until: Date.now() + 4000 };
+    else if (!seen.first && !before) news = { text: '새로 왔어요', until: Date.now() + 4000 };
+    else if (before && before.news && before.news.until > Date.now()) news = before.news;
+    if (news) {
+      li.classList.add('changed');
+      st.textContent += ' · ';
+      st.append(el('span', 'news', news.text));
+      setTimeout(() => { if (lastView) drawPeople(lastView); }, news.until - Date.now() + 50);
+    }
+    seen.people.set(m.uid, { online: m.online, news });
     return li;
   });
-  $('people').replaceChildren(...people);
+  ul.replaceChildren(...nodes);
+}
 
+function messageNode(m) {
+  const li = el('li', 'msg' + (m.me ? ' me' : ''));
+  li.dataset.uid = m.uid;
+  li.dataset.at = m.at;
+  li.append(avatar(m.uid, m.name));
+  const body = el('div', 'body');
+  const who = el('div', 'who');
+  who.append(el('b', '', m.name));
+  const line = el('div', 'line');
+  const time = el('time', '', timeText(m.at));
+  time.dateTime = new Date(m.at).toISOString();
+  line.append(el('div', 'bubble', m.text), time);
+  const text = line.firstChild; text.classList.add('text');
+  body.append(who, line);
+  li.append(body);
+  return li;
+}
+
+function drawMessages(view) {
   const box = $('messages');
-  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-  const items = view.messages.map((m) => {
-    const li = document.createElement('li');
-    if (m.me) li.className = 'me';
-    const who = document.createElement('div'); who.className = 'who';
-    const b = document.createElement('b'); b.textContent = m.name;
-    const time = document.createElement('time'); time.dateTime = new Date(m.at).toISOString(); time.textContent = timeText(m.at);
-    who.append(b, time);
-    const text = document.createElement('div'); text.className = 'text'; text.textContent = m.text;
-    li.append(who, text);
-    return li;
-  });
-  if (!items.length) {
-    const li = document.createElement('li'); li.className = 'empty'; li.textContent = '아직 대화가 없어요. 첫 말을 보내 보세요.';
-    items.push(li);
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  const nodes = seen.msgNodes;
+  const want = new Set(view.messages.map((m) => m.key));
+  for (const [k, n] of nodes) if (!want.has(k)) { n.remove(); nodes.delete(k); }
+  const empty = box.querySelector('.empty');
+  if (view.messages.length && empty) empty.remove();
+  if (!view.messages.length && !empty) box.append(el('li', 'empty', '아직 대화가 없어요. 첫 말을 보내 보세요.'));
+
+  // 이미 그린 말풍선은 그대로 두고, 새 말만 알맞은 자리에 끼운다(순서는 서버 시각 순)
+  let cursor = box.firstElementChild;
+  if (cursor && cursor.classList.contains('empty')) cursor = cursor.nextElementSibling;
+  let prev = null;
+  for (const m of view.messages) {
+    let n = nodes.get(m.key);
+    if (!n) {
+      n = messageNode(m);
+      nodes.set(m.key, n);
+      if (!seen.first) flash(n, 'fresh', 2400);
+    }
+    if (n !== cursor) box.insertBefore(n, cursor);
+    else cursor = cursor.nextElementSibling;
+    // 같은 사람이 2분 안에 이어서 보낸 말은 이름·얼굴을 한 번만
+    n.classList.toggle('cont', !!prev && prev.uid === m.uid && m.at - prev.at < 120000);
+    prev = m;
   }
-  box.replaceChildren(...items);
+
   const last = view.messages[view.messages.length - 1];
   const newMine = last && last.me && last.key !== lastKey;
   lastKey = last ? last.key : null;
   if (nearBottom || newMine) box.scrollTop = box.scrollHeight;
+}
+
+function drawRoom(view) {
+  if (!view || view.code !== inRoomCode) return;
+  seen.first = Date.now() < seen.quietUntil;
+  drawGame(view.game);
+  drawPeople(view);
+  drawMessages(view);
 }
 
 start({
