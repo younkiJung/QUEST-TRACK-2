@@ -29,12 +29,13 @@ let room = null;
 let hooks = {};
 
 // ---------- 시작: Firebase 불러오기 + 익명 로그인(저절로) ----------
-export async function start(h) {
+// role: 'admin'(감독관 주소 ?admin) 또는 'student'. 둘은 Firebase 앱 이름이 달라서 같은 브라우저에서도 다른 사람(uid)이다.
+export async function start(h, role) {
   hooks = h || {};
   try {
     const [appMod, authMod, dbMod] = await Promise.all([import(sdkUrl('app')), import(sdkUrl('auth')), import(sdkUrl('database'))]);
     F = { ...appMod, ...authMod, ...dbMod };
-    const app = F.initializeApp(firebaseConfig);
+    const app = F.initializeApp(firebaseConfig, role === 'admin' ? 'cos-admin' : 'cos-student');
     auth = F.getAuth(app);
     db = F.getDatabase(app);
   } catch (e) {
@@ -270,7 +271,7 @@ function buildView() {
   const state = {
     status: ['waiting', 'running', 'ended'].includes(st.status) ? st.status : 'waiting',
     startAt: Number.isFinite(st.startAt) ? st.startAt : null,
-    durationMin: Number.isFinite(st.durationMin) && st.durationMin > 0 ? st.durationMin : 50,
+    durationMin: Number.isFinite(st.durationMin) && st.durationMin > 0 ? st.durationMin : 25,
     endedAt: Number.isFinite(st.endedAt) ? st.endedAt : null,
   };
   state.endAt = state.startAt ? state.startAt + state.durationMin * 60000 : null;

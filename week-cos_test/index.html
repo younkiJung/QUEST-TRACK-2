@@ -170,6 +170,7 @@
 <body>
 <header class="topbar">
   <span class="brand" data-i18n="app.title">COS PRO Python 모의시험</span>
+  <span id="top-role" class="chip" hidden data-i18n="role.admin">감독관</span>
   <span id="top-code" class="chip" hidden></span>
   <span id="top-level" class="chip" hidden></span>
   <span class="spacer"></span>
@@ -200,6 +201,7 @@
               <button id="join" class="btn main" type="submit" data-i18n="lobby.enter">입장하기</button>
             </div>
             <p class="hint" data-i18n="lobby.privacy"></p>
+            <p class="hint"><a id="to-admin" href="./?admin" target="_blank" rel="noopener" data-i18n="lobby.admin.open">감독관이세요? 감독관 화면 열기</a></p>
           </form>
         </div>
         <div class="card">
@@ -212,13 +214,15 @@
           </ul>
         </div>
       </div>
-      <div class="card">
+      <div class="card" id="admin-card">
         <h2 data-i18n="lobby.admin.title">감독관</h2>
+        <p class="hint" data-i18n="lobby.admin.only" style="margin:0 0 10px"></p>
         <form id="admin-form" autocomplete="off" class="row">
           <div class="grow"><label for="admin-name" data-i18n="lobby.admin.name">감독관 이름</label><input type="text" id="admin-name" maxlength="10" value="감독관"></div>
           <button id="create" class="btn soft" type="submit" data-i18n="lobby.admin.create">새 시험 만들기</button>
         </form>
         <p class="hint" data-i18n="lobby.admin.note"></p>
+        <p class="hint"><a id="to-student" href="./" data-i18n="lobby.student.open">응시자 화면으로 가기</a></p>
       </div>
     </div>
   </section>
@@ -277,6 +281,7 @@
           <div class="hint" style="margin:0" data-i18n="admin.share"></div>
           <span id="admin-code" class="bigcode"></span>
           <button id="admin-copy" class="btn line" type="button" data-i18n="admin.copy">코드 복사</button>
+          <div class="hint"><span data-i18n="admin.studentlink">학생에게 줄 주소</span>: <a id="student-link" target="_blank" rel="noopener"></a></div>
         </div>
         <span id="admin-status" class="status-pill"></span>
         <span class="spacer"></span>
@@ -326,6 +331,8 @@ const SAVE_DELAY = 1200;                                 // 고친 뒤 1.2초 �
 const SNAPSHOT_EVERY = 60000;                            // 바뀐 코드가 있으면 1분마다 풀이 기록
 // 시험용: 감독관 주소 끝에 ?testmin=1 을 붙이면 1분 시험(사람이 실제로 쓰는 값은 25분)
 const testMin = Number(new URLSearchParams(location.search).get('testmin')) || 0;
+// 감독관은 주소에 ?admin 을 붙여 연다. 학생과 감독관은 같은 브라우저여도 서로 다른 사람으로 알아본다.
+const ROLE = new URLSearchParams(location.search).has('admin') ? 'admin' : 'student';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -433,16 +440,26 @@ window.addEventListener('hashchange', followAddress);
 
 function toLobby(code) {
   show('lobby');
+  // 학생 주소에는 응시자 입장만, 감독관 주소에는 시험 만들기만
+  document.querySelector('.lobby > div:first-child').hidden = ROLE === 'admin';
+  $('admin-card').hidden = ROLE !== 'admin';
+  document.querySelector('.lobby').style.gridTemplateColumns = '1fr';
   $('top-code').hidden = true; $('top-level').hidden = true; $('timer').hidden = true;
   if (code) $('code-input').value = code;
   try { const n = localStorage.getItem('cos-name'); if (n && !$('name-input').value) $('name-input').value = n; } catch (e) {}
 }
 
 async function entered(info) {
+  // 역할이 주소와 맞지 않으면 들어가지 않는다(학생 주소에서 감독관 화면이 보이지 않게)
+  if (ROLE === 'admin' && !info.isAdmin) { leaveExam(); showError({ code: 'role/not-admin' }); toLobby(''); return; }
+  if (ROLE !== 'admin' && info.isAdmin) { leaveExam(); showError({ code: 'role/is-admin' }); toLobby(''); return; }
   inCode = info.code;
   if (location.hash !== '#' + info.code) history.replaceState(null, '', '#' + info.code);
   $('top-code').textContent = `${t('exam.code')} ${info.code}`; $('top-code').hidden = false;
   if (info.isAdmin) {
+    $('top-role').hidden = false;
+    const link = location.origin + location.pathname + '#' + info.code;
+    $('student-link').href = link; $('student-link').textContent = link;
     await Promise.all([loadBank('2'), loadBank('3')]);
     show('admin');
     warmUp().catch(() => {});
@@ -1013,7 +1030,7 @@ start({
   onConnection(on) { connOn = on; if (on) everConnected = true; setConn(); },
   onRoom,
   onError: showError,
-});
+}, ROLE);
 </script>
 </body>
 </html>

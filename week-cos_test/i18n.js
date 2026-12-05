@@ -128,6 +128,13 @@ const TEXT = {
     'admin.show.final': '최종 코드',
     'admin.show.history': '풀이 과정',
     'admin.level.all': '전체',
+    'role.admin': '감독관',
+    'lobby.admin.open': '감독관이세요? 감독관 화면 열기',
+    'lobby.student.open': '응시자 화면으로 가기',
+    'lobby.admin.only': '이 주소는 감독관용이에요. 학생은 ?admin 이 없는 주소로 들어와야 해요.',
+    'admin.studentlink': '학생에게 줄 주소',
+    'err.role/not-admin': '이 브라우저는 이 시험의 감독관이 아니에요. 시험을 만든 브라우저에서 감독관 주소(?admin)로 열어 주세요.',
+    'err.role/is-admin': '이 시험의 감독관이에요. 학생으로 보려면 다른 브라우저나 기기에서 학생 주소로 들어와 주세요.',
     'err.close': '오류 글 닫기',
     'err.base.init': 'Firebase 에 연결하지 못했어요.',
     'err.base.login': '익명 로그인에 실패했어요.',
@@ -288,6 +295,13 @@ const TEXT = {
     'admin.show.final': 'Final code',
     'admin.show.history': 'Solving process',
     'admin.level.all': 'All',
+    'role.admin': 'Proctor',
+    'lobby.admin.open': 'Are you the proctor? Open the proctor screen',
+    'lobby.student.open': 'Go to the student screen',
+    'lobby.admin.only': 'This address is for the proctor. Students should use the address without ?admin.',
+    'admin.studentlink': 'Address for students',
+    'err.role/not-admin': 'This browser is not the proctor of this exam. Open the proctor address (?admin) in the browser that created the exam.',
+    'err.role/is-admin': 'You are the proctor of this exam. To try it as a student, use another browser or device with the student address.',
     'err.close': 'Close error message',
     'err.base.init': 'Could not connect to Firebase.',
     'err.base.login': 'Anonymous sign-in failed.',
@@ -356,7 +370,7 @@ export function errorText(err) {
   const base = err.where ? t('err.base.' + err.where) : '';
   const key = 'err.' + (err.code || 'unknown');
   const known = (TEXT[lang][key] ?? TEXT.ko[key]) != null;
-  const userMistake = /^(room\/bad-code|room\/not-found|room\/not-in|name\/)/.test(err.code || '');
+  const userMistake = /^(role\/|level\/|room\/bad-code|room\/not-found|room\/not-in|name\/)/.test(err.code || '');
   if (userMistake) return t(key);
   const why = known ? t(key) : `${t('err.unknown')}${err.detail ? ' ' + err.detail : ''}`;
   return `${base} ${why}${err.code && err.code !== 'unknown' ? ` (code: ${err.code})` : ''}`.trim();
