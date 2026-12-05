@@ -1,0 +1,2193 @@
+[
+  {
+    "id": "3B01",
+    "type": "빈칸",
+    "title": "직사각형 넓이",
+    "title_en": "Rectangle Area",
+    "desc": "방바닥에 깔 매트의 넓이를 구하려고 해요.\n가로 길이 width 와 세로 길이 height 가 주어질 때, 직사각형의 넓이를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to find the area of a floor mat.\nGiven the width and the height, return the area of the rectangle.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(width, height):\n    area = @@@\n    return area",
+    "solution": "def solution(width, height):\n    area = width * height\n    return area",
+    "examples": [
+      {
+        "args": [
+          3,
+          4
+        ],
+        "expected": 12
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1,
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          10,
+          5
+        ],
+        "expected": 50
+      },
+      {
+        "args": [
+          0,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          12,
+          12
+        ],
+        "expected": 144
+      }
+    ]
+  },
+  {
+    "id": "3B02",
+    "type": "빈칸",
+    "title": "물건 총 가격",
+    "title_en": "Total Price",
+    "desc": "문구점에서 같은 공책을 여러 권 사요.\n공책 한 권의 가격 price 와 산 개수 count 가 주어질 때, 모두 얼마인지 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You buy several of the same notebook at a stationery store.\nGiven the price of one notebook and the count you bought, return the total cost.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(price, count):\n    total = price @@@ count\n    return total",
+    "solution": "def solution(price, count):\n    total = price * count\n    return total",
+    "examples": [
+      {
+        "args": [
+          1500,
+          3
+        ],
+        "expected": 4500
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1000,
+          1
+        ],
+        "expected": 1000
+      },
+      {
+        "args": [
+          700,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          250,
+          8
+        ],
+        "expected": 2000
+      },
+      {
+        "args": [
+          3000,
+          10
+        ],
+        "expected": 30000
+      }
+    ]
+  },
+  {
+    "id": "3B03",
+    "type": "빈칸",
+    "title": "짝수일까요",
+    "title_en": "Is It Even",
+    "desc": "수 n 이 짝수인지 알아보려고 해요.\nn 이 짝수이면 True, 홀수이면 False 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to check whether a number n is even.\nReturn True if n is even, and False if it is odd.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    if n @@@ 2 == @@@:\n        return True\n    else:\n        return False",
+    "solution": "def solution(n):\n    if n % 2 == 0:\n        return True\n    else:\n        return False",
+    "examples": [
+      {
+        "args": [
+          4
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          99
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "3B04",
+    "type": "빈칸",
+    "title": "더 큰 수",
+    "title_en": "The Bigger Number",
+    "desc": "두 친구가 각자 고른 수 a 와 b 가 있어요.\n두 수 중 더 큰 수를 return 해 주세요. 두 수가 같으면 그 수를 return 하면 돼요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Two friends each picked a number, a and b.\nReturn the bigger of the two. If they are equal, return that number.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(a, b):\n    if a @@@ b:\n        return a\n    else:\n        return b",
+    "solution": "def solution(a, b):\n    if a >= b:\n        return a\n    else:\n        return b",
+    "examples": [
+      {
+        "args": [
+          3,
+          8
+        ],
+        "expected": 8
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          10,
+          2
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          5,
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          -1,
+          -4
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "3B05",
+    "type": "빈칸",
+    "title": "절댓값 구하기",
+    "title_en": "Absolute Value",
+    "desc": "수 n 이 주어져요.\nn 이 음수이면 부호를 바꿔서, 0 이상이면 그대로 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given a number n.\nIf n is negative, flip its sign; otherwise keep it. Return the result.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    if n < 0:\n        n = @@@\n    return n",
+    "solution": "def solution(n):\n    if n < 0:\n        n = -n\n    return n",
+    "examples": [
+      {
+        "args": [
+          -5
+        ],
+        "expected": 5
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -100
+        ],
+        "expected": 100
+      },
+      {
+        "args": [
+          42
+        ],
+        "expected": 42
+      }
+    ]
+  },
+  {
+    "id": "3B06",
+    "type": "빈칸",
+    "title": "1부터 n까지 더하기",
+    "title_en": "Sum from 1 to n",
+    "desc": "1부터 n까지의 수를 모두 더하려고 해요.\n자연수 n 이 주어질 때, 1 + 2 + ... + n 의 값을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to add up all numbers from 1 to n.\nGiven a positive integer n, return 1 + 2 + ... + n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    total = 0\n    for i in range(1, @@@):\n        total += i\n    return total",
+    "solution": "def solution(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total",
+    "examples": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 15
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 55
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 5050
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 6
+      }
+    ]
+  },
+  {
+    "id": "3B07",
+    "type": "빈칸",
+    "title": "구구단 한 줄",
+    "title_en": "One Row of the Times Table",
+    "desc": "구구단의 한 단을 리스트로 만들려고 해요.\n단 dan 이 주어질 때, dan×1 부터 dan×9 까지의 값을 차례로 담은 리스트를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to make one row of the times table as a list.\nGiven dan, return a list of dan*1 through dan*9 in order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(dan):\n    result = []\n    for i in range(1, 10):\n        result.append(@@@)\n    return result",
+    "solution": "def solution(dan):\n    result = []\n    for i in range(1, 10):\n        result.append(dan * i)\n    return result",
+    "examples": [
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": [
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81
+        ]
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ]
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3B08",
+    "type": "빈칸",
+    "title": "양수 개수 세기",
+    "title_en": "Count the Positives",
+    "desc": "수가 담긴 리스트 numbers 가 주어져요.\n0 보다 큰 수가 몇 개인지 세어서 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given a list called numbers.\nCount how many numbers are greater than 0 and return the count.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(numbers):\n    count = 0\n    for x in numbers:\n        if x @@@ 0:\n            count @@@ 1\n    return count",
+    "solution": "def solution(numbers):\n    count = 0\n    for x in numbers:\n        if x > 0:\n            count += 1\n    return count",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            5
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -2,
+            -3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "3B09",
+    "type": "빈칸",
+    "title": "마지막 물건",
+    "title_en": "The Last Item",
+    "desc": "줄 서 있는 물건들의 이름이 리스트 items 에 담겨 있어요.\n맨 마지막 물건의 이름을 return 해 주세요. items 에는 물건이 1개 이상 있어요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The names of items in a line are stored in the list items.\nReturn the name of the very last item. items has at least one item.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(items):\n    last = items[@@@]\n    return last",
+    "solution": "def solution(items):\n    last = items[-1]\n    return last",
+    "examples": [
+      {
+        "args": [
+          [
+            "apple",
+            "banana",
+            "cherry"
+          ]
+        ],
+        "expected": "cherry"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            "pen"
+          ]
+        ],
+        "expected": "pen"
+      },
+      {
+        "args": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": "b"
+      },
+      {
+        "args": [
+          [
+            "cat",
+            "dog",
+            "fox",
+            "owl"
+          ]
+        ],
+        "expected": "owl"
+      },
+      {
+        "args": [
+          [
+            "x",
+            "y",
+            "z"
+          ]
+        ],
+        "expected": "z"
+      }
+    ]
+  },
+  {
+    "id": "3B10",
+    "type": "빈칸",
+    "title": "첫 글자",
+    "title_en": "First Letter",
+    "desc": "이름표에 첫 글자만 크게 적으려고 해요.\n단어 word 가 주어질 때, 첫 번째 글자를 return 해 주세요. word 는 빈 문자열이 아니에요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to write only the first letter big on a name tag.\nGiven a word, return its first letter. word is never empty.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(word):\n    return word[@@@]",
+    "solution": "def solution(word):\n    return word[0]",
+    "examples": [
+      {
+        "args": [
+          "python"
+        ],
+        "expected": "p"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "a"
+        ],
+        "expected": "a"
+      },
+      {
+        "args": [
+          "Hello"
+        ],
+        "expected": "H"
+      },
+      {
+        "args": [
+          "zebra"
+        ],
+        "expected": "z"
+      },
+      {
+        "args": [
+          "123"
+        ],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "3B11",
+    "type": "빈칸",
+    "title": "글자 반복하기",
+    "title_en": "Repeat a Word",
+    "desc": "응원 구호를 여러 번 외치려고 해요.\n문자열 word 와 횟수 n 이 주어질 때, word 를 n 번 이어 붙인 문자열을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to shout a cheer several times.\nGiven a string word and a number n, return word repeated n times in a row.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(word, n):\n    return word @@@ n",
+    "solution": "def solution(word, n):\n    return word * n",
+    "examples": [
+      {
+        "args": [
+          "go",
+          3
+        ],
+        "expected": "gogogo"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "ha",
+          1
+        ],
+        "expected": "ha"
+      },
+      {
+        "args": [
+          "yes",
+          0
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "a",
+          5
+        ],
+        "expected": "aaaaa"
+      },
+      {
+        "args": [
+          "hi",
+          2
+        ],
+        "expected": "hihi"
+      }
+    ]
+  },
+  {
+    "id": "3B12",
+    "type": "빈칸",
+    "title": "분을 시간으로",
+    "title_en": "Minutes to Hours",
+    "desc": "공부한 시간을 분으로 적어 두었어요.\n분 minutes 가 주어질 때, 몇 시간 몇 분인지 [시간, 분] 리스트로 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You wrote down your study time in minutes.\nGiven minutes, return how many hours and minutes it is as a list [hours, minutes].\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(minutes):\n    hours = minutes @@@ 60\n    rest = minutes @@@ 60\n    return [hours, rest]",
+    "solution": "def solution(minutes):\n    hours = minutes // 60\n    rest = minutes % 60\n    return [hours, rest]",
+    "examples": [
+      {
+        "args": [
+          135
+        ],
+        "expected": [
+          2,
+          15
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          59
+        ],
+        "expected": [
+          0,
+          59
+        ]
+      },
+      {
+        "args": [
+          60
+        ],
+        "expected": [
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          600
+        ],
+        "expected": [
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3B13",
+    "type": "빈칸",
+    "title": "내년 나이",
+    "title_en": "Age Next Year",
+    "desc": "올해 나이 age 가 주어져요.\n내년에는 몇 살이 되는지 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given your age this year.\nReturn how old you will be next year.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(age):\n    next_age = age + @@@\n    return next_age",
+    "solution": "def solution(age):\n    next_age = age + 1\n    return next_age",
+    "examples": [
+      {
+        "args": [
+          12
+        ],
+        "expected": 13
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          99
+        ],
+        "expected": 100
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 31
+      }
+    ]
+  },
+  {
+    "id": "3B14",
+    "type": "빈칸",
+    "title": "합격 불합격",
+    "title_en": "Pass or Fail",
+    "desc": "시험 점수 score 가 주어져요.\n60 점 이상이면 \"pass\", 60 점보다 낮으면 \"fail\" 을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given a test score.\nReturn \"pass\" if the score is 60 or more, and \"fail\" if it is lower than 60.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(score):\n    if score @@@ 60:\n        return \"pass\"\n    else:\n        return \"fail\"",
+    "solution": "def solution(score):\n    if score >= 60:\n        return \"pass\"\n    else:\n        return \"fail\"",
+    "examples": [
+      {
+        "args": [
+          75
+        ],
+        "expected": "pass"
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": "fail"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          60
+        ],
+        "expected": "pass"
+      },
+      {
+        "args": [
+          59
+        ],
+        "expected": "fail"
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": "pass"
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": "fail"
+      }
+    ]
+  },
+  {
+    "id": "3B15",
+    "type": "빈칸",
+    "title": "오늘 날씨",
+    "title_en": "Today's Weather",
+    "desc": "기온 temp 를 보고 날씨를 알려 주려고 해요.\n30 이상이면 \"hot\", 5 이하이면 \"cold\", 그 밖에는 \"mild\" 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to describe the weather from the temperature temp.\nReturn \"hot\" if it is 30 or more, \"cold\" if it is 5 or less, and \"mild\" otherwise.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(temp):\n    if temp >= 30:\n        return \"hot\"\n    elif temp @@@ 5:\n        return \"cold\"\n    else:\n        return \"mild\"",
+    "solution": "def solution(temp):\n    if temp >= 30:\n        return \"hot\"\n    elif temp <= 5:\n        return \"cold\"\n    else:\n        return \"mild\"",
+    "examples": [
+      {
+        "args": [
+          33
+        ],
+        "expected": "hot"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          30
+        ],
+        "expected": "hot"
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": "cold"
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": "mild"
+      },
+      {
+        "args": [
+          -10
+        ],
+        "expected": "cold"
+      },
+      {
+        "args": [
+          29
+        ],
+        "expected": "mild"
+      }
+    ]
+  },
+  {
+    "id": "3B16",
+    "type": "빈칸",
+    "title": "글자 개수 세기",
+    "title_en": "Count a Letter",
+    "desc": "단어 word 안에 글자 letter 가 몇 번 나오는지 세려고 해요.\n세어 본 횟수를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to count how many times the letter appears in word.\nReturn that count.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(word, letter):\n    count = 0\n    for ch in word:\n        if ch @@@ letter:\n            count += 1\n    return count",
+    "solution": "def solution(word, letter):\n    count = 0\n    for ch in word:\n        if ch == letter:\n            count += 1\n    return count",
+    "examples": [
+      {
+        "args": [
+          "banana",
+          "a"
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "apple",
+          "z"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "",
+          "a"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "aaa",
+          "a"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "Hello",
+          "l"
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "3B17",
+    "type": "빈칸",
+    "title": "우리 반 학생 수",
+    "title_en": "Class Size",
+    "desc": "우리 반 학생들의 이름이 리스트 students 에 담겨 있어요.\n학생이 모두 몇 명인지 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The names of the students in a class are stored in the list students.\nReturn how many students there are.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(students):\n    count = @@@(students)\n    return count",
+    "solution": "def solution(students):\n    count = len(students)\n    return count",
+    "examples": [
+      {
+        "args": [
+          [
+            "amy",
+            "ben",
+            "chris"
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            "dan"
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            "kim",
+            "lee"
+          ]
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "3B18",
+    "type": "빈칸",
+    "title": "두 배로 만들기",
+    "title_en": "Double Each Number",
+    "desc": "리스트 numbers 에 담긴 수를 모두 두 배로 만들려고 해요.\n각 수를 2 배 한 값을 차례로 담은 새 리스트를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to double every number in the list numbers.\nReturn a new list with each number multiplied by 2, in the same order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(numbers):\n    result = []\n    for x in numbers:\n        result.append(@@@)\n    return result",
+    "solution": "def solution(numbers):\n    result = []\n    for x in numbers:\n        result.append(x * 2)\n    return result",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          4,
+          6
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            -4,
+            5
+          ]
+        ],
+        "expected": [
+          -8,
+          10
+        ]
+      },
+      {
+        "args": [
+          [
+            10,
+            20,
+            30,
+            40
+          ]
+        ],
+        "expected": [
+          20,
+          40,
+          60,
+          80
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3B19",
+    "type": "빈칸",
+    "title": "세 수 중 가장 큰 수",
+    "title_en": "Biggest of Three",
+    "desc": "세 수 a, b, c 가 주어져요.\n셋 중 가장 큰 수를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given three numbers a, b and c.\nReturn the biggest of the three.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(a, b, c):\n    biggest = a\n    if b > biggest:\n        biggest = @@@\n    if c > biggest:\n        biggest = @@@\n    return biggest",
+    "solution": "def solution(a, b, c):\n    biggest = a\n    if b > biggest:\n        biggest = b\n    if c > biggest:\n        biggest = c\n    return biggest",
+    "examples": [
+      {
+        "args": [
+          3,
+          9,
+          5
+        ],
+        "expected": 9
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1,
+          2,
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          7,
+          7,
+          7
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          10,
+          1,
+          2
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          -5,
+          -2,
+          -9
+        ],
+        "expected": -2
+      }
+    ]
+  },
+  {
+    "id": "3B20",
+    "type": "빈칸",
+    "title": "윤년 알아보기",
+    "title_en": "Leap Year Check",
+    "desc": "연도 year 가 윤년인지 알아보려고 해요.\n400 으로 나누어떨어지면 윤년, 100 으로 나누어떨어지면 윤년이 아니고, 그 밖에는 4 로 나누어떨어질 때 윤년이에요.\n윤년이면 True, 아니면 False 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to check whether year is a leap year.\nIf it divides by 400 it is a leap year; if it divides by 100 it is not; otherwise it is a leap year when it divides by 4.\nReturn True for a leap year, and False otherwise.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(year):\n    if year % 400 == 0:\n        return True\n    if year % @@@ == 0:\n        return False\n    return year % 4 @@@ 0",
+    "solution": "def solution(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+    "examples": [
+      {
+        "args": [
+          2024
+        ],
+        "expected": true
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          2023
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          1900
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          2000
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          2100
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          2028
+        ],
+        "expected": true
+      }
+    ]
+  },
+  {
+    "id": "3B21",
+    "type": "빈칸",
+    "title": "거스름돈",
+    "title_en": "Change",
+    "desc": "가게에서 물건을 사고 돈을 냈어요.\n낸 돈 paid 와 물건값 price 가 주어질 때, 돌려받을 거스름돈을 return 해 주세요. paid 는 price 이상이에요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You paid for something at a store.\nGiven the money you paid and the price, return the change you get back. paid is never less than price.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(paid, price):\n    change = @@@\n    return change",
+    "solution": "def solution(paid, price):\n    change = paid - price\n    return change",
+    "examples": [
+      {
+        "args": [
+          5000,
+          3200
+        ],
+        "expected": 1800
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1000,
+          1000
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          10000,
+          1
+        ],
+        "expected": 9999
+      },
+      {
+        "args": [
+          700,
+          450
+        ],
+        "expected": 250
+      },
+      {
+        "args": [
+          50000,
+          12300
+        ],
+        "expected": 37700
+      }
+    ]
+  },
+  {
+    "id": "3B22",
+    "type": "빈칸",
+    "title": "앨범 쪽수",
+    "title_en": "Album Pages",
+    "desc": "사진을 앨범에 넣으려고 해요. 한 쪽에는 사진을 per_page 장까지 넣을 수 있어요.\n사진 수 photos 와 per_page 가 주어질 때, 필요한 쪽수를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are putting photos into an album. Each page holds up to per_page photos.\nGiven the number of photos and per_page, return how many pages you need.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(photos, per_page):\n    pages = photos @@@ per_page\n    if photos % per_page @@@ 0:\n        pages += 1\n    return pages",
+    "solution": "def solution(photos, per_page):\n    pages = photos // per_page\n    if photos % per_page != 0:\n        pages += 1\n    return pages",
+    "examples": [
+      {
+        "args": [
+          10,
+          4
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          8,
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          0,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          6
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          25,
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          26,
+          5
+        ],
+        "expected": 6
+      }
+    ]
+  },
+  {
+    "id": "3B23",
+    "type": "빈칸",
+    "title": "점수 평균",
+    "title_en": "Average Score",
+    "desc": "몇 번 본 쪽지 시험 점수가 리스트 scores 에 담겨 있어요.\n점수의 합을 점수 개수로 나눈 몫(소수점 아래는 버림)을 return 해 주세요. scores 는 비어 있지 않아요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Your quiz scores are stored in the list scores.\nReturn the sum of the scores divided by the number of scores, dropping anything after the decimal point. scores is never empty.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    total = @@@(scores)\n    average = total @@@ len(scores)\n    return average",
+    "solution": "def solution(scores):\n    total = sum(scores)\n    average = total // len(scores)\n    return average",
+    "examples": [
+      {
+        "args": [
+          [
+            80,
+            90,
+            100
+          ]
+        ],
+        "expected": 90
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            50
+          ]
+        ],
+        "expected": 50
+      },
+      {
+        "args": [
+          [
+            70,
+            75
+          ]
+        ],
+        "expected": 72
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            100,
+            99,
+            98,
+            97
+          ]
+        ],
+        "expected": 98
+      }
+    ]
+  },
+  {
+    "id": "3B24",
+    "type": "빈칸",
+    "title": "등급 매기기",
+    "title_en": "Grade by Score",
+    "desc": "점수 score 에 따라 등급을 정해요.\n90 이상은 \"A\", 80 이상은 \"B\", 70 이상은 \"C\", 그보다 낮으면 \"F\" 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You decide a grade from the score.\nReturn \"A\" for 90 or more, \"B\" for 80 or more, \"C\" for 70 or more, and \"F\" for anything lower.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= @@@:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    else:\n        return \"F\"",
+    "solution": "def solution(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    else:\n        return \"F\"",
+    "examples": [
+      {
+        "args": [
+          85
+        ],
+        "expected": "B"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          90
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          70
+        ],
+        "expected": "C"
+      },
+      {
+        "args": [
+          69
+        ],
+        "expected": "F"
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": "F"
+      },
+      {
+        "args": [
+          89
+        ],
+        "expected": "B"
+      }
+    ]
+  },
+  {
+    "id": "3B25",
+    "type": "빈칸",
+    "title": "홀수만 더하기",
+    "title_en": "Sum of Odd Numbers",
+    "desc": "1부터 n까지의 수 중에서 홀수만 더하려고 해요.\n자연수 n 이 주어질 때, 홀수들의 합을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to add only the odd numbers from 1 to n.\nGiven a positive integer n, return the sum of the odd numbers.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 2 @@@ 1:\n            total += i\n    return total",
+    "solution": "def solution(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 2 == 1:\n            total += i\n    return total",
+    "examples": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 9
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 25
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 16
+      }
+    ]
+  },
+  {
+    "id": "3B26",
+    "type": "빈칸",
+    "title": "자릿수 세기",
+    "title_en": "Count the Digits",
+    "desc": "0 이상의 정수 n 이 몇 자리 수인지 알고 싶어요.\nn 의 자릿수를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to know how many digits the whole number n (0 or more) has.\nReturn the number of digits in n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    count = 1\n    while n >= 10:\n        n = n @@@ 10\n        count += 1\n    return count",
+    "solution": "def solution(n):\n    count = 1\n    while n >= 10:\n        n = n // 10\n        count += 1\n    return count",
+    "examples": [
+      {
+        "args": [
+          1234
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          100000
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          99
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "3B27",
+    "type": "빈칸",
+    "title": "카운트다운",
+    "title_en": "Countdown",
+    "desc": "로켓 발사 전에 수를 거꾸로 셀 거예요.\n자연수 n 이 주어질 때, n 부터 1 까지 거꾸로 담은 리스트를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You count down before a rocket launch.\nGiven a positive integer n, return a list from n down to 1.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    result = []\n    for i in range(n, @@@, @@@):\n        result.append(i)\n    return result",
+    "solution": "def solution(n):\n    result = []\n    for i in range(n, 0, -1):\n        result.append(i)\n    return result",
+    "examples": [
+      {
+        "args": [
+          5
+        ],
+        "expected": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          3,
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3B28",
+    "type": "빈칸",
+    "title": "크게 외치기",
+    "title_en": "Shout It Out",
+    "desc": "단어를 모두 대문자로 바꿔서 크게 외치려고 해요.\n영어 단어 word 가 주어질 때, 모두 대문자로 바꾼 문자열을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to shout a word in all capital letters.\nGiven an English word, return it with every letter changed to uppercase.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(word):\n    return word.@@@",
+    "solution": "def solution(word):\n    return word.upper()",
+    "examples": [
+      {
+        "args": [
+          "hello"
+        ],
+        "expected": "HELLO"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "A"
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "Python"
+        ],
+        "expected": "PYTHON"
+      },
+      {
+        "args": [
+          "abc123"
+        ],
+        "expected": "ABC123"
+      }
+    ]
+  },
+  {
+    "id": "3B29",
+    "type": "빈칸",
+    "title": "가장 싼 가격",
+    "title_en": "Cheapest Price",
+    "desc": "여러 가게의 같은 과자 가격이 리스트 prices 에 담겨 있어요.\n가장 싼 가격을 return 해 주세요. prices 는 비어 있지 않아요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The prices of the same snack at several stores are in the list prices.\nReturn the cheapest price. prices is never empty.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(prices):\n    lowest = @@@(prices)\n    return lowest",
+    "solution": "def solution(prices):\n    lowest = min(prices)\n    return lowest",
+    "examples": [
+      {
+        "args": [
+          [
+            1200,
+            900,
+            1500
+          ]
+        ],
+        "expected": 900
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            500
+          ]
+        ],
+        "expected": 500
+      },
+      {
+        "args": [
+          [
+            300,
+            300
+          ]
+        ],
+        "expected": 300
+      },
+      {
+        "args": [
+          [
+            999,
+            1000,
+            1001
+          ]
+        ],
+        "expected": 999
+      },
+      {
+        "args": [
+          [
+            2000,
+            100,
+            50,
+            70
+          ]
+        ],
+        "expected": 50
+      }
+    ]
+  },
+  {
+    "id": "3B30",
+    "type": "빈칸",
+    "title": "정사각형 둘레",
+    "title_en": "Square Perimeter",
+    "desc": "정사각형 모양 텃밭에 울타리를 치려고 해요.\n한 변의 길이 side 가 주어질 때, 울타리의 전체 길이(둘레)를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to put a fence around a square garden.\nGiven the length of one side, return the total length of the fence (the perimeter).\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(side):\n    return side * @@@",
+    "solution": "def solution(side):\n    return side * 4",
+    "examples": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 20
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          25
+        ],
+        "expected": 100
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 400
+      }
+    ]
+  },
+  {
+    "id": "3B31",
+    "type": "빈칸",
+    "title": "남는 사탕",
+    "title_en": "Leftover Candy",
+    "desc": "사탕 candies 개를 친구 kids 명에게 똑같이 나눠 주려고 해요.\n모두 똑같이 나눠 주고 남는 사탕의 개수를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You share candies equally among kids friends.\nReturn how many candies are left over after everyone gets the same amount.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(candies, kids):\n    left = candies @@@ kids\n    return left",
+    "solution": "def solution(candies, kids):\n    left = candies % kids\n    return left",
+    "examples": [
+      {
+        "args": [
+          17,
+          5
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          10,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          3,
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          0,
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          100,
+          7
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "3B32",
+    "type": "빈칸",
+    "title": "배수일까요",
+    "title_en": "Is It a Multiple",
+    "desc": "수 n 이 수 k 의 배수인지 알아보려고 해요.\nn 이 k 로 나누어떨어지면 True, 아니면 False 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to check whether n is a multiple of k.\nReturn True if n divides evenly by k, and False otherwise.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n, k):\n    return n @@@ k == 0",
+    "solution": "def solution(n, k):\n    return n % k == 0",
+    "examples": [
+      {
+        "args": [
+          12,
+          3
+        ],
+        "expected": true
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          13,
+          3
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          0,
+          5
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          7,
+          7
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          100,
+          6
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "3B33",
+    "type": "빈칸",
+    "title": "더 긴 단어",
+    "title_en": "The Longer Word",
+    "desc": "두 단어 a 와 b 가 주어져요.\n글자 수가 더 많은 단어를 return 해 주세요. 글자 수가 같으면 a 를 return 해요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given two words, a and b.\nReturn the word with more letters. If they have the same length, return a.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(a, b):\n    if len(a) @@@ len(b):\n        return a\n    else:\n        return b",
+    "solution": "def solution(a, b):\n    if len(a) >= len(b):\n        return a\n    else:\n        return b",
+    "examples": [
+      {
+        "args": [
+          "cat",
+          "horse"
+        ],
+        "expected": "horse"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "apple",
+          "fig"
+        ],
+        "expected": "apple"
+      },
+      {
+        "args": [
+          "dog",
+          "cow"
+        ],
+        "expected": "dog"
+      },
+      {
+        "args": [
+          "",
+          "a"
+        ],
+        "expected": "a"
+      },
+      {
+        "args": [
+          "sun",
+          ""
+        ],
+        "expected": "sun"
+      }
+    ]
+  },
+  {
+    "id": "3B34",
+    "type": "빈칸",
+    "title": "처음과 끝 더하기",
+    "title_en": "First Plus Last",
+    "desc": "수가 담긴 리스트 numbers 가 주어져요.\n맨 앞의 수와 맨 뒤의 수를 더한 값을 return 해 주세요. numbers 에는 수가 1개 이상 있어요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are given a list of numbers.\nReturn the first number plus the last number. numbers has at least one number.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(numbers):\n    return numbers[0] + numbers[@@@]",
+    "solution": "def solution(numbers):\n    return numbers[0] + numbers[-1]",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            5,
+            9
+          ]
+        ],
+        "expected": 10
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            4
+          ]
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          [
+            10,
+            -3
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            2,
+            4,
+            6,
+            8
+          ]
+        ],
+        "expected": 10
+      }
+    ]
+  },
+  {
+    "id": "3B35",
+    "type": "빈칸",
+    "title": "짝수만 모으기",
+    "title_en": "Collect the Evens",
+    "desc": "리스트 numbers 에서 짝수만 골라내려고 해요.\n짝수만 원래 순서대로 담은 새 리스트를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to pick out only the even numbers from the list numbers.\nReturn a new list of just the even numbers, in their original order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(numbers):\n    evens = []\n    for x in numbers:\n        if x % 2 == 0:\n            evens.append(@@@)\n    return evens",
+    "solution": "def solution(numbers):\n    evens = []\n    for x in numbers:\n        if x % 2 == 0:\n            evens.append(x)\n    return evens",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          2,
+          4
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            0,
+            10
+          ]
+        ],
+        "expected": [
+          0,
+          10
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            8,
+            9,
+            12,
+            -2
+          ]
+        ],
+        "expected": [
+          8,
+          12,
+          -2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3B36",
+    "type": "빈칸",
+    "title": "점수 차이",
+    "title_en": "Score Range",
+    "desc": "반 친구들의 점수가 리스트 scores 에 담겨 있어요.\n가장 높은 점수와 가장 낮은 점수의 차이를 return 해 주세요. scores 는 비어 있지 않아요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Your classmates' scores are in the list scores.\nReturn the difference between the highest and the lowest score. scores is never empty.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    return @@@(scores) - @@@(scores)",
+    "solution": "def solution(scores):\n    return max(scores) - min(scores)",
+    "examples": [
+      {
+        "args": [
+          [
+            70,
+            95,
+            80
+          ]
+        ],
+        "expected": 25
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            50
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            60,
+            60
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            100
+          ]
+        ],
+        "expected": 100
+      },
+      {
+        "args": [
+          [
+            88,
+            72,
+            91,
+            65
+          ]
+        ],
+        "expected": 26
+      }
+    ]
+  },
+  {
+    "id": "3B37",
+    "type": "빈칸",
+    "title": "저금하기",
+    "title_en": "Saving Money",
+    "desc": "매일 per_day 원씩 저금해서 goal 원을 모으려고 해요.\n모은 돈이 goal 원 이상이 되려면 며칠이 걸리는지 return 해 주세요. per_day 는 0 보다 커요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You save per_day won every day to reach goal won.\nReturn how many days it takes until your savings reach goal or more. per_day is greater than 0.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(goal, per_day):\n    saved = 0\n    days = 0\n    while saved @@@ goal:\n        saved += per_day\n        days += 1\n    return days",
+    "solution": "def solution(goal, per_day):\n    saved = 0\n    days = 0\n    while saved < goal:\n        saved += per_day\n        days += 1\n    return days",
+    "examples": [
+      {
+        "args": [
+          1000,
+          300
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0,
+          100
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          500,
+          500
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          501,
+          500
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          10,
+          1
+        ],
+        "expected": 10
+      }
+    ]
+  },
+  {
+    "id": "3B38",
+    "type": "빈칸",
+    "title": "1부터 n까지 곱하기",
+    "title_en": "Product from 1 to n",
+    "desc": "1부터 n까지의 수를 모두 곱하려고 해요.\n자연수 n 이 주어질 때, 1 × 2 × ... × n 의 값을 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to multiply all numbers from 1 to n.\nGiven a positive integer n, return 1 * 2 * ... * n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    result = @@@\n    for i in range(1, n + 1):\n        result = result @@@ i\n    return result",
+    "solution": "def solution(n):\n    result = 1\n    for i in range(1, n + 1):\n        result = result * i\n    return result",
+    "examples": [
+      {
+        "args": [
+          4
+        ],
+        "expected": 24
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 3628800
+      }
+    ]
+  },
+  {
+    "id": "3B39",
+    "type": "빈칸",
+    "title": "시간을 초로",
+    "title_en": "Time to Seconds",
+    "desc": "달리기 기록을 초로만 나타내려고 해요.\n시간 hours 와 분 minutes 가 주어질 때, 모두 몇 초인지 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to show a running record in seconds only.\nGiven hours and minutes, return the total number of seconds.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(hours, minutes):\n    return hours * @@@ + minutes * 60",
+    "solution": "def solution(hours, minutes):\n    return hours * 3600 + minutes * 60",
+    "examples": [
+      {
+        "args": [
+          1,
+          30
+        ],
+        "expected": 5400
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 60
+      },
+      {
+        "args": [
+          2,
+          0
+        ],
+        "expected": 7200
+      },
+      {
+        "args": [
+          3,
+          15
+        ],
+        "expected": 11700
+      }
+    ]
+  },
+  {
+    "id": "3B40",
+    "type": "빈칸",
+    "title": "놀이기구 타기",
+    "title_en": "Ride Check",
+    "desc": "놀이기구는 키가 120 이상이고 나이가 8 이상이어야 탈 수 있어요.\n키 height 와 나이 age 가 주어질 때, 탈 수 있으면 \"yes\", 없으면 \"no\" 를 return 해 주세요.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "To get on a ride, you must be 120 or taller and 8 or older.\nGiven height and age, return \"yes\" if you can ride, and \"no\" if you cannot.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(height, age):\n    if height >= 120 @@@ age >= 8:\n        return \"yes\"\n    else:\n        return \"no\"",
+    "solution": "def solution(height, age):\n    if height >= 120 and age >= 8:\n        return \"yes\"\n    else:\n        return \"no\"",
+    "examples": [
+      {
+        "args": [
+          130,
+          9
+        ],
+        "expected": "yes"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          120,
+          8
+        ],
+        "expected": "yes"
+      },
+      {
+        "args": [
+          119,
+          10
+        ],
+        "expected": "no"
+      },
+      {
+        "args": [
+          150,
+          7
+        ],
+        "expected": "no"
+      },
+      {
+        "args": [
+          100,
+          5
+        ],
+        "expected": "no"
+      }
+    ]
+  }
+]

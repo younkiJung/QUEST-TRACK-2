@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COS PRO Python 모의시험</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<style>
+  :root {
+    --bg: #eef1f6;
+    --panel: #ffffff;
+    --ink: #1c2333;
+    --sub: #55607a;
+    --line: #d6dce8;
+    --top: #1f2a44;
+    --top-ink: #ffffff;
+    --main: #2457c5;
+    --main-hover: #1b47a6;
+    --main-ink: #ffffff;
+    --soft: #e7eefc;
+    --ok: #157347;
+    --ok-bg: #e3f4ea;
+    --bad: #b42318;
+    --bad-bg: #fdecea;
+    --warn: #b54708;
+    --warn-bg: #fff4e5;
+    --code-bg: #f7f8fb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  button { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* 위쪽 막대: 시험 이름 · 시험 코드 · 남은 시간 · 연결 · 언어 */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--top); color: var(--top-ink); display: flex; align-items: center; gap: 12px; padding: 8px 16px; flex-wrap: wrap; }
+  .topbar .brand { font-weight: 800; font-size: 17px; }
+  .topbar .chip { background: rgba(255,255,255,.12); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+  .topbar .spacer { flex: 1; }
+  .timer { display: flex; align-items: baseline; gap: 8px; background: #fff; color: var(--top); border-radius: 12px; padding: 2px 14px; }
+  .timer .label { font-size: 13px; font-weight: 700; }
+  .timer .clock { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+  .timer.low { background: var(--bad); color: #fff; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .75; } }
+  .conn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+  .conn .dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa4b8; }
+  .conn.on .dot { background: #4ade80; }
+  .conn.bad { color: #ffb4a8; }
+  .lang { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+  .lang:hover { background: rgba(255,255,255,.12); }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  h1 { font-size: 24px; margin: 0 0 12px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .hint { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
+  .error { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; display: flex; gap: 8px; white-space: pre-wrap; }
+  .error p { margin: 0; flex: 1; }
+  .error button { background: none; border: 0; color: var(--bad); font-size: 18px; cursor: pointer; }
+  .notice { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-weight: 600; }
+
+  .btn { border-radius: 10px; padding: 9px 16px; min-height: 42px; cursor: pointer; font-weight: 700; border: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+  .btn.main { background: var(--main); color: var(--main-ink); }
+  .btn.main:hover:not(:disabled) { background: var(--main-hover); }
+  .btn.soft { background: var(--soft); color: var(--main); }
+  .btn.soft:hover:not(:disabled) { border-color: var(--main); }
+  .btn.line { background: var(--panel); color: var(--ink); border-color: var(--line); }
+  .btn.line:hover:not(:disabled) { border-color: var(--sub); }
+  .btn.danger { background: var(--bad); color: #fff; }
+  .btn.ok { background: var(--ok); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn:focus-visible, .lang:focus-visible, .qtab:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px; }
+  input[type=text] { font: inherit; width: 100%; padding: 9px 12px; border: 2px solid var(--line); border-radius: 10px; min-height: 44px; background: #fff; color: var(--ink); }
+  input[type=text]:focus { border-color: var(--main); outline: none; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .row > .grow { flex: 1 1 180px; }
+
+  /* 입장 화면 */
+  .lobby { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  .rules { margin: 0; padding-left: 20px; }
+  .rules li { margin: 4px 0; }
+  .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .level-opt { position: relative; }
+  .level-opt input { position: absolute; opacity: 0; }
+  .level-opt span { display: block; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+  .level-opt b { display: block; font-size: 17px; }
+  .level-opt small { color: var(--sub); font-size: 13px; }
+  .level-opt input:checked + span { border-color: var(--main); background: var(--soft); }
+  .level-opt input:focus-visible + span { outline: 3px solid #f59e0b; }
+  .bigcode { font-size: 34px; font-weight: 800; letter-spacing: 6px; font-family: ui-monospace, Consolas, monospace; color: var(--main); }
+
+  /* 시험 화면 (실제 시험처럼: 문제 번호 · 왼쪽 문제 · 오른쪽 코드와 결과) */
+  .qtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .qtab { border: 2px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 12px; cursor: pointer; font-weight: 700; min-width: 52px; }
+  .qtab.cur { border-color: var(--main); background: var(--main); color: #fff; }
+  .qtab .mark { margin-left: 4px; }
+  .qtabs .save { margin-left: auto; font-size: 13px; color: var(--sub); }
+  .exam-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; }
+  .problem { max-height: calc(100vh - 200px); overflow: auto; }
+  .ptype { display: inline-block; background: var(--soft); color: var(--main); border-radius: 999px; padding: 0 10px; font-size: 13px; font-weight: 700; margin-right: 6px; }
+  .ptitle { font-size: 20px; font-weight: 800; margin: 6px 0 10px; }
+  .pdesc { white-space: pre-wrap; }
+  table.ex { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; }
+  table.ex th, table.ex td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.ex th { background: var(--code-bg); font-weight: 700; }
+  code, pre, .mono { font-family: ui-monospace, Consolas, "D2Coding", monospace; }
+  .code-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .editor-box { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .editor-box .CodeMirror { height: 46vh; min-height: 260px; font-size: 15px; font-family: ui-monospace, Consolas, "D2Coding", monospace; }
+  .editor-box textarea.fallback { width: 100%; height: 46vh; min-height: 260px; border: 0; padding: 10px; font: 15px ui-monospace, Consolas, monospace; resize: vertical; }
+  .cm-blank { background: #ffe58a; color: #7a4300; font-weight: 800; border-radius: 3px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tools .spacer { flex: 1; }
+  .output { background: #10151f; color: #e6edf6; border-radius: 10px; padding: 10px 12px; min-height: 140px; max-height: 32vh; overflow: auto; font-size: 14px; }
+  .output .head { color: #9fb3d1; font-weight: 700; margin-bottom: 6px; }
+  .output .okline { color: #6ee7a8; }
+  .output .badline { color: #ff9b8f; }
+  .output pre { margin: 4px 0; white-space: pre-wrap; }
+  .verdict { border-radius: 10px; padding: 10px 12px; font-weight: 800; }
+  .verdict.ok { background: var(--ok-bg); color: var(--ok); }
+  .verdict.bad { background: var(--bad-bg); color: var(--bad); }
+  .exam-foot { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .exam-foot .spacer { flex: 1; }
+  .locked { position: fixed; inset: 0; background: rgba(16, 21, 31, .55); display: flex; align-items: center; justify-content: center; z-index: 30; }
+  .locked .card { max-width: 420px; text-align: center; font-weight: 700; }
+
+  /* 끝난 화면 */
+  .done-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .done-list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+  /* 감독관 화면 */
+  .admin-head { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .admin-head .spacer { flex: 1; }
+  .status-pill { border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 14px; background: var(--soft); color: var(--main); }
+  .status-pill.running { background: var(--ok-bg); color: var(--ok); }
+  .status-pill.ended { background: var(--bad-bg); color: var(--bad); }
+  .table-wrap { overflow-x: auto; }
+  table.takers { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.takers th, table.takers td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; white-space: nowrap; }
+  table.takers th { color: var(--sub); font-size: 13px; }
+  .on-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #9aa4b8; margin-right: 4px; }
+  .on-dot.on { background: var(--ok); }
+  .pass { color: var(--ok); font-weight: 800; }
+  .fail { color: var(--bad); font-weight: 800; }
+  dialog { border: 0; border-radius: 14px; padding: 0; width: min(1100px, 96vw); max-height: 92vh; }
+  dialog::backdrop { background: rgba(16, 21, 31, .5); }
+  .dlg { padding: 16px; }
+  .dlg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; background: #fff; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .dlg-head .spacer { flex: 1; }
+  .q-block { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; }
+  .q-block pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-x: auto; margin: 6px 0; font-size: 13px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .timeline { list-style: none; padding: 0; margin: 6px 0 0; }
+  .timeline li { border-left: 3px solid var(--line); padding: 2px 0 6px 10px; margin-left: 4px; }
+  .timeline li.ok { border-color: var(--ok); }
+  .timeline li.bad { border-color: var(--bad); }
+  .timeline summary { cursor: pointer; font-size: 14px; }
+  @media (max-width: 900px) {
+    .lobby, .exam-grid, .two { grid-template-columns: 1fr; }
+    .problem { max-height: none; }
+    .timer .clock { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .timer.low { animation: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand" data-i18n="app.title">COS PRO Python 모의시험</span>
+  <span id="top-code" class="chip" hidden></span>
+  <span id="top-level" class="chip" hidden></span>
+  <span class="spacer"></span>
+  <div id="timer" class="timer" hidden><span class="label" data-i18n="exam.left">남은 시간</span><span id="clock" class="clock">25:00</span></div>
+  <span id="conn" class="conn"><span class="dot"></span><span id="conn-text">접속 준비 중…</span></span>
+  <button id="lang" class="lang" type="button" data-i18n="lang.switch">English</button>
+</header>
+
+<main>
+  <div id="error" class="error" role="alert" hidden><p id="error-text"></p><button id="error-close" data-i18n-aria="err.close" aria-label="오류 글 닫기">✕</button></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <!-- 입장 -->
+  <section id="lobby" hidden>
+    <div class="lobby">
+      <div>
+        <div class="card">
+          <h2 data-i18n="lobby.taker.title">응시자 입장</h2>
+          <form id="join-form" autocomplete="off">
+            <label data-i18n="lobby.level">시험 급수</label>
+            <div class="levels" role="radiogroup">
+              <label class="level-opt"><input type="radio" name="level" value="2"><span><b data-i18n="level.2">COS PRO 2급</b><small data-i18n="level.2.desc"></small></span></label>
+              <label class="level-opt"><input type="radio" name="level" value="3"><span><b data-i18n="level.3">3급 (기초)</b><small data-i18n="level.3.desc"></small></span></label>
+            </div>
+            <div class="row">
+              <div class="grow"><label for="code-input" data-i18n="lobby.code">시험 코드</label><input type="text" id="code-input" maxlength="4" class="mono" placeholder="AB12"></div>
+              <div class="grow"><label for="name-input" data-i18n="lobby.name">이름</label><input type="text" id="name-input" maxlength="10" data-i18n-ph="lobby.name.ph"></div>
+              <button id="join" class="btn main" type="submit" data-i18n="lobby.enter">입장하기</button>
+            </div>
+            <p class="hint" data-i18n="lobby.privacy"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h2 data-i18n="lobby.rules.title">시험 안내</h2>
+          <ul class="rules">
+            <li data-i18n="lobby.rules.1"></li>
+            <li data-i18n="lobby.rules.2"></li>
+            <li data-i18n="lobby.rules.3"></li>
+            <li data-i18n="lobby.rules.4"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="lobby.admin.title">감독관</h2>
+        <form id="admin-form" autocomplete="off" class="row">
+          <div class="grow"><label for="admin-name" data-i18n="lobby.admin.name">감독관 이름</label><input type="text" id="admin-name" maxlength="10" value="감독관"></div>
+          <button id="create" class="btn soft" type="submit" data-i18n="lobby.admin.create">새 시험 만들기</button>
+        </form>
+        <p class="hint" data-i18n="lobby.admin.note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 응시자: 시작 기다리기 -->
+  <section id="wait" class="card" hidden>
+    <h1 data-i18n="wait.title">시험 시작을 기다리는 중</h1>
+    <p id="wait-hello"></p>
+    <p data-i18n="wait.body"></p>
+    <ul class="rules">
+      <li data-i18n="lobby.rules.1"></li>
+      <li data-i18n="lobby.rules.2"></li>
+      <li data-i18n="lobby.rules.4"></li>
+    </ul>
+    <p class="hint" id="runner-status"></p>
+  </section>
+
+  <!-- 응시자: 시험 -->
+  <section id="exam" hidden>
+    <nav class="qtabs" id="qtabs"></nav>
+    <div class="exam-grid">
+      <article class="card problem" id="problem"></article>
+      <div class="code-side">
+        <div class="editor-box" id="editor"></div>
+        <div class="tools">
+          <button id="btn-reset" class="btn line" type="button" data-i18n="exam.reset">초기화</button>
+          <span class="spacer"></span>
+          <button id="btn-run" class="btn soft" type="button" data-i18n="exam.run">코드 실행</button>
+          <button id="btn-submit" class="btn main" type="button" data-i18n="exam.submit">제출(채점)</button>
+        </div>
+        <div id="verdict" class="verdict" hidden></div>
+        <div class="output" id="output" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="exam-foot">
+      <button id="btn-prev" class="btn line" type="button" data-i18n="exam.prev">이전 문제</button>
+      <button id="btn-next" class="btn line" type="button" data-i18n="exam.next">다음 문제</button>
+      <span class="spacer"></span>
+      <button id="btn-finish" class="btn danger" type="button" data-i18n="exam.finish">시험 마치기</button>
+    </div>
+  </section>
+
+  <!-- 응시자: 끝 -->
+  <section id="done" class="card" hidden>
+    <h1 data-i18n="done.title">답안을 제출했어요</h1>
+    <p id="done-score" style="font-size:22px;font-weight:800"></p>
+    <ul class="done-list" id="done-list"></ul>
+    <p class="hint" data-i18n="done.note"></p>
+  </section>
+
+  <!-- 감독관 -->
+  <section id="admin" hidden>
+    <div class="card">
+      <div class="admin-head">
+        <div>
+          <div class="hint" style="margin:0" data-i18n="admin.share"></div>
+          <span id="admin-code" class="bigcode"></span>
+          <button id="admin-copy" class="btn line" type="button" data-i18n="admin.copy">코드 복사</button>
+        </div>
+        <span id="admin-status" class="status-pill"></span>
+        <span class="spacer"></span>
+        <button id="admin-start" class="btn ok" type="button"></button>
+        <button id="admin-end" class="btn danger" type="button" data-i18n="admin.end">시험 끝내기</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="admin-head">
+        <h2 id="admin-count" style="margin:0"></h2>
+        <span class="spacer"></span>
+        <button id="admin-grade" class="btn soft" type="button" data-i18n="admin.grade">결과 채점하기</button>
+        <button id="admin-csv" class="btn line" type="button" data-i18n="admin.csv">결과 내려받기 (CSV)</button>
+        <button id="admin-ai-all" class="btn line" type="button" data-i18n="admin.ai.all">전체 AI 검토용 글 내려받기</button>
+      </div>
+      <p class="hint" id="admin-graded"></p>
+      <p class="hint" data-i18n="admin.ai.help"></p>
+      <div class="table-wrap"><table class="takers" id="takers"></table></div>
+      <p class="hint" data-i18n="admin.passline"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail"><div class="dlg">
+  <div class="dlg-head">
+    <h2 id="detail-title" style="margin:0"></h2>
+    <span class="spacer"></span>
+    <button id="detail-ai" class="btn soft" type="button" data-i18n="admin.ai">AI 검토용 글 복사</button>
+    <button id="detail-close" class="btn line" type="button" data-i18n="admin.close">닫기</button>
+  </div>
+  <div id="detail-body"></div>
+</div></dialog>
+
+<div id="locked" class="locked" hidden><div class="card" id="locked-text"></div></div>
+
+<script type="module">
+import { start, createExam, joinExam, rejoinExam, leaveExam, saveAnswer, saveResult, appendLog, finishExam, startExam, endExam, serverNow, normalizeCode } from './exam.js';
+import { runCases, grade, warmUp, setRunnerStatus, allCases } from './runner.js';
+import { t, getLang, setLang, applyStatic, errorText, runErrorText } from './i18n.js';
+
+// ---------- 시험 규칙 ----------
+const DURATION_MIN = 25;                                 // 시험 시간 25분
+const PICK = { '빈칸': 2, '수정': 1, '작성': 2 };          // 5문제 = 빈칸 2 · 수정 1 · 작성 2
+const POINTS = 200;                                      // 문제마다 200점 → 1000점 만점
+const PASS = 600;                                        // 합격 기준(참고)
+const SAVE_DELAY = 1200;                                 // 고친 뒤 1.2초 지나면 서버에 저장
+const SNAPSHOT_EVERY = 60000;                            // 바뀐 코드가 있으면 1분마다 풀이 기록
+// 시험용: 감독관 주소 끝에 ?testmin=1 을 붙이면 1분 시험(사람이 실제로 쓰는 값은 25분)
+const testMin = Number(new URLSearchParams(location.search).get('testmin')) || 0;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// ---------- 문제 파일 ----------
+const bank = { '2': null, '3': null };
+const models = { '2': null, '3': null };
+async function loadBank(level) {
+  if (!bank[level]) {
+    const r = await fetch(`data/problems-${level}.json`, { cache: 'no-cache' });
+    if (!r.ok) throw Object.assign(new Error('data'), { code: 'http-' + r.status, where: 'data', isExamError: true });
+    const list = await r.json();
+    bank[level] = Object.fromEntries(list.map((p) => [p.id, p]));
+  }
+  return bank[level];
+}
+async function loadModels(level) {
+  if (!models[level]) {
+    try { models[level] = await (await fetch(`data/answers-${level}.json`, { cache: 'no-cache' })).json(); }
+    catch (e) { models[level] = {}; }
+  }
+  return models[level];
+}
+function problemOf(pid) { return (bank['2'] && bank['2'][pid]) || (bank['3'] && bank['3'][pid]) || null; }
+function levelOfPid(pid) { return String(pid).startsWith('3') ? '3' : '2'; }
+
+// 급수마다 빈칸 2 · 수정 1 · 작성 2 를 무작위로
+function pickIds(level) {
+  const list = Object.values(bank[level]);
+  const out = [];
+  for (const type of ['빈칸', '수정', '작성']) {
+    const pool = list.filter((p) => p.type === type).map((p) => p.id);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    out.push(...pool.slice(0, PICK[type]));
+  }
+  return out;
+}
+
+const ptitle = (p) => (getLang() === 'en' ? p.title_en : p.title) || p.title;
+const pdesc = (p) => (getLang() === 'en' ? p.desc_en : p.desc) || p.desc;
+const ptype = (p) => t('exam.type.' + p.type);
+function paramNames(p) {
+  const m = /def\s+\w+\s*\(([^)]*)\)/.exec(p.starter);
+  return m ? m[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
+}
+// JSON 값 → 파이썬 모양 글
+function py(v) {
+  if (v === null) return 'None';
+  if (v === true) return 'True';
+  if (v === false) return 'False';
+  if (typeof v === 'string') return "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n') + "'";
+  if (Array.isArray(v)) return '[' + v.map(py).join(', ') + ']';
+  if (typeof v === 'object') return '{' + Object.entries(v).map(([k, x]) => py(k) + ': ' + py(x)).join(', ') + '}';
+  return String(v);
+}
+const clock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const hhmmss = (ts) => new Date(ts).toLocaleTimeString(getLang() === 'en' ? 'en-GB' : 'ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+// ---------- 공통 화면 ----------
+let signedIn = false, everConnected = false, connOn = false;
+function showError(e) { $('error-text').textContent = typeof e === 'string' ? e : errorText(e); $('error').hidden = false; }
+function clearError() { $('error').hidden = true; }
+$('error-close').onclick = clearError;
+function notice(text) { $('notice').textContent = text || ''; $('notice').hidden = !text; }
+function setConn() {
+  $('conn').classList.toggle('on', connOn);
+  $('conn').classList.toggle('bad', !connOn && everConnected);
+  $('conn-text').textContent = !signedIn ? t('status.login') : connOn ? t('status.on') : t('status.off');
+}
+function show(screen) {
+  for (const id of ['lobby', 'wait', 'exam', 'done', 'admin']) $(id).hidden = id !== screen;
+  mode = screen;
+}
+$('lang').onclick = () => { setLang(getLang() === 'en' ? 'ko' : 'en'); setConn(); redraw(); };
+
+// ---------- 주소(#시험코드)로 방 정하기 ----------
+let mode = 'lobby';
+let view = null;           // 서버에서 받은 마지막 모습
+let inCode = null;
+let session = null;        // 응시자 화면 상태
+let opening = 0;
+
+async function followAddress() {
+  if (!signedIn) return;
+  const code = normalizeCode(location.hash.slice(1));
+  if (code && code === inCode) return;
+  const my = ++opening;
+  leaveExam();
+  inCode = null; session = null; view = null;
+  if (!/^[A-Z0-9]{4}$/.test(code)) { toLobby(''); return; }
+  try {
+    const got = await rejoinExam(code);
+    if (my !== opening) return;
+    if (!got) { toLobby(code); return; }
+    await entered(got);
+  } catch (e) {
+    if (my !== opening) return;
+    showError(e); toLobby(code);
+  }
+}
+window.addEventListener('hashchange', followAddress);
+
+function toLobby(code) {
+  show('lobby');
+  $('top-code').hidden = true; $('top-level').hidden = true; $('timer').hidden = true;
+  if (code) $('code-input').value = code;
+  try { const n = localStorage.getItem('cos-name'); if (n && !$('name-input').value) $('name-input').value = n; } catch (e) {}
+}
+
+async function entered(info) {
+  inCode = info.code;
+  if (location.hash !== '#' + info.code) history.replaceState(null, '', '#' + info.code);
+  $('top-code').textContent = `${t('exam.code')} ${info.code}`; $('top-code').hidden = false;
+  if (info.isAdmin) {
+    await Promise.all([loadBank('2'), loadBank('3')]);
+    show('admin');
+    warmUp().catch(() => {});
+  } else {
+    const level = info.level || '2';
+    await loadBank(level);
+    session = { level, name: info.name, cur: 0, codes: {}, docs: {}, saveTimers: {}, saveState: {}, logged: {}, outputs: {}, finalizing: false, started: false };
+    $('top-level').textContent = t('level.' + level); $('top-level').hidden = false;
+    show('wait');
+    warmUp().catch(() => {});
+  }
+  redraw();
+}
+
+// ---------- 입장 ----------
+$('code-input').addEventListener('input', () => { const v = normalizeCode($('code-input').value).slice(0, 4); if ($('code-input').value !== v) $('code-input').value = v; });
+$('join-form').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const level = (document.querySelector('input[name=level]:checked') || {}).value;
+  $('join').disabled = true;
+  try {
+    if (!level) throw Object.assign(new Error('level'), { code: 'level/none', isExamError: true });
+    await loadBank(level);
+    opening++;
+    const info = await joinExam($('code-input').value, $('name-input').value, level, pickIds);
+    try { localStorage.setItem('cos-name', info.name); } catch (e) {}
+    clearError();
+    await entered(info);
+  } catch (e) { showError(e); }
+  finally { $('join').disabled = false; }
+};
+$('admin-form').onsubmit = async (ev) => {
+  ev.preventDefault();
+  $('create').disabled = true;
+  try {
+    opening++;
+    const code = await createExam($('admin-name').value);
+    clearError();
+    await entered({ code, isAdmin: true, name: $('admin-name').value });
+  } catch (e) { showError(e); }
+  finally { $('create').disabled = false; }
+};
+
+// ---------- 서버 값이 바뀔 때 ----------
+function onRoom(v) {
+  view = v;
+  if (!v || v.code !== inCode) return;
+  redraw();
+}
+
+function examPhase(v) {
+  const s = v.state;
+  if (s.status === 'ended') return 'ended';
+  if (s.status === 'running' && s.endAt && serverNow() >= s.endAt) return 'ended';
+  if (s.status === 'running') return 'running';
+  return 'waiting';
+}
+
+function redraw() {
+  applyStatic();
+  setConn();
+  if (session) $('top-level').textContent = t('level.' + session.level);
+  if (inCode) $('top-code').textContent = `${t('exam.code')} ${inCode}`;
+  if (mode === 'lobby') return;
+  if (!view || view.code !== inCode || !view.ready) return;
+  if (view.isAdmin) drawAdmin();
+  else drawTaker();
+}
+
+// ---------- 남은 시간(모든 화면) ----------
+setInterval(() => {
+  if (!view || view.code !== inCode || !view.ready) { $('timer').hidden = true; return; }
+  const s = view.state;
+  const phase = examPhase(view);
+  if (phase === 'running') {
+    const left = s.endAt - serverNow();
+    $('timer').hidden = false;
+    $('clock').textContent = clock(left);
+    $('timer').classList.toggle('low', left <= 5 * 60000);
+  } else if (phase === 'ended') {
+    $('timer').hidden = false; $('clock').textContent = '00:00'; $('timer').classList.add('low');
+  } else {
+    $('timer').hidden = false; $('clock').textContent = clock((s.durationMin || DURATION_MIN) * 60000); $('timer').classList.remove('low');
+  }
+  // 시간이 다 되면 화면을 바꾼다
+  if (!view.isAdmin && session && phase === 'ended' && !session.finalizing && view.me && !view.me.finishedAt) drawTaker();
+  if (view.isAdmin) adminTick(phase);
+}, 250);
+
+// ======================= 응시자 =======================
+function drawTaker() {
+  const me = view.me;
+  if (!me || !session) return;
+  $('wait-hello').textContent = t('wait.hello', { name: me.name });
+  if (me.finishedAt) { drawDone(me); return; }
+  const phase = examPhase(view);
+  if (phase === 'waiting') { show('wait'); return; }
+  if (phase === 'ended') { finalize(view.state.status === 'ended' ? t('exam.ended') : t('exam.timeup')); return; }
+  if (!session.started) beginExam(me);
+  show('exam');
+  drawTabs();
+  drawProblem();
+}
+
+function beginExam(me) {
+  session.started = true;
+  session.ids = me.ids.slice();
+  for (const pid of session.ids) {
+    const p = problemOf(pid);
+    session.codes[pid] = typeof me.answers[pid] === 'string' ? me.answers[pid] : (p ? p.starter : '');
+    session.logged[pid] = session.codes[pid];
+    session.saveState[pid] = typeof me.answers[pid] === 'string' ? 'saved' : 'none';
+  }
+  editor.init($('editor'));
+  editor.open(session.ids[session.cur], session.codes[session.ids[session.cur]]);
+  session.snapTimer = setInterval(() => snapshot(curPid()), SNAPSHOT_EVERY);
+}
+
+const curPid = () => session.ids[session.cur];
+
+function drawTabs() {
+  const me = view.me;
+  const tabs = session.ids.map((pid, i) => {
+    const b = el('button', 'qtab' + (i === session.cur ? ' cur' : ''));
+    b.type = 'button';
+    b.textContent = `${i + 1}`;
+    const r = me.results[pid];
+    if (r) b.append(el('span', 'mark', r.ok ? '✅' : '❌'));
+    b.title = ptitle(problemOf(pid));
+    b.onclick = () => go(i);
+    return b;
+  });
+  const st = session.saveState[curPid()];
+  const save = el('span', 'save', st === 'saving' ? t('exam.saving') : st === 'saved' ? '✔ ' + t('exam.saved') : st === 'unsaved' ? t('exam.unsaved') : '');
+  $('qtabs').replaceChildren(...tabs, save);
+  $('btn-prev').disabled = session.cur === 0;
+  $('btn-next').disabled = session.cur === session.ids.length - 1;
+}
+
+function drawProblem() {
+  const pid = curPid();
+  const p = problemOf(pid);
+  const box = $('problem');
+  box.dataset.pid = pid;
+  if (!p) { box.textContent = pid; return; }
+  const head = el('div');
+  head.append(el('span', 'ptype', ptype(p)), el('span', 'hint', `${t('exam.q')} ${session.cur + 1} / ${session.ids.length}`));
+  const names = paramNames(p);
+  const table = el('table', 'ex');
+  const thead = el('tr');
+  names.forEach((n) => thead.append(el('th', 'mono', n)));
+  thead.append(el('th', null, t('exam.return')));
+  table.append(thead);
+  for (const c of p.examples) {
+    const tr = el('tr');
+    c.args.forEach((a) => tr.append(el('td', 'mono', py(a))));
+    tr.append(el('td', 'mono', py(c.expected)));
+    table.append(tr);
+  }
+  box.replaceChildren(head, el('div', 'ptitle', ptitle(p)), el('div', 'pdesc', pdesc(p)), el('h2', null, t('exam.examples')), table);
+  const r = view.me.results[pid];
+  const v = $('verdict');
+  if (r) { v.hidden = false; v.className = 'verdict ' + (r.ok ? 'ok' : 'bad'); v.textContent = t(r.ok ? 'exam.correct' : 'exam.wrong', r); }
+  else v.hidden = true;
+  drawOutput();
+}
+
+function drawOutput() {
+  const out = session.outputs[curPid()];
+  const box = $('output');
+  if (!out) { box.replaceChildren(el('div', 'head', t('exam.output')), el('div', null, t('exam.output.empty'))); return; }
+  box.replaceChildren(...out());
+}
+
+function go(i) {
+  if (i < 0 || i >= session.ids.length || i === session.cur) return;
+  const pid = curPid();
+  flushSave(pid);
+  snapshot(pid);
+  session.cur = i;
+  editor.open(curPid(), session.codes[curPid()]);
+  drawTabs(); drawProblem();
+}
+$('btn-prev').onclick = () => go(session.cur - 1);
+$('btn-next').onclick = () => go(session.cur + 1);
+
+// 고칠 때마다: 잠시 뒤 서버에 저장
+function onEdit(code) {
+  if (!session || session.finalizing) return;
+  const pid = curPid();
+  session.codes[pid] = code;
+  session.saveState[pid] = 'unsaved';
+  clearTimeout(session.saveTimers[pid]);
+  session.saveTimers[pid] = setTimeout(() => flushSave(pid), SAVE_DELAY);
+  drawTabs();
+}
+async function flushSave(pid) {
+  clearTimeout(session.saveTimers[pid]);
+  if (session.saveState[pid] !== 'unsaved') return;
+  const code = session.codes[pid];
+  session.saveState[pid] = 'saving'; drawTabs();
+  try {
+    await saveAnswer(pid, code);
+    if (session.codes[pid] === code) session.saveState[pid] = 'saved';
+    else session.saveState[pid] = 'unsaved';
+  } catch (e) { session.saveState[pid] = 'unsaved'; showError(e); }
+  if (session.saveState[pid] === 'unsaved' && !session.finalizing) session.saveTimers[pid] = setTimeout(() => flushSave(pid), SAVE_DELAY);
+  if (mode === 'exam') drawTabs();
+}
+// 풀이 기록: 지난 기록 뒤로 코드가 바뀌었으면 남긴다
+function snapshot(pid) {
+  if (!session || session.finalizing || session.codes[pid] === session.logged[pid]) return;
+  session.logged[pid] = session.codes[pid];
+  appendLog({ pid, kind: 'snapshot', code: session.codes[pid] }).catch(showError);
+}
+
+$('btn-reset').onclick = () => {
+  const p = problemOf(curPid());
+  if (!p || !confirm(t('exam.reset.confirm'))) return;
+  editor.set(p.starter);
+};
+
+$('btn-run').onclick = async () => {
+  const pid = curPid(), p = problemOf(pid), code = editor.get();
+  $('btn-run').disabled = true;
+  $('output').replaceChildren(el('div', 'head', t('exam.running')));
+  let r;
+  if (code.includes('@@@')) r = { results: [], error: { code: 'blank' }, stdout: '' };
+  else r = await runCases(code, p.func, p.examples).catch((e) => ({ results: [], error: { code: e.code || 'runner', detail: e.message }, stdout: '' }));
+  session.logged[pid] = code;
+  const passed = (r.results || []).filter((x) => x.ok).length;
+  appendLog({ pid, kind: 'run', code, passed, total: p.examples.length, ok: !r.error && passed === p.examples.length, error: r.error ? runErrorText(r.error) : '' }).catch(showError);
+  session.outputs[pid] = () => {
+    const nodes = [el('div', 'head', t('exam.output'))];
+    if (r.error) nodes.push(el('pre', 'badline', runErrorText(r.error)));
+    (r.results || []).forEach((x, i) => {
+      const c = p.examples[i];
+      const line = el('div', x.ok ? 'okline' : 'badline');
+      line.textContent = `${x.ok ? '✔' : '✘'} ${t('exam.case', { n: i + 1 })} — ${x.ok ? t('exam.pass') : t('exam.fail')}`;
+      nodes.push(line);
+      nodes.push(el('pre', null, `${paramNames(p).map((n, k) => `${n} = ${py(c.args[k])}`).join(', ')}\n${t('exam.expected')}: ${py(c.expected)}\n${t('exam.got')}: ${x.error ? x.error : py(x.got)}`));
+    });
+    if (r.stdout) { nodes.push(el('div', 'head', t('exam.stdout'))); nodes.push(el('pre', null, r.stdout)); }
+    return nodes;
+  };
+  $('btn-run').disabled = false;
+  drawOutput();
+};
+
+$('btn-submit').onclick = async () => {
+  const pid = curPid(), p = problemOf(pid), code = editor.get();
+  $('btn-submit').disabled = true;
+  $('verdict').hidden = false; $('verdict').className = 'verdict'; $('verdict').textContent = t('exam.grading');
+  try {
+    const g = await grade(p, code);
+    session.logged[pid] = code;
+    await saveAnswer(pid, code);
+    session.saveState[pid] = session.codes[pid] === code ? 'saved' : 'unsaved';
+    await saveResult(pid, g);                       // 정답 표시는 서버가 받아 준 결과로 그린다
+    appendLog({ pid, kind: 'submit', code, ok: g.ok, passed: g.passed, total: g.total, error: g.error ? runErrorText(g.error) : '' }).catch(showError);
+    if (g.error) {
+      session.outputs[pid] = () => [el('div', 'head', t('exam.output')), el('pre', 'badline', runErrorText(g.error))];
+      drawOutput();
+    }
+    clearError();
+  } catch (e) { showError(e); $('verdict').hidden = true; }
+  finally { $('btn-submit').disabled = false; }
+};
+
+$('btn-finish').onclick = () => { if (confirm(t('exam.finish.confirm'))) finalize(''); };
+
+// 시험 끝: 모든 문제를 지금 코드로 채점해 저장하고 제출
+async function finalize(reason) {
+  if (!session || session.finalizing) return;
+  session.finalizing = true;
+  clearInterval(session.snapTimer);
+  editor.readOnly(true);
+  $('locked').hidden = false;
+  $('locked-text').textContent = `${reason ? reason + ' ' : ''}${t('exam.final.grading')}`;
+  // 아직 시험 화면을 연 적이 없으면(늦게 들어옴) 서버에 저장된 답으로
+  const me = view.me;
+  const ids = session.ids || me.ids;
+  let score = 0;
+  for (const pid of ids) {
+    const p = problemOf(pid);
+    const code = session.codes[pid] ?? (typeof me.answers[pid] === 'string' ? me.answers[pid] : '');
+    try {
+      const g = p ? await grade(p, code) : { ok: false, passed: 0, total: 0 };
+      if (g.ok) score += POINTS;
+      await saveAnswer(pid, code);
+      await saveResult(pid, g);
+      await appendLog({ pid, kind: 'final', code, ok: g.ok, passed: g.passed, total: g.total, error: g.error ? runErrorText(g.error) : '' });
+    } catch (e) { showError(e); }
+  }
+  try { await finishExam(score); } catch (e) { showError(e); session.finalizing = false; }
+  $('locked').hidden = true;
+}
+
+function drawDone(me) {
+  show('done');
+  $('locked').hidden = true;
+  $('done-score').textContent = t('done.score', { score: me.score ?? 0 });
+  $('done-list').replaceChildren(...me.ids.map((pid, i) => {
+    const p = problemOf(pid); const r = me.results[pid];
+    return el('li', null, `${r && r.ok ? '✅' : '❌'} ${t('done.q', { n: i + 1 })} · ${p ? ptype(p) + ' · ' + ptitle(p) : pid}${r ? ' (' + r.passed + '/' + r.total + ')' : ''}`);
+  }));
+}
+
+// ---------- 코드 편집기(CodeMirror, 없으면 글 상자) ----------
+const editor = {
+  cm: null, ta: null, docs: {}, ready: false,
+  init(box) {
+    if (this.ready) return;
+    this.ready = true;
+    if (window.CodeMirror) {
+      this.cm = window.CodeMirror(box, {
+        mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4, matchBrackets: true,
+        extraKeys: { Tab: (cm) => cm.replaceSelection('    '), 'Shift-Tab': 'indentLess' },
+      });
+      this.cm.on('change', () => { this.mark(); onEdit(this.cm.getValue()); });
+    } else {
+      this.ta = el('textarea', 'fallback');
+      this.ta.spellcheck = false;
+      this.ta.addEventListener('input', () => onEdit(this.ta.value));
+      box.append(this.ta);
+    }
+  },
+  open(pid, code) {
+    if (this.cm) {
+      if (!this.docs[pid]) this.docs[pid] = window.CodeMirror.Doc(code, 'python');
+      this.cm.swapDoc(this.docs[pid]);
+      this.mark();
+      setTimeout(() => this.cm.refresh(), 0);
+    } else this.ta.value = code;
+  },
+  get() { return this.cm ? this.cm.getValue() : this.ta.value; },
+  set(code) { if (this.cm) this.cm.setValue(code); else { this.ta.value = code; onEdit(code); } },
+  readOnly(b) { if (this.cm) this.cm.setOption('readOnly', b ? 'nocursor' : false); else if (this.ta) this.ta.readOnly = b; },
+  mark() {
+    const doc = this.cm.getDoc();
+    doc.getAllMarks().forEach((m) => m.clear());
+    doc.eachLine((line) => {
+      let i = -1;
+      const n = doc.getLineNumber(line);
+      while ((i = line.text.indexOf('@@@', i + 1)) !== -1) doc.markText({ line: n, ch: i }, { line: n, ch: i + 3 }, { className: 'cm-blank' });
+    });
+  },
+};
+
+setRunnerStatus((s) => { $('runner-status').textContent = t('runner.' + s); });
+
+// ======================= 감독관 =======================
+const adminGrades = {};      // uid → { per: {pid: {ok, passed, total}}, score, at }
+let gradingNow = false, autoGraded = false, autoEnding = false, lastPhase = null;
+
+function drawAdmin() {
+  show('admin');
+  const s = view.state, phase = examPhase(view);
+  $('admin-code').textContent = view.code;
+  const pill = $('admin-status');
+  pill.className = 'status-pill ' + phase;
+  pill.textContent = t('admin.status.' + phase);
+  const min = testMin || DURATION_MIN;
+  $('admin-start').textContent = t('admin.start', { min });
+  $('admin-start').disabled = phase !== 'waiting';
+  $('admin-end').disabled = phase !== 'running';
+  $('admin-count').textContent = t('admin.takers', { n: view.members.length });
+  drawTakers();
+}
+
+function selfCount(m) { return m.ids.filter((pid) => m.results[pid] && m.results[pid].ok).length; }
+function savedCount(m) { return m.ids.filter((pid) => { const p = problemOf(pid); return typeof m.answers[pid] === 'string' && (!p || m.answers[pid] !== p.starter); }).length; }
+
+function drawTakers() {
+  const tb = $('takers');
+  if (!view.members.length) { const tr = el('tr'); tr.append(el('td', null, t('admin.none'))); tb.replaceChildren(tr); return; }
+  const head = el('tr');
+  ['admin.col.name', 'admin.col.level', 'admin.col.online', 'admin.col.saved', 'admin.col.self', 'admin.col.submitted', 'admin.col.score', 'admin.col.result', 'admin.log', ''].forEach((k) => head.append(el('th', null, k ? t(k) : '')));
+  const rows = view.members.map((m) => {
+    const tr = el('tr');
+    tr.append(el('td', null, m.name));
+    tr.append(el('td', null, m.level ? t('level.' + m.level) : '-'));
+    const on = el('td'); on.append(el('span', 'on-dot' + (m.online ? ' on' : '')), document.createTextNode(m.online ? t('admin.on') : t('admin.off'))); tr.append(on);
+    tr.append(el('td', null, `${savedCount(m)}/${m.ids.length}`));
+    tr.append(el('td', null, `${selfCount(m)}/${m.ids.length}`));
+    tr.append(el('td', null, m.finishedAt ? `${t('admin.yes')} ${hhmmss(m.finishedAt)}` : t('admin.no')));
+    const g = adminGrades[m.uid];
+    tr.append(el('td', null, g ? `${g.score}` : (m.score != null ? `(${m.score})` : '-')));
+    const res = el('td');
+    if (g) {
+      res.append(el('span', g.score >= PASS ? 'pass' : 'fail', g.score >= PASS ? t('admin.pass') : t('admin.failmark')));
+      res.append(document.createTextNode(' ' + m.ids.map((pid) => (g.per[pid] && g.per[pid].ok ? 'O' : 'X')).join(' ')));
+    } else res.textContent = '-';
+    tr.append(res);
+    tr.append(el('td', null, t('admin.log.count', { n: m.log.length })));
+    const act = el('td');
+    const b = el('button', 'btn line', t('admin.detail')); b.type = 'button'; b.onclick = () => openDetail(m.uid);
+    act.append(b); tr.append(act);
+    return tr;
+  });
+  tb.replaceChildren(head, ...rows);
+}
+
+function adminTick(phase) {
+  if (phase !== lastPhase) { lastPhase = phase; if (mode === 'admin') drawAdmin(); }
+  // 시간이 다 되면 상태를 "끝"으로 바꾸고, 응시자의 마지막 저장을 조금 기다린 뒤 채점한다
+  if (phase === 'ended' && view.state.status === 'running' && !autoEnding) { autoEnding = true; endExam().catch(showError); }
+  if (phase === 'ended' && !autoGraded) {
+    autoGraded = true;
+    setTimeout(() => gradeAll(true), 8000);
+  }
+}
+
+$('admin-copy').onclick = async () => { try { await navigator.clipboard.writeText(view.code); notice(t('admin.copied')); setTimeout(() => notice(''), 1500); } catch (e) {} };
+$('admin-start').onclick = async () => {
+  const min = testMin || DURATION_MIN;
+  if (!confirm(t('admin.start.confirm', { min }))) return;
+  try { await startExam(min); autoGraded = false; autoEnding = false; clearError(); } catch (e) { showError(e); }
+};
+$('admin-end').onclick = async () => {
+  if (!confirm(t('admin.end.confirm'))) return;
+  try { await endExam(); clearError(); } catch (e) { showError(e); }
+};
+$('admin-grade').onclick = () => gradeAll(false);
+
+// 감독관 브라우저에서 저장된 답안을 다시 채점한다(응시자 화면이 닫혀 있어도 결과를 볼 수 있다)
+async function gradeAll(auto) {
+  if (gradingNow) return;
+  gradingNow = true;
+  $('admin-grade').disabled = true;
+  const members = view.members.slice();
+  const total = members.reduce((n, m) => n + m.ids.length, 0);
+  let done = 0;
+  for (const m of members) {
+    const per = {}; let score = 0;
+    for (const pid of m.ids) {
+      const p = problemOf(pid);
+      const code = typeof m.answers[pid] === 'string' ? m.answers[pid] : '';
+      const g = p ? await grade(p, code) : { ok: false, passed: 0, total: 0 };
+      per[pid] = g; if (g.ok) score += POINTS;
+      done++;
+      $('admin-graded').textContent = t('admin.grading', { done, total });
+    }
+    adminGrades[m.uid] = { per, score, at: Date.now() };
+    drawTakers();
+  }
+  $('admin-graded').textContent = (auto ? t('admin.ended.auto') + ' ' : '') + t('admin.graded', { time: hhmmss(Date.now()) });
+  $('admin-grade').disabled = false;
+  gradingNow = false;
+}
+
+// CSV
+$('admin-csv').onclick = () => {
+  const rows = [['name', 'level', 'score(admin)', 'score(student)', 'result', 'submitted', 'q1', 'q2', 'q3', 'q4', 'q5']];
+  for (const m of view.members) {
+    const g = adminGrades[m.uid];
+    rows.push([m.name, m.level || '', g ? g.score : '', m.score ?? '', g ? (g.score >= PASS ? 'PASS' : 'FAIL') : '', m.finishedAt ? new Date(m.finishedAt).toISOString() : '',
+      ...m.ids.map((pid) => `${pid}:${g ? (g.per[pid] && g.per[pid].ok ? 'O' : 'X') : (m.results[pid] && m.results[pid].ok ? 'O' : 'X')}`)]);
+  }
+  const csv = '﻿' + rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  download(`cos-results-${view.code}.csv`, csv, 'text/csv');
+};
+
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+  a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---------- 이름별 답안 · 풀이 기록 ----------
+let detailUid = null;
+async function openDetail(uid) {
+  detailUid = uid;
+  const m = view.members.find((x) => x.uid === uid);
+  if (!m) return;
+  await Promise.all([loadModels('2'), loadModels('3')]);
+  $('detail-title').textContent = `${t('admin.detail.title', { name: m.name })} · ${m.level ? t('level.' + m.level) : ''}`;
+  const g = adminGrades[uid];
+  const blocks = m.ids.map((pid, i) => {
+    const p = problemOf(pid);
+    const box = el('div', 'q-block');
+    const r = g ? g.per[pid] : m.results[pid];
+    box.append(el('h2', null, `${i + 1}. [${pid} · ${p ? ptype(p) : ''}] ${p ? ptitle(p) : ''} — ${r ? (r.ok ? '✅' : '❌') + ` ${r.passed}/${r.total}` : '-'}`));
+    if (p) box.append(el('div', 'pdesc hint', pdesc(p)));
+    const two = el('div', 'two');
+    const a = el('div'); a.append(el('b', null, t('admin.detail.answer')), el('pre', null, typeof m.answers[pid] === 'string' ? m.answers[pid] : t('admin.detail.none')));
+    const b = el('div'); b.append(el('b', null, t('admin.detail.model')), el('pre', null, (models[levelOfPid(pid)] || {})[pid] || ''));
+    two.append(a, b);
+    box.append(two);
+    // 풀이 과정(시간순)
+    box.append(el('b', null, t('admin.show.history')));
+    const logs = m.log.filter((x) => x.pid === pid);
+    const ul = el('ul', 'timeline');
+    if (!logs.length) ul.append(el('li', null, t('admin.log.none')));
+    for (const x of logs) {
+      const li = el('li', x.passed != null ? (x.ok ? 'ok' : 'bad') : '');
+      const d = el('details');
+      d.append(el('summary', null, `${hhmmss(x.t)} · ${t('log.' + x.kind)}${x.passed != null ? ' · ' + t('log.result', x) : ''}${x.error ? ' · ' + x.error.split('\n')[0] : ''}`));
+      d.append(el('pre', null, x.code || ''));
+      li.append(d); ul.append(li);
+    }
+    box.append(ul);
+    return box;
+  });
+  $('detail-body').replaceChildren(...blocks);
+  if (!$('detail').open) $('detail').showModal();
+}
+$('detail-close').onclick = () => $('detail').close();
+$('detail-ai').onclick = async () => {
+  const m = view.members.find((x) => x.uid === detailUid);
+  if (!m) return;
+  await Promise.all([loadModels('2'), loadModels('3')]);
+  try { await navigator.clipboard.writeText(aiText([m])); notice(t('admin.ai.copied')); setTimeout(() => notice(''), 3000); }
+  catch (e) { download(`ai-review-${m.name}.md`, aiText([m]), 'text/markdown'); }
+};
+$('admin-ai-all').onclick = async () => {
+  await Promise.all([loadModels('2'), loadModels('3')]);
+  download(`ai-review-${view.code}.md`, aiText(view.members), 'text/markdown');
+};
+
+// AI 에 붙여 넣을 검토 요청 글(마크다운)
+function aiText(list) {
+  const en = getLang() === 'en';
+  const fence = '```';
+  const L = [];
+  L.push(en ? '# Review request: Python mock exam answers' : '# 검토 요청: Python 모의시험 답안');
+  L.push('');
+  L.push(en
+    ? 'Below are students\' answers to a COS PRO-style Python mock exam. For each student and each question, please review briefly: (1) whether it is correct and why it is wrong if not, (2) good points and things to improve in the code, (3) the thinking process and where the student got stuck, based on the solving history, (4) one thing to practice next. Finally, summarize each student in 2–3 lines.'
+    : '아래는 COS PRO 형식 Python 모의시험의 학생 답안입니다. 학생마다, 문제마다 다음을 짧게 검토해 주세요: (1) 정답인지, 틀렸다면 왜 틀렸는지 (2) 코드의 좋은 점과 고칠 점 (3) 풀이 기록으로 본 생각의 흐름과 막힌 곳 (4) 다음에 연습할 것 한 가지. 마지막에 학생마다 2~3줄로 정리해 주세요.');
+  for (const m of list) {
+    const g = adminGrades[m.uid];
+    L.push('', '---', '');
+    L.push(`## ${en ? 'Student' : '학생'}: ${m.name} · ${m.level ? t('level.' + m.level) : ''} · ${en ? 'score' : '점수'}: ${g ? g.score : (m.score ?? '-')} / 1000`);
+    m.ids.forEach((pid, i) => {
+      const p = problemOf(pid);
+      if (!p) return;
+      const r = g ? g.per[pid] : m.results[pid];
+      L.push('', `### ${i + 1}. [${pid} · ${ptype(p)}] ${ptitle(p)}`);
+      L.push('', `**${en ? 'Problem' : '문제'}**`, '', pdesc(p));
+      L.push('', `**${en ? 'Examples' : '입출력 예시'}**`, '');
+      p.examples.forEach((c) => L.push(`- solution(${c.args.map(py).join(', ')}) → ${py(c.expected)}`));
+      L.push('', `**${en ? 'Starting code' : '처음 코드'}**`, '', fence + 'python', p.starter.trimEnd(), fence);
+      L.push('', `**${en ? 'Student final code' : '학생 최종 코드'}**`, '', fence + 'python', (typeof m.answers[pid] === 'string' ? m.answers[pid] : '').trimEnd(), fence);
+      L.push('', `**${en ? 'Grading' : '채점'}**: ${r ? (r.ok ? (en ? 'correct' : '정답') : (en ? 'wrong' : '오답')) + ` (${r.passed}/${r.total} ${en ? 'tests passed' : '테스트 통과'})` : '-'}`);
+      const model = (models[levelOfPid(pid)] || {})[pid];
+      if (model) L.push('', `**${en ? 'Model answer' : '모범 답안'}**`, '', fence + 'python', model.trimEnd(), fence);
+      const logs = m.log.filter((x) => x.pid === pid);
+      L.push('', `**${en ? 'Solving history (in time order)' : '풀이 기록 (시간순)'}**`);
+      if (!logs.length) L.push('', en ? '(none)' : '(없음)');
+      let prev = null;
+      for (const x of logs) {
+        L.push('', `- ${hhmmss(x.t)} · ${t('log.' + x.kind)}${x.passed != null ? ' · ' + t('log.result', x) : ''}${x.error ? ' · ' + x.error.split('\n')[0] : ''}`);
+        if (x.code !== prev) { L.push('', fence + 'python', String(x.code || '').trimEnd(), fence); prev = x.code; }
+        else L.push(en ? '  (same code as above)' : '  (위와 같은 코드)');
+      }
+    });
+  }
+  return L.join('\n') + '\n';
+}
+
+// ---------- 시작 ----------
+applyStatic();
+start({
+  onSignedIn() { signedIn = true; setConn(); followAddress(); },
+  onConnection(on) { connOn = on; if (on) everConnected = true; setConn(); },
+  onRoom,
+  onError: showError,
+});
+</script>
+</body>
+</html>

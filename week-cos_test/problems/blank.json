@@ -1,0 +1,2709 @@
+[
+  {
+    "id": "B01",
+    "type": "빈칸",
+    "title": "짝수 번호표 세기",
+    "title_en": "Counting Even Ticket Numbers",
+    "desc": "도서관에서 번호표를 나눠 주는데, 짝수 번호표만 2층으로 안내하려고 합니다.\nsolution 함수는 번호표 번호가 담긴 리스트 numbers 를 받습니다.\n짝수 번호가 몇 개인지 세어 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A library hands out numbered tickets and sends only even-numbered tickets to the second floor.\nThe solution function receives a list numbers containing the ticket numbers.\nIt must count how many of them are even and return that count.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(numbers):\n    count = 0\n    for n in numbers:\n        if @@@:\n            count += 1\n    return count\n",
+    "solution": "def solution(numbers):\n    count = 0\n    for n in numbers:\n        if n % 2 == 0:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            -2,
+            7,
+            8
+          ]
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "type": "빈칸",
+    "title": "자릿수 더하기",
+    "title_en": "Sum of Digits",
+    "desc": "사물함 비밀번호 힌트는 번호의 각 자리 숫자를 모두 더한 값입니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn 의 각 자리 숫자를 모두 더한 값을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The hint for a locker password is the sum of all digits of the locker number.\nThe solution function receives a non-negative integer n.\nIt must return the sum of all digits of n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    total = 0\n    while n > 0:\n        total += @@@\n        n = @@@\n    return total\n",
+    "solution": "def solution(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n // 10\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          1234
+        ],
+        "expected": 10
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          1005
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          99999
+        ],
+        "expected": 45
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "type": "빈칸",
+    "title": "거꾸로 읽어도 같은 낱말",
+    "title_en": "Same Word Backwards",
+    "desc": "말놀이 시간에 앞으로 읽어도 뒤로 읽어도 같은 낱말을 찾고 있습니다.\nsolution 함수는 영어 소문자로 된 문자열 word 를 받습니다.\nword 를 뒤집어도 같으면 True, 다르면 False 를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "In a word game, you are looking for words that read the same forwards and backwards.\nThe solution function receives a string word made of lowercase English letters.\nIt must return True if word is the same when reversed, and False otherwise.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(word):\n    reversed_word = @@@\n    return word == reversed_word\n",
+    "solution": "def solution(word):\n    reversed_word = word[::-1]\n    return word == reversed_word\n",
+    "examples": [
+      {
+        "args": [
+          "level"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "apple"
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "a"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "abba"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "ab"
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "type": "빈칸",
+    "title": "모음 개수 세기",
+    "title_en": "Counting Vowels",
+    "desc": "영어 문장에 모음(a, e, i, o, u)이 얼마나 들어 있는지 알아보려고 합니다.\nsolution 함수는 영어 문장 sentence 를 받습니다.\n대문자와 소문자를 구분하지 않고 모음의 개수를 세어 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to know how many vowels (a, e, i, o, u) an English sentence contains.\nThe solution function receives an English sentence sentence.\nIgnoring upper and lower case, it must count the vowels and return the count.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(sentence):\n    vowels = 'aeiou'\n    count = 0\n    for ch in sentence.lower():\n        if ch @@@ vowels:\n            count += 1\n    return count\n",
+    "solution": "def solution(sentence):\n    vowels = 'aeiou'\n    count = 0\n    for ch in sentence.lower():\n        if ch in vowels:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          "Hello World"
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "rhythm"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "AEIOU"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": 3
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "type": "빈칸",
+    "title": "가장 높은 기온",
+    "title_en": "Highest Temperature",
+    "desc": "일주일 동안 잰 기온 중 가장 높은 기온을 알고 싶습니다.\nsolution 함수는 정수 기온이 담긴 리스트 temps 를 받습니다. temps 에는 값이 1개 이상 있습니다.\nmax 함수를 쓰지 않고 가장 높은 기온을 찾아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to find the highest temperature measured during a week.\nThe solution function receives a list temps of integer temperatures. temps contains at least one value.\nWithout using the max function, it must find and return the highest temperature.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(temps):\n    highest = temps[0]\n    for t in temps:\n        if @@@:\n            highest = t\n    return highest\n",
+    "solution": "def solution(temps):\n    highest = temps[0]\n    for t in temps:\n        if t > highest:\n            highest = t\n    return highest\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            8,
+            -2,
+            5
+          ]
+        ],
+        "expected": 8
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            -5
+          ]
+        ],
+        "expected": -5
+      },
+      {
+        "args": [
+          [
+            -3,
+            -1,
+            -7
+          ]
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            10,
+            20,
+            30
+          ]
+        ],
+        "expected": 30
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "type": "빈칸",
+    "title": "누적 걸음 수",
+    "title_en": "Cumulative Steps",
+    "desc": "만보기 앱이 시간마다 걸은 걸음 수를 기록합니다. 지금까지 모두 몇 걸음 걸었는지 시간마다 보여 주려고 합니다.\nsolution 함수는 시간별 걸음 수 리스트 steps 를 받습니다.\n앞에서부터 차례로 더한 누적 합을 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A pedometer app records the steps walked each hour. You want to show, for every hour, how many steps have been walked so far.\nThe solution function receives a list steps of hourly step counts.\nIt must return a list of running totals, adding the values from the front in order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(steps):\n    result = []\n    total = 0\n    for s in steps:\n        total @@@ s\n        result.append(@@@)\n    return result\n",
+    "solution": "def solution(steps):\n    result = []\n    total = 0\n    for s in steps:\n        total += s\n        result.append(total)\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            100,
+            200,
+            50
+          ]
+        ],
+        "expected": [
+          100,
+          300,
+          350
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          3,
+          6,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "type": "빈칸",
+    "title": "점수를 등급으로",
+    "title_en": "Score to Grade",
+    "desc": "퀴즈 대회 점수를 등급으로 바꾸려고 합니다.\n90점 이상은 'A', 80점 이상은 'B', 70점 이상은 'C', 그보다 낮으면 'F' 입니다.\nsolution 함수는 0 이상 100 이하의 정수 score 를 받아 등급 문자를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to convert quiz contest scores into grades.\n90 or more is 'A', 80 or more is 'B', 70 or more is 'C', and anything lower is 'F'.\nThe solution function receives an integer score from 0 to 100 and must return the grade letter.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(score):\n    if score >= 90:\n        return 'A'\n    elif @@@:\n        return 'B'\n    elif score >= 70:\n        return 'C'\n    else:\n        return @@@\n",
+    "solution": "def solution(score):\n    if score >= 90:\n        return 'A'\n    elif score >= 80:\n        return 'B'\n    elif score >= 70:\n        return 'C'\n    else:\n        return 'F'\n",
+    "examples": [
+      {
+        "args": [
+          85
+        ],
+        "expected": "B"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          90
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          79
+        ],
+        "expected": "C"
+      },
+      {
+        "args": [
+          80
+        ],
+        "expected": "B"
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": "F"
+      },
+      {
+        "args": [
+          69
+        ],
+        "expected": "F"
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "type": "빈칸",
+    "title": "할인된 가격",
+    "title_en": "Discounted Price",
+    "desc": "문구점에서 할인 행사를 합니다. 할인 금액은 가격에 할인율(%)을 곱하고 100으로 나눈 몫입니다.\nsolution 함수는 원래 가격 price 와 할인율 percent 를 받습니다.\n원래 가격에서 할인 금액을 뺀 값을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A stationery store is having a sale. The discount amount is the price multiplied by the discount rate (%), integer-divided by 100.\nThe solution function receives the original price price and the discount rate percent.\nIt must return the original price minus the discount amount.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(price, percent):\n    discount = price * percent @@@ 100\n    return @@@\n",
+    "solution": "def solution(price, percent):\n    discount = price * percent // 100\n    return price - discount\n",
+    "examples": [
+      {
+        "args": [
+          10000,
+          15
+        ],
+        "expected": 8500
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          5000,
+          0
+        ],
+        "expected": 5000
+      },
+      {
+        "args": [
+          1000,
+          100
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          999,
+          10
+        ],
+        "expected": 900
+      },
+      {
+        "args": [
+          0,
+          50
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "type": "빈칸",
+    "title": "윤년 알아보기",
+    "title_en": "Leap Year Check",
+    "desc": "달력 앱을 만들면서 2월이 29일까지 있는 해(윤년)인지 알아보려고 합니다.\n400으로 나누어떨어지면 윤년, 100으로 나누어떨어지면 평년, 4로 나누어떨어지면 윤년, 나머지는 평년입니다.\nsolution 함수는 연도 year 를 받아 윤년이면 True, 아니면 False 를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "While building a calendar app, you want to check whether February has 29 days in a year (a leap year).\nIf the year is divisible by 400 it is a leap year, if divisible by 100 it is a common year, if divisible by 4 it is a leap year, and otherwise it is a common year.\nThe solution function receives a year year and must return True if it is a leap year, and False otherwise.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(year):\n    if year % 400 == 0:\n        return True\n    if @@@:\n        return False\n    return year % 4 == 0\n",
+    "solution": "def solution(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n",
+    "examples": [
+      {
+        "args": [
+          2024
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          1900
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          2000
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          2023
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          2100
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": true
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "type": "빈칸",
+    "title": "구구단 한 단",
+    "title_en": "One Row of the Times Table",
+    "desc": "구구단 연습 카드를 만들려고 합니다.\nsolution 함수는 정수 n 을 받습니다.\nn×1 부터 n×9 까지의 값을 차례로 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to make a multiplication practice card.\nThe solution function receives an integer n.\nIt must return a list containing n x 1 through n x 9 in order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    answer = []\n    for i in range(1, @@@):\n        answer.append(@@@)\n    return answer\n",
+    "solution": "def solution(n):\n    answer = []\n    for i in range(1, 10):\n        answer.append(n * i)\n    return answer\n",
+    "examples": [
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": [
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81
+        ]
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "type": "빈칸",
+    "title": "낱말 길이 목록",
+    "title_en": "List of Word Lengths",
+    "desc": "영어 문장에서 낱말마다 글자 수를 알아보려고 합니다.\nsolution 함수는 낱말이 공백으로 나뉜 문자열 sentence 를 받습니다. 공백은 여러 개가 이어질 수도 있습니다.\n각 낱말의 길이를 순서대로 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to know the number of letters in each word of an English sentence.\nThe solution function receives a string sentence whose words are separated by spaces. Several spaces may appear in a row.\nIt must return a list of the lengths of the words, in order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(sentence):\n    words = sentence.@@@\n    return [@@@ for w in words]\n",
+    "solution": "def solution(sentence):\n    words = sentence.split()\n    return [len(w) for w in words]\n",
+    "examples": [
+      {
+        "args": [
+          "I love python"
+        ],
+        "expected": [
+          1,
+          4,
+          6
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "hello"
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          "  a  bb  "
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          "one two three"
+        ],
+        "expected": [
+          3,
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "type": "빈칸",
+    "title": "첫 글자 대문자로",
+    "title_en": "Capitalize the First Letter",
+    "desc": "반려동물 이름표를 만들 때 이름의 첫 글자만 대문자로 바꾸려고 합니다.\nsolution 함수는 영어 이름이 담긴 리스트 words 를 받습니다. 각 이름은 1글자 이상입니다.\n각 이름의 첫 글자를 대문자로 바꾸고 나머지는 그대로 둔 리스트를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "When making pet name tags, you want to change only the first letter of each name to uppercase.\nThe solution function receives a list words of English names. Each name has at least one letter.\nIt must return a list in which the first letter of each name is uppercase and the rest is unchanged.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(words):\n    result = []\n    for w in words:\n        result.append(@@@ + w[1:])\n    return result\n",
+    "solution": "def solution(words):\n    result = []\n    for w in words:\n        result.append(w[0].upper() + w[1:])\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "coco",
+            "mint"
+          ]
+        ],
+        "expected": [
+          "Coco",
+          "Mint"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            "a"
+          ]
+        ],
+        "expected": [
+          "A"
+        ]
+      },
+      {
+        "args": [
+          [
+            "Zoo"
+          ]
+        ],
+        "expected": [
+          "Zoo"
+        ]
+      },
+      {
+        "args": [
+          [
+            "cat",
+            "dOG",
+            "x"
+          ]
+        ],
+        "expected": [
+          "Cat",
+          "DOG",
+          "X"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B13",
+    "type": "빈칸",
+    "title": "평균 점수 (몫)",
+    "title_en": "Average Score (Quotient)",
+    "desc": "줄넘기 기록의 평균을 구하려고 합니다.\nsolution 함수는 정수 기록이 담긴 리스트 scores 를 받습니다.\n기록의 합을 기록 개수로 나눈 몫을 return 해야 합니다. 기록이 하나도 없으면 0 을 return 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to find the average of jump rope records.\nThe solution function receives a list scores of integer records.\nIt must return the quotient of the sum of the records divided by the number of records. If there are no records, it returns 0.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    if @@@:\n        return 0\n    return sum(scores) @@@ len(scores)\n",
+    "solution": "def solution(scores):\n    if len(scores) == 0:\n        return 0\n    return sum(scores) // len(scores)\n",
+    "examples": [
+      {
+        "args": [
+          [
+            80,
+            90,
+            100
+          ]
+        ],
+        "expected": 90
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            50,
+            51,
+            52,
+            53
+          ]
+        ],
+        "expected": 51
+      }
+    ]
+  },
+  {
+    "id": "B14",
+    "type": "빈칸",
+    "title": "줄 세우는 방법의 수",
+    "title_en": "Ways to Line Up",
+    "desc": "친구 n 명을 한 줄로 세우는 방법의 수는 n! (1부터 n까지 곱한 값)입니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn! 을 계산해 return 해야 합니다. 0! 은 1 입니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The number of ways to line up n friends in a row is n! (the product of 1 through n).\nThe solution function receives a non-negative integer n.\nIt must compute and return n!. 0! is 1.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    result = 1\n    for i in range(2, @@@):\n        result @@@ i\n    return result\n",
+    "solution": "def solution(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 3628800
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "type": "빈칸",
+    "title": "버스 빈자리",
+    "title_en": "Empty Bus Seats",
+    "desc": "마을버스에는 좌석이 seats 개 있고, 서서 타는 손님은 받지 않습니다.\n정류장마다 먼저 [내리는 사람 수, 타려는 사람 수] 순서로 사람이 오가며, 자리가 모자라면 남는 사람은 타지 못합니다.\nsolution 함수는 좌석 수 seats 와 정류장 기록 리스트 stops 를 받습니다. 처음에는 버스가 비어 있습니다.\n마지막 정류장을 지난 뒤의 빈자리 수를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A village bus has seats seats and does not take standing passengers.\nAt each stop, people move in the order [number getting off, number wanting to get on], and if there are not enough seats, the extra people cannot board.\nThe solution function receives the number of seats seats and a list stops of stop records. The bus starts empty.\nIt must return the number of empty seats after the last stop.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(seats, stops):\n    people = 0\n    for get_off, get_on in stops:\n        people -= get_off\n        people = @@@(seats, people + get_on)\n    return seats - people\n",
+    "solution": "def solution(seats, stops):\n    people = 0\n    for get_off, get_on in stops:\n        people -= get_off\n        people = min(seats, people + get_on)\n    return seats - people\n",
+    "examples": [
+      {
+        "args": [
+          20,
+          [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "expected": 13
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          10,
+          []
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          5,
+          [
+            [
+              0,
+              9
+            ]
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          10,
+          [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          8,
+          [
+            [
+              0,
+              8
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        ],
+        "expected": 7
+      }
+    ]
+  },
+  {
+    "id": "B16",
+    "type": "빈칸",
+    "title": "초를 시계 모양으로",
+    "title_en": "Seconds to Clock Format",
+    "desc": "타이머에 남은 시간을 시:분:초 모양으로 보여 주려고 합니다.\nsolution 함수는 0 이상 86399 이하의 정수 seconds 를 받습니다.\n시, 분, 초를 각각 두 자리로 맞춘 \"HH:MM:SS\" 모양의 문자열을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to show the time left on a timer in hours:minutes:seconds form.\nThe solution function receives an integer seconds from 0 to 86399.\nIt must return a string in the form \"HH:MM:SS\", with hours, minutes and seconds each written with two digits.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(seconds):\n    h = seconds // 3600\n    m = @@@\n    s = seconds % 60\n    return f'{h:02d}:{m:02d}:@@@'\n",
+    "solution": "def solution(seconds):\n    h = seconds // 3600\n    m = seconds % 3600 // 60\n    s = seconds % 60\n    return f'{h:02d}:{m:02d}:{s:02d}'\n",
+    "examples": [
+      {
+        "args": [
+          3725
+        ],
+        "expected": "01:02:05"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": "00:00:00"
+      },
+      {
+        "args": [
+          59
+        ],
+        "expected": "00:00:59"
+      },
+      {
+        "args": [
+          86399
+        ],
+        "expected": "23:59:59"
+      },
+      {
+        "args": [
+          3600
+        ],
+        "expected": "01:00:00"
+      }
+    ]
+  },
+  {
+    "id": "B17",
+    "type": "빈칸",
+    "title": "두 대각선의 합",
+    "title_en": "Sum of Both Diagonals",
+    "desc": "정사각형 모양 텃밭의 칸마다 수확한 토마토 개수가 적혀 있습니다. 두 대각선 위의 칸만 모두 더하려고 합니다.\nsolution 함수는 n×n 크기의 2차원 리스트 grid 를 받습니다.\n왼쪽 위→오른쪽 아래 대각선과 오른쪽 위→왼쪽 아래 대각선의 값을 모두 더해 return 해야 합니다. 두 대각선이 겹치는 칸은 한 번만 더합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Each cell of a square vegetable garden shows the number of tomatoes harvested. You want to add up only the cells on the two diagonals.\nThe solution function receives an n x n two-dimensional list grid.\nIt must return the sum of the values on the top-left to bottom-right diagonal and the top-right to bottom-left diagonal. A cell where the two diagonals meet is added only once.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(grid):\n    n = len(grid)\n    total = 0\n    for i in range(n):\n        total += grid[i][i]\n        if i != @@@:\n            total += grid[i][@@@]\n    return total\n",
+    "solution": "def solution(grid):\n    n = len(grid)\n    total = 0\n    for i in range(n):\n        total += grid[i][i]\n        if i != n - 1 - i:\n            total += grid[i][n - 1 - i]\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        ],
+        "expected": 25
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              5
+            ]
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              13,
+              14,
+              15,
+              16
+            ]
+          ]
+        ],
+        "expected": 68
+      }
+    ]
+  },
+  {
+    "id": "B18",
+    "type": "빈칸",
+    "title": "표의 행과 열 바꾸기",
+    "title_en": "Swap Rows and Columns",
+    "desc": "가로로 적은 출석표를 세로로 돌려서 보려고 합니다.\nsolution 함수는 크기가 rows×cols 인 2차원 리스트 matrix 를 받습니다. 행과 열은 1개 이상입니다.\n행과 열을 바꾼 cols×rows 크기의 2차원 리스트를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to rotate an attendance sheet written horizontally so you can read it vertically.\nThe solution function receives a two-dimensional list matrix of size rows x cols. There is at least one row and one column.\nIt must return a cols x rows two-dimensional list with rows and columns swapped.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(matrix):\n    rows = len(matrix)\n    cols = len(matrix[0])\n    result = [[0] * @@@ for _ in range(cols)]\n    for i in range(rows):\n        for j in range(cols):\n            result[@@@][@@@] = matrix[i][j]\n    return result\n",
+    "solution": "def solution(matrix):\n    rows = len(matrix)\n    cols = len(matrix[0])\n    result = [[0] * rows for _ in range(cols)]\n    for i in range(rows):\n        for j in range(cols):\n            result[j][i] = matrix[i][j]\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            7
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B19",
+    "type": "빈칸",
+    "title": "과일 개수 세기",
+    "title_en": "Counting Fruits",
+    "desc": "장바구니에 담긴 과일을 종류별로 세려고 합니다.\nsolution 함수는 과일 이름이 담긴 리스트 fruits 를 받습니다.\n과일 이름을 키로, 개수를 값으로 하는 딕셔너리를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to count the fruits in a shopping basket by kind.\nThe solution function receives a list fruits of fruit names.\nIt must return a dictionary whose keys are fruit names and whose values are their counts.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(fruits):\n    counts = {}\n    for f in fruits:\n        counts[f] = counts.@@@ + 1\n    return counts\n",
+    "solution": "def solution(fruits):\n    counts = {}\n    for f in fruits:\n        counts[f] = counts.get(f, 0) + 1\n    return counts\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "apple",
+            "pear",
+            "apple"
+          ]
+        ],
+        "expected": {
+          "apple": 2,
+          "pear": 1
+        }
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          [
+            "kiwi"
+          ]
+        ],
+        "expected": {
+          "kiwi": 1
+        }
+      },
+      {
+        "args": [
+          [
+            "grape",
+            "grape",
+            "grape"
+          ]
+        ],
+        "expected": {
+          "grape": 3
+        }
+      },
+      {
+        "args": [
+          [
+            "fig",
+            "lime",
+            "plum",
+            "lime"
+          ]
+        ],
+        "expected": {
+          "fig": 1,
+          "lime": 2,
+          "plum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "B20",
+    "type": "빈칸",
+    "title": "중복 없이 순서대로",
+    "title_en": "Remove Duplicates in Order",
+    "desc": "출석 체크 기록에 같은 번호가 여러 번 찍혔습니다. 처음 나온 순서는 지키면서 중복만 없애려고 합니다.\nsolution 함수는 리스트 items 를 받습니다.\n같은 값은 처음 나온 것 하나만 남기고, 원래 순서대로 담은 리스트를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The same number was recorded several times in an attendance log. You want to remove only the duplicates while keeping the order in which values first appeared.\nThe solution function receives a list items.\nIt must return a list that keeps only the first occurrence of each value, in the original order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(items):\n    seen = []\n    for x in items:\n        if @@@:\n            seen.append(x)\n    return seen\n",
+    "solution": "def solution(items):\n    seen = []\n    for x in items:\n        if x not in seen:\n            seen.append(x)\n    return seen\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        "expected": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            "b",
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          "b",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B21",
+    "type": "빈칸",
+    "title": "글자 밀어 암호 만들기",
+    "title_en": "Shift-Letter Cipher",
+    "desc": "친구에게 쪽지를 보낼 때 알파벳을 k 칸씩 뒤로 밀어 암호로 만들려고 합니다. 'z' 다음은 다시 'a' 입니다.\nsolution 함수는 문자열 text 와 정수 k 를 받습니다. k 는 음수일 수도 있습니다.\n영어 소문자만 k 칸 밀고, 나머지 글자는 그대로 둔 문자열을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "To send a note to a friend, you want to make a cipher by shifting each letter k places forward. After 'z' comes 'a' again.\nThe solution function receives a string text and an integer k. k may be negative.\nIt must return a string in which only lowercase English letters are shifted k places and all other characters stay the same.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(text, k):\n    answer = ''\n    for ch in text:\n        if 'a' <= ch <= 'z':\n            idx = (ord(ch) - ord('a') + k) @@@ 26\n            answer += chr(@@@)\n        else:\n            answer += ch\n    return answer\n",
+    "solution": "def solution(text, k):\n    answer = ''\n    for ch in text:\n        if 'a' <= ch <= 'z':\n            idx = (ord(ch) - ord('a') + k) % 26\n            answer += chr(ord('a') + idx)\n        else:\n            answer += ch\n    return answer\n",
+    "examples": [
+      {
+        "args": [
+          "abc",
+          1
+        ],
+        "expected": "bcd"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "xyz",
+          3
+        ],
+        "expected": "abc"
+      },
+      {
+        "args": [
+          "",
+          5
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "hi there!",
+          0
+        ],
+        "expected": "hi there!"
+      },
+      {
+        "args": [
+          "zoo",
+          27
+        ],
+        "expected": "app"
+      },
+      {
+        "args": [
+          "abc",
+          -1
+        ],
+        "expected": "zab"
+      }
+    ]
+  },
+  {
+    "id": "B22",
+    "type": "빈칸",
+    "title": "연속 글자 줄여 쓰기",
+    "title_en": "Shortening Repeated Letters",
+    "desc": "같은 글자가 이어지면 글자와 이어진 개수로 줄여 쓰려고 합니다. 예를 들어 'aa' 는 'a2', 'b' 는 'b1' 로 씁니다.\nsolution 함수는 영어 소문자로 된 문자열 s 를 받습니다.\n앞에서부터 이어진 글자 묶음마다 글자와 개수를 붙여 쓴 문자열을 return 해야 합니다. 빈 문자열이면 빈 문자열을 return 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to shorten runs of the same letter by writing the letter followed by how many times it repeats. For example, 'aa' becomes 'a2' and 'b' becomes 'b1'.\nThe solution function receives a string s of lowercase English letters.\nFrom the front, for each run of the same letter, it must write the letter and its count, and return the resulting string. For an empty string it returns an empty string.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(s):\n    if s == '':\n        return ''\n    answer = ''\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            answer += s[i - 1] + str(count)\n            count = @@@\n    answer += @@@\n    return answer\n",
+    "solution": "def solution(s):\n    if s == '':\n        return ''\n    answer = ''\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            answer += s[i - 1] + str(count)\n            count = 1\n    answer += s[-1] + str(count)\n    return answer\n",
+    "examples": [
+      {
+        "args": [
+          "aaabcc"
+        ],
+        "expected": "a3b1c2"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "a"
+        ],
+        "expected": "a1"
+      },
+      {
+        "args": [
+          "abab"
+        ],
+        "expected": "a1b1a1b1"
+      },
+      {
+        "args": [
+          "zzzz"
+        ],
+        "expected": "z4"
+      }
+    ]
+  },
+  {
+    "id": "B23",
+    "type": "빈칸",
+    "title": "소수인지 알아보기",
+    "title_en": "Prime Number Check",
+    "desc": "1과 자기 자신으로만 나누어떨어지는 2 이상의 수를 소수라고 합니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn 이 소수이면 True, 아니면 False 를 return 해야 합니다. 나누어 보는 수는 그 수의 제곱이 n 이하일 때까지만 확인합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A number 2 or greater that is divisible only by 1 and itself is called a prime number.\nThe solution function receives a non-negative integer n.\nIt must return True if n is prime, and False otherwise. Divisors are checked only while their square is less than or equal to n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    if n < 2:\n        return False\n    i = 2\n    while @@@ <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n",
+    "solution": "def solution(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n",
+    "examples": [
+      {
+        "args": [
+          7
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          12
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          97
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          49
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "B24",
+    "type": "빈칸",
+    "title": "최대공약수와 최소공배수",
+    "title_en": "GCD and LCM",
+    "desc": "두 신호등이 a 초, b 초마다 깜빡입니다. 두 수의 최대공약수와 최소공배수를 구하려고 합니다.\nsolution 함수는 1 이상의 정수 a, b 를 받습니다.\n[최대공약수, 최소공배수] 모양의 리스트를 return 해야 합니다. 최대공약수는 유클리드 호제법으로 구합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Two traffic lights blink every a seconds and every b seconds. You want to find the greatest common divisor and least common multiple of the two numbers.\nThe solution function receives integers a and b, both 1 or greater.\nIt must return a list of the form [greatest common divisor, least common multiple]. The greatest common divisor is found with the Euclidean algorithm.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(a, b):\n    x, y = a, b\n    while y != 0:\n        x, y = y, @@@\n    return [x, @@@]\n",
+    "solution": "def solution(a, b):\n    x, y = a, b\n    while y != 0:\n        x, y = y, x % y\n    return [x, a * b // x]\n",
+    "examples": [
+      {
+        "args": [
+          12,
+          18
+        ],
+        "expected": [
+          6,
+          36
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          7,
+          7
+        ],
+        "expected": [
+          7,
+          7
+        ]
+      },
+      {
+        "args": [
+          1,
+          10
+        ],
+        "expected": [
+          1,
+          10
+        ]
+      },
+      {
+        "args": [
+          17,
+          5
+        ],
+        "expected": [
+          1,
+          85
+        ]
+      },
+      {
+        "args": [
+          100,
+          75
+        ],
+        "expected": [
+          25,
+          300
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B25",
+    "type": "빈칸",
+    "title": "토끼 수 늘어나기",
+    "title_en": "Growing Rabbit Count",
+    "desc": "토끼 수가 앞의 두 달 수를 더한 만큼 늘어납니다. 0번째 달은 0, 1번째 달은 1 이고, 그다음부터는 앞의 두 값을 더합니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn 번째 달의 값을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "The number of rabbits grows by adding the counts of the previous two months. Month 0 is 0, month 1 is 1, and from then on each value is the sum of the previous two.\nThe solution function receives a non-negative integer n.\nIt must return the value for month n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = @@@\n    return a\n",
+    "solution": "def solution(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n",
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": 55
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          20
+        ],
+        "expected": 6765
+      }
+    ]
+  },
+  {
+    "id": "B26",
+    "type": "빈칸",
+    "title": "2진수로 바꾸기",
+    "title_en": "Convert to Binary",
+    "desc": "전등 여러 개를 켜고 끄는 모양으로 수를 나타내려고 합니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn 을 2진수로 바꾼 문자열을 return 해야 합니다. bin 함수는 쓰지 않습니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to represent a number by turning a row of lights on and off.\nThe solution function receives a non-negative integer n.\nIt must return a string of n written in binary. The bin function is not used.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    if n == 0:\n        return '0'\n    bits = ''\n    while n > 0:\n        bits = @@@ + bits\n        n //= 2\n    return bits\n",
+    "solution": "def solution(n):\n    if n == 0:\n        return '0'\n    bits = ''\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits\n",
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": "1010"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": "0"
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": "1"
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": "1000"
+      },
+      {
+        "args": [
+          255
+        ],
+        "expected": "11111111"
+      }
+    ]
+  },
+  {
+    "id": "B27",
+    "type": "빈칸",
+    "title": "자전거 보관소 요금",
+    "title_en": "Bike Parking Fee",
+    "desc": "자전거 보관소는 처음 30분까지 1000원을 받습니다.\n30분이 넘으면 넘은 시간을 10분 단위로 나누어, 한 단위마다 500원을 더 받습니다. 10분이 다 안 되어도 한 단위로 칩니다.\nsolution 함수는 보관한 시간(분) minutes 를 받아 요금을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A bicycle parking lot charges 1000 won for the first 30 minutes.\nAfter 30 minutes, the extra time is split into 10-minute units, and 500 won is added for each unit. A unit shorter than 10 minutes still counts as one unit.\nThe solution function receives the parking time in minutes minutes and must return the fee.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(minutes):\n    fee = 1000\n    if minutes > 30:\n        extra = minutes - 30\n        units = (extra + @@@) // 10\n        fee += units * 500\n    return fee\n",
+    "solution": "def solution(minutes):\n    fee = 1000\n    if minutes > 30:\n        extra = minutes - 30\n        units = (extra + 9) // 10\n        fee += units * 500\n    return fee\n",
+    "examples": [
+      {
+        "args": [
+          45
+        ],
+        "expected": 2000
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1000
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 1000
+      },
+      {
+        "args": [
+          31
+        ],
+        "expected": 1500
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": 1500
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 4500
+      }
+    ]
+  },
+  {
+    "id": "B28",
+    "type": "빈칸",
+    "title": "엘리베이터 이동 층수",
+    "title_en": "Elevator Floors Traveled",
+    "desc": "엘리베이터가 1층에서 출발해 정해진 층을 차례로 들릅니다.\nsolution 함수는 들를 층이 순서대로 담긴 리스트 floors 를 받습니다.\n엘리베이터가 움직인 층수를 모두 더해 return 해야 합니다. 올라가든 내려가든 움직인 층수로 셉니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "An elevator starts on floor 1 and stops at the given floors in order.\nThe solution function receives a list floors of the floors to visit, in order.\nIt must return the total number of floors the elevator traveled. Going up or down both count as floors traveled.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(floors):\n    now = 1\n    moved = 0\n    for f in floors:\n        moved += @@@\n        now = f\n    return moved\n",
+    "solution": "def solution(floors):\n    now = 1\n    moved = 0\n    for f in floors:\n        moved += abs(f - now)\n        now = f\n    return moved\n",
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            2,
+            8
+          ]
+        ],
+        "expected": 13
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            10
+          ]
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            1
+          ]
+        ],
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "id": "B29",
+    "type": "빈칸",
+    "title": "연승 보너스 점수",
+    "title_en": "Winning Streak Bonus",
+    "desc": "보드게임 리그에서 이기면 3점, 비기면 1점, 지면 0점을 받습니다. 그리고 연속으로 3번 이길 때마다 보너스 5점을 더 받습니다.\n비기거나 지면 연승 수는 0 으로 돌아갑니다.\nsolution 함수는 경기 결과가 'W'(승), 'D'(무), 'L'(패) 로 적힌 문자열 results 를 받아 총점을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "In a board game league, a win gives 3 points, a draw 1 point and a loss 0 points. In addition, every 3 consecutive wins give a 5-point bonus.\nA draw or a loss resets the winning streak to 0.\nThe solution function receives a string results of match results written as 'W' (win), 'D' (draw) and 'L' (loss), and must return the total score.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(results):\n    points = {'W': 3, 'D': 1, 'L': 0}\n    total = 0\n    streak = 0\n    for r in results:\n        total += @@@\n        if r == 'W':\n            streak += 1\n            if streak @@@ 3 == 0:\n                total += 5\n        else:\n            streak = 0\n    return total\n",
+    "solution": "def solution(results):\n    points = {'W': 3, 'D': 1, 'L': 0}\n    total = 0\n    streak = 0\n    for r in results:\n        total += points[r]\n        if r == 'W':\n            streak += 1\n            if streak % 3 == 0:\n                total += 5\n        else:\n            streak = 0\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          "WWWDL"
+        ],
+        "expected": 15
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "LLL"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "WWWWWW"
+        ],
+        "expected": 28
+      },
+      {
+        "args": [
+          "WWDWW"
+        ],
+        "expected": 13
+      },
+      {
+        "args": [
+          "D"
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "B30",
+    "type": "빈칸",
+    "title": "일교차가 가장 큰 날",
+    "title_en": "Day with the Largest Temperature Gap",
+    "desc": "날마다 최고 기온과 최저 기온을 기록했습니다. 최고 기온에서 최저 기온을 뺀 값(일교차)이 가장 큰 날을 찾으려고 합니다.\nsolution 함수는 길이가 같은 두 리스트 highs, lows 를 받습니다. 길이는 1 이상입니다.\n일교차가 가장 큰 날이 몇 번째 날인지(1부터 셈) return 해야 합니다. 같은 값이 여럿이면 가장 앞선 날을 return 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You recorded the highest and lowest temperature for each day. You want to find the day where the highest minus the lowest temperature (the daily gap) is largest.\nThe solution function receives two lists highs and lows of the same length. The length is at least 1.\nIt must return which day (counting from 1) has the largest gap. If several days tie, it returns the earliest one.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(highs, lows):\n    best_day = 0\n    best_gap = -1\n    for i in range(len(highs)):\n        gap = @@@\n        if gap > best_gap:\n            best_gap = gap\n            best_day = @@@\n    return best_day\n",
+    "solution": "def solution(highs, lows):\n    best_day = 0\n    best_gap = -1\n    for i in range(len(highs)):\n        gap = highs[i] - lows[i]\n        if gap > best_gap:\n            best_gap = gap\n            best_day = i + 1\n    return best_day\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            15,
+            12
+          ],
+          [
+            3,
+            4,
+            8
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            -1,
+            3
+          ],
+          [
+            -9,
+            0
+          ]
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "B31",
+    "type": "빈칸",
+    "title": "옆 사람과 한 번씩 비교하기",
+    "title_en": "One Pass of Neighbor Comparisons",
+    "desc": "키 순서로 줄을 세우려고, 맨 앞부터 옆 사람과 한 번씩 비교합니다. 앞사람이 더 크면 두 사람 자리를 바꿉니다.\nsolution 함수는 정수 리스트 arr 를 받습니다.\n맨 앞에서 맨 끝까지 이 비교를 딱 한 번 훑고 난 뒤의 리스트를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "To line people up by height, you compare each person with the next one once, starting from the front. If the person in front is taller, the two swap places.\nThe solution function receives a list of integers arr.\nIt must return the list after exactly one pass of these comparisons from the front to the end.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(arr):\n    arr = arr[:]\n    for i in range(@@@):\n        if arr[i] > arr[i + 1]:\n            arr[i], arr[i + 1] = @@@\n    return arr\n",
+    "solution": "def solution(arr):\n    arr = arr[:]\n    for i in range(len(arr) - 1):\n        if arr[i] > arr[i + 1]:\n            arr[i], arr[i + 1] = arr[i + 1], arr[i]\n    return arr\n",
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            1,
+            4,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          4,
+          2,
+          5
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          2,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B32",
+    "type": "빈칸",
+    "title": "오른쪽 정렬 계단",
+    "title_en": "Right-Aligned Staircase",
+    "desc": "화면에 별(*)로 오른쪽에 붙은 계단을 그리려고 합니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\ni 번째 줄(1부터 셈)은 공백 n-i 개 뒤에 별 i 개가 오는 문자열입니다. n 개의 줄을 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to draw a right-aligned staircase of stars (*) on the screen.\nThe solution function receives a non-negative integer n.\nLine i (counting from 1) is a string of n-i spaces followed by i stars. It must return a list of the n lines.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    lines = []\n    for i in range(1, n + 1):\n        lines.append(' ' * @@@ + '*' * i)\n    return lines\n",
+    "solution": "def solution(n):\n    lines = []\n    for i in range(1, n + 1):\n        lines.append(' ' * (n - i) + '*' * i)\n    return lines\n",
+    "examples": [
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          "  *",
+          " **",
+          "***"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          "*"
+        ]
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          " *",
+          "**"
+        ]
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": [
+          "   *",
+          "  **",
+          " ***",
+          "****"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B33",
+    "type": "빈칸",
+    "title": "합이 가장 큰 줄과 칸",
+    "title_en": "Row and Column with the Largest Sum",
+    "desc": "창고 선반의 칸마다 상자 개수가 적혀 있습니다. 상자가 가장 많은 가로줄과 세로줄을 찾으려고 합니다.\nsolution 함수는 2차원 리스트 grid 를 받습니다. 행과 열은 1개 이상입니다.\n[합이 가장 큰 행 번호, 합이 가장 큰 열 번호] 를 return 해야 합니다. 번호는 0부터 세고, 합이 같으면 앞 번호를 고릅니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Each cell of a warehouse shelf shows the number of boxes. You want to find the row and the column holding the most boxes.\nThe solution function receives a two-dimensional list grid. There is at least one row and one column.\nIt must return [index of the row with the largest sum, index of the column with the largest sum]. Indices start at 0, and if sums tie, the smaller index is chosen.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(grid):\n    row_sums = [sum(row) for row in grid]\n    col_sums = [0] * len(grid[0])\n    for row in grid:\n        for j in range(len(row)):\n            col_sums[j] += @@@\n    return [row_sums.index(@@@), col_sums.index(max(col_sums))]\n",
+    "solution": "def solution(grid):\n    row_sums = [sum(row) for row in grid]\n    col_sums = [0] * len(grid[0])\n    for row in grid:\n        for j in range(len(row)):\n            col_sums[j] += row[j]\n    return [row_sums.index(max(row_sums)), col_sums.index(max(col_sums))]\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              4,
+              0,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          2,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              -1,
+              -2
+            ],
+            [
+              -3,
+              -4
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B34",
+    "type": "빈칸",
+    "title": "주변 함정 개수",
+    "title_en": "Nearby Traps",
+    "desc": "보물찾기 판에서 함정이 있는 칸은 1, 없는 칸은 0 으로 적혀 있습니다.\nsolution 함수는 2차원 리스트 board 와 칸의 위치 r(행), c(열)을 받습니다.\n그 칸을 둘러싼 최대 8칸 중 함정이 있는 칸의 수를 return 해야 합니다. 판 밖은 세지 않습니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "On a treasure hunt board, a cell with a trap is marked 1 and a cell without one is marked 0.\nThe solution function receives a two-dimensional list board and a cell position r (row) and c (column).\nIt must return how many of the up to 8 cells surrounding that cell contain a trap. Positions outside the board are not counted.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(board, r, c):\n    n = len(board)\n    m = len(board[0])\n    count = 0\n    for dr in [-1, 0, 1]:\n        for dc in [-1, 0, 1]:\n            if dr == 0 and dc == 0:\n                continue\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and @@@:\n                count += board[nr][nc]\n    return count\n",
+    "solution": "def solution(board, r, c):\n    n = len(board)\n    m = len(board[0])\n    count = 0\n    for dr in [-1, 0, 1]:\n        for dc in [-1, 0, 1]:\n            if dr == 0 and dc == 0:\n                continue\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and 0 <= nc < m:\n                count += board[nr][nc]\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          1,
+          1
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [
+              1
+            ]
+          ],
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          0,
+          1
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          1,
+          1
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          2,
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          0,
+          3
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "B35",
+    "type": "빈칸",
+    "title": "체로 거른 소수 개수",
+    "title_en": "Counting Primes with a Sieve",
+    "desc": "2부터 n 까지의 수 중에서 소수가 몇 개인지 세려고 합니다.\n2부터 차례로, 아직 지워지지 않은 수의 배수를 모두 지워 나가는 방법(에라토스테네스의 체)을 씁니다.\nsolution 함수는 0 이상의 정수 n 을 받아 n 이하 소수의 개수를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to count how many prime numbers there are from 2 to n.\nStarting from 2, you repeatedly cross out all multiples of each number that has not been crossed out yet (the Sieve of Eratosthenes).\nThe solution function receives a non-negative integer n and must return the number of primes less than or equal to n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    if n < 2:\n        return 0\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for i in range(2, n + 1):\n        if is_prime[i]:\n            for j in range(@@@, n + 1, i):\n                is_prime[j] = False\n    return @@@\n",
+    "solution": "def solution(n):\n    if n < 2:\n        return 0\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for i in range(2, n + 1):\n        if is_prime[i]:\n            for j in range(i * i, n + 1, i):\n                is_prime[j] = False\n    return sum(is_prime)\n",
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 25
+      }
+    ]
+  },
+  {
+    "id": "B36",
+    "type": "빈칸",
+    "title": "숫자 카드로 가장 큰 수",
+    "title_en": "Largest Number from Digit Cards",
+    "desc": "숫자 카드를 늘어놓아 가장 큰 수를 만드는 놀이를 합니다.\nsolution 함수는 0 이상의 정수 n 을 받습니다.\nn 의 자리 숫자들을 다시 늘어놓아 만들 수 있는 가장 큰 정수를 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You are playing a game of arranging digit cards to make the largest possible number.\nThe solution function receives a non-negative integer n.\nIt must return the largest integer that can be made by rearranging the digits of n.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n):\n    digits = list(str(n))\n    digits.sort(@@@)\n    return int(@@@)\n",
+    "solution": "def solution(n):\n    digits = list(str(n))\n    digits.sort(reverse=True)\n    return int(''.join(digits))\n",
+    "examples": [
+      {
+        "args": [
+          2731
+        ],
+        "expected": 7321
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          1000
+        ],
+        "expected": 1000
+      },
+      {
+        "args": [
+          909
+        ],
+        "expected": 990
+      },
+      {
+        "args": [
+          123456789
+        ],
+        "expected": 987654321
+      }
+    ]
+  },
+  {
+    "id": "B37",
+    "type": "빈칸",
+    "title": "둥글게 앉아 술래 빼기",
+    "title_en": "Leaving the Circle",
+    "desc": "1번부터 n번까지 친구들이 둥글게 앉아 있습니다. 1번부터 세기 시작해 k 번째 사람이 빠지고, 빠진 사람의 다음 사람부터 다시 셉니다.\nsolution 함수는 사람 수 n 과 정수 k(1 이상)를 받습니다.\n빠지는 사람의 번호를 빠진 순서대로 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "Friends numbered 1 to n sit in a circle. Counting starts from person 1, the k-th person leaves, and counting starts again from the person after the one who left.\nThe solution function receives the number of people n and an integer k (1 or greater).\nIt must return a list of the numbers of the people who leave, in the order they leave.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n, k):\n    people = list(range(1, n + 1))\n    order = []\n    idx = 0\n    while people:\n        idx = (idx + k - 1) @@@ len(people)\n        order.append(people.@@@)\n    return order\n",
+    "solution": "def solution(n, k):\n    people = list(range(1, n + 1))\n    order = []\n    idx = 0\n    while people:\n        idx = (idx + k - 1) % len(people)\n        order.append(people.pop(idx))\n    return order\n",
+    "examples": [
+      {
+        "args": [
+          5,
+          2
+        ],
+        "expected": [
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1,
+          3
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          0,
+          2
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          3,
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          4,
+          3
+        ],
+        "expected": [
+          3,
+          2,
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B38",
+    "type": "빈칸",
+    "title": "가장 길게 오른 구간",
+    "title_en": "Longest Rising Stretch",
+    "desc": "저금통에 모은 금액을 날마다 적었습니다. 앞날보다 금액이 커진 날이 가장 길게 이어진 구간을 찾으려고 합니다.\nsolution 함수는 정수 리스트 nums 를 받습니다.\n바로 앞 값보다 계속 커지는 가장 긴 연속 구간의 길이를 return 해야 합니다. 값이 하나면 1, 비어 있으면 0 입니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You wrote down the amount in your piggy bank every day. You want to find the longest stretch of days where the amount kept getting larger than the day before.\nThe solution function receives a list of integers nums.\nIt must return the length of the longest consecutive stretch in which each value is larger than the one right before it. A single value gives 1 and an empty list gives 0.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(nums):\n    if not nums:\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(nums)):\n        if nums[i] > nums[i - 1]:\n            cur += 1\n        else:\n            cur = @@@\n        best = @@@\n    return best\n",
+    "solution": "def solution(nums):\n    if not nums:\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(nums)):\n        if nums[i] > nums[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "B39",
+    "type": "빈칸",
+    "title": "청소 로봇의 마지막 위치",
+    "title_en": "Final Position of a Cleaning Robot",
+    "desc": "n×n 크기 방의 왼쪽 위 칸 [0, 0] 에서 청소 로봇이 출발합니다.\n명령 'U' 는 위, 'D' 는 아래, 'L' 은 왼쪽, 'R' 은 오른쪽으로 한 칸 움직이며, 방 밖으로 나가는 명령은 무시합니다.\nsolution 함수는 방 크기 n 과 명령 문자열 commands 를 받아 로봇의 마지막 위치 [행, 열] 을 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "A cleaning robot starts at the top-left cell [0, 0] of an n x n room.\nThe command 'U' moves it up, 'D' down, 'L' left and 'R' right by one cell, and any command that would move it outside the room is ignored.\nThe solution function receives the room size n and a command string commands, and must return the robot's final position [row, column].\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(n, commands):\n    moves = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}\n    r, c = 0, 0\n    for cmd in commands:\n        dr, dc = moves[cmd]\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < n and 0 <= nc < n:\n            @@@\n    return [r, c]\n",
+    "solution": "def solution(n, commands):\n    moves = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}\n    r, c = 0, 0\n    for cmd in commands:\n        dr, dc = moves[cmd]\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < n and 0 <= nc < n:\n            r, c = nr, nc\n    return [r, c]\n",
+    "examples": [
+      {
+        "args": [
+          3,
+          "RRDDL"
+        ],
+        "expected": [
+          2,
+          1
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          3,
+          ""
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          2,
+          "UUL"
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          4,
+          "RRRRR"
+        ],
+        "expected": [
+          0,
+          3
+        ]
+      },
+      {
+        "args": [
+          1,
+          "DR"
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          5,
+          "DDRRU"
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B40",
+    "type": "빈칸",
+    "title": "같은 점수는 같은 등수",
+    "title_en": "Equal Scores, Equal Ranks",
+    "desc": "달리기 대회 점수로 등수를 매기려고 합니다. 등수는 나보다 점수가 높은 사람 수에 1 을 더한 값이라서, 점수가 같으면 등수도 같습니다.\nsolution 함수는 점수 리스트 scores 를 받습니다.\n각 사람의 등수를 원래 순서대로 리스트에 담아 return 해야 합니다.\n빈칸(@@@)을 채워 코드를 완성해 주세요.",
+    "desc_en": "You want to rank runners by their race scores. A rank is the number of people with a higher score plus 1, so equal scores get equal ranks.\nThe solution function receives a list scores.\nIt must return a list of each person's rank, in the original order.\nFill in the blanks (@@@) to complete the code.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    ranks = []\n    for s in scores:\n        higher = 0\n        for other in scores:\n            if @@@:\n                higher += 1\n        ranks.append(@@@)\n    return ranks\n",
+    "solution": "def solution(scores):\n    ranks = []\n    for s in scores:\n        higher = 0\n        for other in scores:\n            if other > s:\n                higher += 1\n        ranks.append(higher + 1)\n    return ranks\n",
+    "examples": [
+      {
+        "args": [
+          [
+            90,
+            70,
+            90,
+            80
+          ]
+        ],
+        "expected": [
+          1,
+          4,
+          1,
+          3
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            50
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+]

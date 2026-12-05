@@ -1,0 +1,3020 @@
+[
+  {
+    "id": "F01",
+    "type": "수정",
+    "title": "범위 안의 수 세기",
+    "desc": "체육 시간에 줄넘기 기록을 모았습니다.\n기록이 담긴 리스트 nums 와 두 정수 lo, hi 가 주어질 때, lo 이상 hi 이하인 기록의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count Numbers in a Range",
+    "desc_en": "Jump rope records from a P.E. class were collected.\nGiven a list nums of records and two integers lo and hi, the solution function returns how many records are at least lo and at most hi.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums, lo, hi):\n    count = 0\n    for x in nums:\n        if lo < x <= hi:\n            count += 1\n    return count\n",
+    "solution": "def solution(nums, lo, hi):\n    count = 0\n    for x in nums:\n        if lo <= x <= hi:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            5,
+            7,
+            9,
+            5
+          ],
+          5,
+          8
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          4,
+          10
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            10,
+            10,
+            10
+          ],
+          10,
+          10
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [],
+          1,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -3,
+            0,
+            3,
+            6
+          ],
+          -3,
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            2,
+            4,
+            6,
+            8
+          ],
+          1,
+          9
+        ],
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "type": "수정",
+    "title": "두 번째로 큰 수",
+    "desc": "서로 다른 정수가 담긴 리스트 nums 가 주어집니다. nums 의 길이는 2 이상입니다.\n리스트에서 두 번째로 큰 수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Second Largest Number",
+    "desc_en": "You are given a list nums of distinct integers. The length of nums is at least 2.\nThe solution function returns the second largest number in the list.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums):\n    first = nums[0]\n    second = nums[1]\n    if second > first:\n        first, second = second, first\n    for x in nums[2:]:\n        if x > first:\n            second = first\n            first = x\n        elif x > second:\n            first = x\n    return second\n",
+    "solution": "def solution(nums):\n    first = nums[0]\n    second = nums[1]\n    if second > first:\n        first, second = second, first\n    for x in nums[2:]:\n        if x > first:\n            second = first\n            first = x\n        elif x > second:\n            second = x\n    return second\n",
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            9,
+            7,
+            1
+          ]
+        ],
+        "expected": 7
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            5,
+            1
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            3,
+            8,
+            6,
+            10,
+            2
+          ]
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          [
+            -5,
+            -2,
+            -9,
+            -3
+          ]
+        ],
+        "expected": -3
+      },
+      {
+        "args": [
+          [
+            10,
+            20,
+            30,
+            25,
+            15
+          ]
+        ],
+        "expected": 25
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "type": "수정",
+    "title": "글자 묶어 세기",
+    "desc": "같은 글자가 이어지면 글자 뒤에 이어진 개수를 붙여 줄이려고 합니다. 예를 들어 같은 글자 x 가 3번 이어지면 \"x3\" 으로 적습니다.\n빈 문자열이 아닌 문자열 s 가 주어질 때, 이렇게 줄인 문자열을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Letter Run Counting",
+    "desc_en": "When the same letter repeats in a row, we shorten it by writing the letter followed by how many times it repeats. For example, the letter x repeated 3 times in a row is written as \"x3\".\nGiven a non-empty string s, the solution function returns the shortened string.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(s):\n    result = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            result += s[i - 1] + str(count)\n            count = 0\n    result += s[-1] + str(count)\n    return result\n",
+    "solution": "def solution(s):\n    result = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            result += s[i - 1] + str(count)\n            count = 1\n    result += s[-1] + str(count)\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          "aaabcc"
+        ],
+        "expected": "a3b1c2"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "a"
+        ],
+        "expected": "a1"
+      },
+      {
+        "args": [
+          "abc"
+        ],
+        "expected": "a1b1c1"
+      },
+      {
+        "args": [
+          "zzzz"
+        ],
+        "expected": "z4"
+      },
+      {
+        "args": [
+          "aabbaa"
+        ],
+        "expected": "a2b2a2"
+      },
+      {
+        "args": [
+          "xyyyz"
+        ],
+        "expected": "x1y3z1"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "type": "수정",
+    "title": "오름차순 확인",
+    "desc": "키 순서대로 줄을 섰는지 확인하려고 합니다. 앞사람보다 키가 같거나 크면 올바른 순서입니다.\n키가 담긴 리스트 nums 가 주어질 때, 모두 올바른 순서이면 True, 아니면 False 를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Ascending Order Check",
+    "desc_en": "We want to check whether students lined up in order of height. A student is in the right order if they are as tall as or taller than the person in front.\nGiven a list nums of heights, the solution function returns True if everyone is in the right order, and False otherwise.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums):\n    for i in range(len(nums) - 1):\n        if nums[i] >= nums[i + 1]:\n            return False\n    return True\n",
+    "solution": "def solution(nums):\n    for i in range(len(nums) - 1):\n        if nums[i] > nums[i + 1]:\n            return False\n    return True\n",
+    "examples": [
+      {
+        "args": [
+          [
+            140,
+            145,
+            145,
+            150
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            150,
+            148,
+            152
+          ]
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            130
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            2,
+            4
+          ]
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "type": "수정",
+    "title": "긴 단어 세기",
+    "desc": "영어 문장에서 긴 단어가 몇 개인지 세려고 합니다.\n단어가 공백으로 나뉜 문자열 sentence 와 정수 k 가 주어질 때, 길이가 k 이상인 단어의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count Long Words",
+    "desc_en": "We want to count how many long words are in an English sentence.\nGiven a string sentence whose words are separated by spaces and an integer k, the solution function returns the number of words whose length is k or more.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(sentence, k):\n    words = sentence.split()\n    count = 0\n    for w in words:\n        if len(w) > k:\n            count += 1\n    return count\n",
+    "solution": "def solution(sentence, k):\n    words = sentence.split()\n    count = 0\n    for w in words:\n        if len(w) >= k:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          "i like green apples",
+          5
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "a bb ccc",
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "hello world",
+          6
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "one",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "the cat sat on the mat",
+          3
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "",
+          1
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "type": "수정",
+    "title": "가장 긴 연속 출석",
+    "desc": "하루 출석하면 1, 결석하면 0 으로 적은 출석부가 있습니다.\n출석부 리스트 days 가 주어질 때, 가장 오래 연속으로 출석한 날 수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Longest Attendance Streak",
+    "desc_en": "An attendance sheet records 1 for a day present and 0 for a day absent.\nGiven the attendance list days, the solution function returns the largest number of days in a row the student was present.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(days):\n    best = 0\n    now = 0\n    for d in days:\n        if d == 1:\n            now += 1\n            best = max(best, now)\n        else:\n            now = 0\n    return now\n",
+    "solution": "def solution(days):\n    best = 0\n    now = 0\n    for d in days:\n        if d == 1:\n            now += 1\n            best = max(best, now)\n        else:\n            now = 0\n    return best\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "type": "수정",
+    "title": "3 또는 5의 배수 더하기",
+    "desc": "1부터 n 까지의 수 가운데 3의 배수이거나 5의 배수인 수를 모두 더하려고 합니다.\n자연수 n 이 주어질 때, 그 합을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Sum of Multiples of 3 or 5",
+    "desc_en": "We want to add up every number from 1 to n that is a multiple of 3 or a multiple of 5.\nGiven a natural number n, the solution function returns that sum.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(n):\n    total = 0\n    for i in range(1, n):\n        if i % 3 == 0 or i % 5 == 0:\n            total += i\n    return total\n",
+    "solution": "def solution(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 3 == 0 or i % 5 == 0:\n            total += i\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": 33
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": 60
+      },
+      {
+        "args": [
+          20
+        ],
+        "expected": 98
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "type": "수정",
+    "title": "단어 순서 뒤집기",
+    "desc": "문장의 단어 순서를 거꾸로 바꾸려고 합니다. 단어 안의 글자 순서는 그대로 둡니다.\n단어가 공백 하나로 나뉜 문자열 sentence 가 주어질 때, 단어 순서를 뒤집은 문자열을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Reverse Word Order",
+    "desc_en": "We want to reverse the order of the words in a sentence. The letters inside each word stay in the same order.\nGiven a string sentence whose words are separated by single spaces, the solution function returns the string with the word order reversed.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(sentence):\n    words = sentence.split()\n    result = []\n    for i in range(len(words) - 1, 0, -1):\n        result.append(words[i])\n    return \" \".join(result)\n",
+    "solution": "def solution(sentence):\n    words = sentence.split()\n    result = []\n    for i in range(len(words) - 1, -1, -1):\n        result.append(words[i])\n    return \" \".join(result)\n",
+    "examples": [
+      {
+        "args": [
+          "I love cats"
+        ],
+        "expected": "cats love I"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "hello"
+        ],
+        "expected": "hello"
+      },
+      {
+        "args": [
+          "a b"
+        ],
+        "expected": "b a"
+      },
+      {
+        "args": [
+          "one two three four"
+        ],
+        "expected": "four three two one"
+      },
+      {
+        "args": [
+          "rain is cold"
+        ],
+        "expected": "cold is rain"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "type": "수정",
+    "title": "오른쪽으로 돌리기",
+    "desc": "회전 초밥 접시가 한 줄로 놓여 있고, 접시는 한 번에 한 칸씩 오른쪽으로 움직입니다. 맨 오른쪽 접시는 맨 왼쪽으로 옵니다.\n접시 번호 리스트 nums 와 움직인 횟수 k 가 주어질 때, 움직인 뒤의 리스트를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Rotate to the Right",
+    "desc_en": "Sushi plates are lined up on a conveyor, and each move shifts every plate one spot to the right. The rightmost plate moves to the leftmost spot.\nGiven a list nums of plate numbers and the number of moves k, the solution function returns the list after the moves.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums, k):\n    n = len(nums)\n    result = [0] * n\n    for i in range(n):\n        result[(i - k) % n] = nums[i]\n    return result\n",
+    "solution": "def solution(nums, k):\n    n = len(nums)\n    result = [0] * n\n    for i in range(n):\n        result[(i + k) % n] = nums[i]\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          4,
+          5,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          0
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            7
+          ],
+          5
+        ],
+        "expected": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          1
+        ],
+        "expected": [
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            8,
+            7,
+            6,
+            5
+          ],
+          7
+        ],
+        "expected": [
+          6,
+          5,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "type": "수정",
+    "title": "대문자 세기",
+    "desc": "영어 문장에 대문자가 몇 개 있는지 세려고 합니다.\n문자열 s 가 주어질 때, s 에 들어 있는 알파벳 대문자의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count Uppercase Letters",
+    "desc_en": "We want to count how many uppercase letters are in an English sentence.\nGiven a string s, the solution function returns the number of uppercase alphabet letters in s.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(s):\n    count = 0\n    for ch in s:\n        if 'A' <= ch <= 'Z':\n            count = 1\n    return count\n",
+    "solution": "def solution(s):\n    count = 0\n    for ch in s:\n        if 'A' <= ch <= 'Z':\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          "Hello World"
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "abc"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "ABC"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "I Am OK"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "a1B2c3D"
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "type": "수정",
+    "title": "가장 큰 이익",
+    "desc": "날짜별 과일 값이 리스트 prices 로 주어집니다. 어느 하루에 사서 그보다 뒤의 하루에 팔 때 얻을 수 있는 가장 큰 이익을 구하려고 합니다.\n이익을 낼 수 없으면 0 을 return 합니다. 이를 계산하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Maximum Profit",
+    "desc_en": "The daily price of a fruit is given as a list prices. We want the largest profit from buying on one day and selling on a later day.\nIf no profit is possible, return 0. The solution function calculates this.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(prices):\n    min_price = prices[0]\n    best = 0\n    for p in prices:\n        if p < min_price:\n            min_price = p\n        if p - min_price > best:\n            best = min_price - p\n    return best\n",
+    "solution": "def solution(prices):\n    min_price = prices[0]\n    best = 0\n    for p in prices:\n        if p < min_price:\n            min_price = p\n        if p - min_price > best:\n            best = p - min_price\n    return best\n",
+    "examples": [
+      {
+        "args": [
+          [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ]
+        ],
+        "expected": 5
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            9,
+            7,
+            5,
+            3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            2,
+            4,
+            1,
+            3
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            10,
+            2,
+            20
+          ]
+        ],
+        "expected": 19
+      }
+    ]
+  },
+  {
+    "id": "F12",
+    "type": "수정",
+    "title": "직사각형 넓이와 둘레",
+    "desc": "좌표평면에 변이 축과 나란한 직사각형이 있습니다. 마주 보는 두 꼭짓점 (x1, y1), (x2, y2) 가 주어지며, 어느 쪽이 먼저 오는지는 정해져 있지 않습니다.\n직사각형의 [넓이, 둘레] 를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Rectangle Area and Perimeter",
+    "desc_en": "A rectangle whose sides are parallel to the axes lies on the coordinate plane. Two opposite corners (x1, y1) and (x2, y2) are given, in no particular order.\nThe solution function returns [area, perimeter] of the rectangle.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(x1, y1, x2, y2):\n    width = abs(x2 - x1)\n    height = y2 - y1\n    area = width * height\n    perimeter = 2 * (width + height)\n    return [area, perimeter]\n",
+    "solution": "def solution(x1, y1, x2, y2):\n    width = abs(x2 - x1)\n    height = abs(y2 - y1)\n    area = width * height\n    perimeter = 2 * (width + height)\n    return [area, perimeter]\n",
+    "examples": [
+      {
+        "args": [
+          0,
+          5,
+          4,
+          2
+        ],
+        "expected": [
+          12,
+          14
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0,
+          0,
+          3,
+          4
+        ],
+        "expected": [
+          12,
+          14
+        ]
+      },
+      {
+        "args": [
+          5,
+          5,
+          1,
+          1
+        ],
+        "expected": [
+          16,
+          16
+        ]
+      },
+      {
+        "args": [
+          -2,
+          -3,
+          2,
+          3
+        ],
+        "expected": [
+          24,
+          20
+        ]
+      },
+      {
+        "args": [
+          1,
+          1,
+          1,
+          6
+        ],
+        "expected": [
+          0,
+          10
+        ]
+      },
+      {
+        "args": [
+          3,
+          0,
+          -1,
+          -2
+        ],
+        "expected": [
+          8,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "type": "수정",
+    "title": "동전 개수 줄이기",
+    "desc": "가게에는 500원, 100원, 50원, 10원짜리 동전이 넉넉히 있습니다. 거스름돈을 줄 때 동전 개수를 가장 적게 하려고 합니다.\n10의 배수인 금액 money 가 주어질 때, 필요한 동전 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Fewest Coins",
+    "desc_en": "A shop has plenty of 500, 100, 50 and 10 won coins. When giving change, it wants to use as few coins as possible.\nGiven an amount money that is a multiple of 10, the solution function returns the number of coins needed.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(money):\n    coins = [500, 100, 50, 10]\n    count = 0\n    for c in coins:\n        count += money // c\n        money = money // c\n    return count\n",
+    "solution": "def solution(money):\n    coins = [500, 100, 50, 10]\n    count = 0\n    for c in coins:\n        count += money // c\n        money = money % c\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          1260
+        ],
+        "expected": 6
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          500
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          990
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          3330
+        ],
+        "expected": 12
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "type": "수정",
+    "title": "점수로 등수 매기기",
+    "desc": "학생들의 점수가 리스트 scores 로 주어집니다. 한 학생의 등수는 자기보다 점수가 높은 학생 수에 1 을 더한 값입니다.\n각 학생의 등수를 scores 와 같은 순서로 담아 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Ranking by Score",
+    "desc_en": "Students' scores are given as a list scores. A student's rank is 1 plus the number of students with a higher score.\nThe solution function returns each student's rank in the same order as scores.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    ranks = []\n    for s in scores:\n        rank = 0\n        for t in scores:\n            if t > s:\n                rank += 1\n        ranks.append(rank)\n    return ranks\n",
+    "solution": "def solution(scores):\n    ranks = []\n    for s in scores:\n        rank = 1\n        for t in scores:\n            if t > s:\n                rank += 1\n        ranks.append(rank)\n    return ranks\n",
+    "examples": [
+      {
+        "args": [
+          [
+            80,
+            95,
+            70
+          ]
+        ],
+        "expected": [
+          2,
+          1,
+          3
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            50
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            90,
+            90,
+            80
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            10,
+            20,
+            30,
+            40
+          ]
+        ],
+        "expected": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            70,
+            85,
+            85,
+            60
+          ]
+        ],
+        "expected": [
+          3,
+          1,
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "type": "수정",
+    "title": "결석 횟수로 통과 정하기",
+    "desc": "학생마다 한 학기 출석 기록이 문자열로 있습니다. 출석은 \"O\", 결석은 \"X\" 로 적혀 있습니다.\n기록 리스트 records 와 정수 limit 가 주어질 때, 결석이 limit 번 이하인 학생 수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Pass by Absences",
+    "desc_en": "Each student has a semester attendance record written as a string, where \"O\" means present and \"X\" means absent.\nGiven a list records and an integer limit, the solution function returns the number of students who were absent limit times or fewer.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(records, limit):\n    passed = 0\n    for r in records:\n        absent = r.count(\"O\")\n        if absent <= limit:\n            passed += 1\n    return passed\n",
+    "solution": "def solution(records, limit):\n    passed = 0\n    for r in records:\n        absent = r.count(\"X\")\n        if absent <= limit:\n            passed += 1\n    return passed\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "OOOX",
+            "XXOO",
+            "OOOO"
+          ],
+          1
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [],
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            "XXX"
+          ],
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            "XXX"
+          ],
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            "OXOXO",
+            "OOOOO",
+            "XXXXX"
+          ],
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            "O",
+            "X"
+          ],
+          0
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "F16",
+    "type": "수정",
+    "title": "목표 걸음 수에 닿은 날",
+    "desc": "매일 걸은 걸음 수가 리스트 steps 로 주어집니다. 첫날부터 걸음 수를 차례로 더해 나갈 때, 합이 처음으로 goal 이상이 되는 날이 며칠째인지 구하려고 합니다.\n첫날은 1일째이며, 끝까지 goal 에 닿지 못하면 -1 을 return 합니다. 이를 계산하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Day the Step Goal Was Reached",
+    "desc_en": "The number of steps walked each day is given as a list steps. Adding the steps day by day from the first day, we want to know on which day the total first becomes goal or more.\nThe first day is day 1, and if the goal is never reached, return -1. The solution function calculates this.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(steps, goal):\n    total = 0\n    for i in range(len(steps)):\n        total += steps[i]\n        if total >= goal:\n            return i\n    return -1\n",
+    "solution": "def solution(steps, goal):\n    total = 0\n    for i in range(len(steps)):\n        total += steps[i]\n        if total >= goal:\n            return i + 1\n    return -1\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3000,
+            5000,
+            4000
+          ],
+          8000
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            100,
+            200
+          ],
+          1000
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            5000
+          ],
+          5000
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          3500
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            9000,
+            1
+          ],
+          100
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "F17",
+    "type": "수정",
+    "title": "봉우리 세기",
+    "desc": "등산로의 높이가 지나가는 순서대로 리스트 heights 로 주어집니다. 양옆의 두 지점보다 모두 높은 지점을 봉우리라고 하며, 맨 처음과 맨 끝 지점은 봉우리가 될 수 없습니다.\n봉우리의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count the Peaks",
+    "desc_en": "The heights along a hiking trail are given in order as a list heights. A point higher than both of its neighbors is called a peak, and the first and last points can never be peaks.\nThe solution function returns the number of peaks.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(heights):\n    count = 0\n    for i in range(1, len(heights)):\n        if heights[i] > heights[i - 1] and heights[i] > heights[i + 1]:\n            count += 1\n    return count\n",
+    "solution": "def solution(heights):\n    count = 0\n    for i in range(1, len(heights) - 1):\n        if heights[i] > heights[i - 1] and heights[i] > heights[i + 1]:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            2,
+            4,
+            1,
+            5
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            5,
+            1,
+            5,
+            1
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            0,
+            2,
+            3
+          ]
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "type": "수정",
+    "title": "줄마다 가장 큰 수",
+    "desc": "겨울철 지역별 하루 기온이 2차원 리스트 matrix 로 주어집니다. 한 줄이 한 지역이며, 기온은 영하일 수도 있습니다.\n각 줄의 가장 큰 수를 차례로 담은 리스트를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Largest Number in Each Row",
+    "desc_en": "Daily winter temperatures by region are given as a 2D list matrix. Each row is one region, and temperatures can be below zero.\nThe solution function returns a list of the largest number in each row, in order.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(matrix):\n    result = []\n    for row in matrix:\n        biggest = 0\n        for x in row:\n            if x > biggest:\n                biggest = x\n        result.append(biggest)\n    return result\n",
+    "solution": "def solution(matrix):\n    result = []\n    for row in matrix:\n        biggest = row[0]\n        for x in row:\n            if x > biggest:\n                biggest = x\n        result.append(biggest)\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              3,
+              -1,
+              2
+            ],
+            [
+              -5,
+              -2,
+              -8
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          -2
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              -1,
+              -2
+            ],
+            [
+              -3,
+              -4
+            ]
+          ]
+        ],
+        "expected": [
+          -1,
+          -3
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              7,
+              7,
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          5,
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              -10
+            ]
+          ]
+        ],
+        "expected": [
+          -10
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F19",
+    "type": "수정",
+    "title": "체크무늬 그리기",
+    "desc": "n x n 크기의 체크무늬 판을 문자열로 그리려고 합니다. 맨 왼쪽 위 칸은 \"#\" 이고, 가로나 세로로 이웃한 칸은 \"#\" 과 \".\" 이 서로 번갈아 나옵니다.\n자연수 n 이 주어질 때, 판의 각 줄을 문자열로 담은 리스트를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Draw a Checkerboard",
+    "desc_en": "We want to draw an n x n checkerboard with strings. The top-left cell is \"#\", and cells next to each other horizontally or vertically alternate between \"#\" and \".\".\nGiven a natural number n, the solution function returns a list containing each row of the board as a string.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(n):\n    board = []\n    for i in range(n):\n        line = \"\"\n        for j in range(n):\n            if (i * j) % 2 == 0:\n                line += \"#\"\n            else:\n                line += \".\"\n        board.append(line)\n    return board\n",
+    "solution": "def solution(n):\n    board = []\n    for i in range(n):\n        line = \"\"\n        for j in range(n):\n            if (i + j) % 2 == 0:\n                line += \"#\"\n            else:\n                line += \".\"\n        board.append(line)\n    return board\n",
+    "examples": [
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          "#.#",
+          ".#.",
+          "#.#"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          "#"
+        ]
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          "#.",
+          ".#"
+        ]
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": [
+          "#.#.",
+          ".#.#",
+          "#.#.",
+          ".#.#"
+        ]
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": [
+          "#.#.#",
+          ".#.#.",
+          "#.#.#",
+          ".#.#.",
+          "#.#.#"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F20",
+    "type": "수정",
+    "title": "두 기록의 차이 합",
+    "desc": "두 사람이 같은 날들에 잰 기록이 같은 길이의 리스트 a, b 로 주어집니다.\n날마다 두 기록의 차이(큰 값에서 작은 값을 뺀 값)를 구해 모두 더한 값을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Sum of Record Differences",
+    "desc_en": "Two people's records measured on the same days are given as lists a and b of the same length.\nThe solution function finds the difference between the two records for each day (the larger minus the smaller) and returns the sum of all of them.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(a, b):\n    total = 0\n    for i in range(len(a)):\n        total += a[i] - b[i]\n    return total\n",
+    "solution": "def solution(a, b):\n    total = 0\n    for i in range(len(a)):\n        total += abs(a[i] - b[i])\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            2,
+            8
+          ],
+          [
+            3,
+            6,
+            8
+          ]
+        ],
+        "expected": 6
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            10,
+            20
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 27
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -3,
+            4
+          ],
+          [
+            3,
+            -4
+          ]
+        ],
+        "expected": 14
+      }
+    ]
+  },
+  {
+    "id": "F21",
+    "type": "수정",
+    "title": "가장 가까운 두 점",
+    "desc": "수직선 위에 서로 다른 위치의 점들이 있습니다. 점의 위치가 순서 없이 리스트 points 로 주어지며, 점은 2개 이상입니다.\n가장 가까운 두 점 사이의 거리를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Closest Two Points",
+    "desc_en": "Points at different positions lie on a number line. Their positions are given in no particular order as a list points, with at least 2 points.\nThe solution function returns the distance between the two closest points.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(points):\n    points = sorted(points)\n    best = points[1] - points[0]\n    for i in range(2, len(points)):\n        gap = points[i] - points[i - 1]\n        if gap > best:\n            best = gap\n    return best\n",
+    "solution": "def solution(points):\n    points = sorted(points)\n    best = points[1] - points[0]\n    for i in range(2, len(points)):\n        gap = points[i] - points[i - 1]\n        if gap < best:\n            best = gap\n    return best\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            1,
+            4,
+            20
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            5,
+            9
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            -3,
+            3
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            100,
+            1,
+            50,
+            49
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            0,
+            10,
+            20,
+            30
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          [
+            7,
+            -2,
+            15,
+            8,
+            30
+          ]
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "F22",
+    "type": "수정",
+    "title": "구간 합 구하기",
+    "desc": "정수 리스트 nums 와 질문 리스트 queries 가 주어집니다. 각 질문 [l, r] 은 nums 의 l번째부터 r번째까지(0번부터 셈, 양 끝 포함) 수의 합을 묻습니다.\n질문마다 답을 차례로 담은 리스트를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Range Sums",
+    "desc_en": "You are given a list of integers nums and a list of questions queries. Each question [l, r] asks for the sum of nums from index l to index r (counting from 0, both ends included).\nThe solution function returns a list of the answers to the questions, in order.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums, queries):\n    prefix = [0] * (len(nums) + 1)\n    for i in range(len(nums)):\n        prefix[i + 1] = prefix[i] + nums[i]\n    answer = []\n    for l, r in queries:\n        answer.append(prefix[r] - prefix[l])\n    return answer\n",
+    "solution": "def solution(nums, queries):\n    prefix = [0] * (len(nums) + 1)\n    for i in range(len(nums)):\n        prefix[i + 1] = prefix[i] + nums[i]\n    answer = []\n    for l, r in queries:\n        answer.append(prefix[r + 1] - prefix[l])\n    return answer\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          6,
+          9
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            7
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            -2,
+            4
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          7,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            3,
+            6,
+            9,
+            12
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          30,
+          6,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F23",
+    "type": "수정",
+    "title": "정렬된 두 줄 합치기",
+    "desc": "작은 수부터 정렬된 두 리스트 a, b 가 주어집니다.\n두 리스트의 수를 모두 모아 작은 수부터 정렬된 하나의 리스트로 만들어 return 하는 solution 함수를 작성했습니다. sort 를 쓰지 않고 앞에서부터 하나씩 비교합니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Merge Two Sorted Lists",
+    "desc_en": "You are given two lists a and b, each sorted from smallest to largest.\nThe solution function collects all numbers from both lists into one list sorted from smallest to largest and returns it. It does not use sort; it compares the numbers one by one from the front.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(a, b):\n    i = 0\n    j = 0\n    result = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            i += 1\n    result += a[i:]\n    result += b[j:]\n    return result\n",
+    "solution": "def solution(a, b):\n    i = 0\n    j = 0\n    result = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result += a[i:]\n    result += b[j:]\n    return result\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            2,
+            3,
+            7
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          []
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "args": [
+          [
+            -3,
+            0,
+            9
+          ],
+          [
+            -5,
+            2
+          ]
+        ],
+        "expected": [
+          -5,
+          -3,
+          0,
+          2,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F24",
+    "type": "수정",
+    "title": "빠진 번호 찾기",
+    "desc": "1번부터 n번까지 번호표가 한 장씩 있었는데 한 장을 잃어버렸습니다.\n남은 번호표 리스트 nums 가 순서 없이 주어질 때, 잃어버린 번호를 return 하는 solution 함수를 작성했습니다. nums 의 길이는 n - 1 입니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Find the Missing Number",
+    "desc_en": "There was one ticket for each number from 1 to n, but one ticket was lost.\nGiven the remaining tickets as a list nums in no particular order, the solution function returns the lost number. The length of nums is n - 1.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums):\n    n = len(nums)\n    expected = 0\n    for i in range(1, n + 1):\n        expected += i\n    actual = 0\n    for x in nums:\n        actual += x\n    return expected - actual\n",
+    "solution": "def solution(nums):\n    n = len(nums)\n    expected = 0\n    for i in range(1, n + 2):\n        expected += i\n    actual = 0\n    for x in nums:\n        actual += x\n    return expected - actual\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            5,
+            2
+          ]
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            2
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        ],
+        "expected": 7
+      }
+    ]
+  },
+  {
+    "id": "F25",
+    "type": "수정",
+    "title": "비밀번호 규칙 검사",
+    "desc": "새 비밀번호는 길이가 8자 이상이고, 숫자와 영문자를 각각 하나 이상 포함해야 합니다.\n비밀번호 문자열 pw 가 주어질 때, 규칙을 모두 지키면 True, 아니면 False 를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Password Rule Check",
+    "desc_en": "A new password must be at least 8 characters long and contain at least one digit and at least one letter.\nGiven a password string pw, the solution function returns True if it follows all the rules, and False otherwise.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(pw):\n    has_digit = False\n    has_alpha = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        elif ch.isalpha():\n            has_alpha = True\n    return len(pw) >= 8 or has_digit and has_alpha\n",
+    "solution": "def solution(pw):\n    has_digit = False\n    has_alpha = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        elif ch.isalpha():\n            has_alpha = True\n    return len(pw) >= 8 and has_digit and has_alpha\n",
+    "examples": [
+      {
+        "args": [
+          "abc123"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "abcdefgh"
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "abcd1234"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "12345678"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "a1"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "pass!word9"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "F26",
+    "type": "수정",
+    "title": "별점 평균",
+    "desc": "가게 리뷰의 별점이 리스트 ratings 로 주어집니다. 별점은 1부터 5까지이며, 0 은 별점을 남기지 않은 리뷰입니다.\n0 을 뺀 별점들의 평균을 소수점 아래는 버리고 정수로 return 하는 solution 함수를 작성했습니다. 별점이 하나도 없으면 0 을 return 합니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Average Star Rating",
+    "desc_en": "Star ratings of a shop's reviews are given as a list ratings. Ratings go from 1 to 5, and 0 means the review left no rating.\nThe solution function returns the average of the ratings other than 0 as an integer, dropping anything after the decimal point. If there are no ratings, it returns 0.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(ratings):\n    total = 0\n    count = 0\n    for r in ratings:\n        if r > 0:\n            total += r\n            count += r\n    if count == 0:\n        return 0\n    return total // count\n",
+    "solution": "def solution(ratings):\n    total = 0\n    count = 0\n    for r in ratings:\n        if r > 0:\n            total += r\n            count += 1\n    if count == 0:\n        return 0\n    return total // count\n",
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            0,
+            4,
+            3
+          ]
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            4
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            3,
+            0,
+            5,
+            1
+          ]
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  {
+    "id": "F27",
+    "type": "수정",
+    "title": "장바구니 금액",
+    "desc": "온라인 문구점에서 물건을 샀습니다. 물건 값 리스트 prices 와 같은 순서의 개수 리스트 counts 가 주어집니다.\n총 물건 값이 30000원 미만이면 배송비 3000원을 더합니다. 내야 할 금액을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Shopping Cart Total",
+    "desc_en": "You bought items at an online stationery shop. A list prices of item prices and a list counts of quantities in the same order are given.\nIf the total item price is under 30000 won, a 3000 won delivery fee is added. The solution function returns the amount to pay.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(prices, counts):\n    total = 0\n    for i in range(len(prices)):\n        total += prices[i] + counts[i]\n    if total < 30000:\n        total += 3000\n    return total\n",
+    "solution": "def solution(prices, counts):\n    total = 0\n    for i in range(len(prices)):\n        total += prices[i] * counts[i]\n    if total < 30000:\n        total += 3000\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1000,
+            5000
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "expected": 16000
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            10000
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": 30000
+      },
+      {
+        "args": [
+          [
+            29990
+          ],
+          [
+            1
+          ]
+        ],
+        "expected": 32990
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": 3000
+      },
+      {
+        "args": [
+          [
+            500,
+            2000,
+            12000
+          ],
+          [
+            10,
+            4,
+            1
+          ]
+        ],
+        "expected": 28000
+      },
+      {
+        "args": [
+          [
+            15000,
+            100
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "expected": 30000
+      }
+    ]
+  },
+  {
+    "id": "F28",
+    "type": "수정",
+    "title": "자판기 거스름돈",
+    "desc": "음료 자판기에 동전을 여러 개 넣었습니다. 넣은 동전 리스트 coins 와 음료 값 price 가 주어집니다.\n넣은 돈이 음료 값보다 적으면 -1 을, 아니면 거스름돈을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Vending Machine Change",
+    "desc_en": "You put several coins into a drink vending machine. The list coins of inserted coins and the drink price price are given.\nThe solution function returns -1 if the inserted money is less than the price, and otherwise returns the change.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(coins, price):\n    inserted = 0\n    for c in coins:\n        inserted += c\n    if inserted <= price:\n        return -1\n    return inserted - price\n",
+    "solution": "def solution(coins, price):\n    inserted = 0\n    for c in coins:\n        inserted += c\n    if inserted < price:\n        return -1\n    return inserted - price\n",
+    "examples": [
+      {
+        "args": [
+          [
+            500,
+            500,
+            100
+          ],
+          1100
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            500,
+            100
+          ],
+          800
+        ],
+        "expected": -1
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            500,
+            500
+          ],
+          700
+        ],
+        "expected": 300
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            100
+          ],
+          500
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            100,
+            100,
+            100,
+            50
+          ],
+          300
+        ],
+        "expected": 50
+      }
+    ]
+  },
+  {
+    "id": "F29",
+    "type": "수정",
+    "title": "회문 확인",
+    "desc": "앞에서 읽어도 뒤에서 읽어도 같은 단어를 회문이라고 합니다. 대문자와 소문자는 같은 글자로 봅니다.\n영어 단어 word 가 주어질 때, 회문이면 True, 아니면 False 를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Palindrome Check",
+    "desc_en": "A word that reads the same forwards and backwards is called a palindrome. Uppercase and lowercase letters count as the same letter.\nGiven an English word word, the solution function returns True if it is a palindrome, and False otherwise.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(word):\n    word = word.lower()\n    left = 0\n    right = len(word)\n    while left < right:\n        if word[left] != word[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n",
+    "solution": "def solution(word):\n    word = word.lower()\n    left = 0\n    right = len(word) - 1\n    while left < right:\n        if word[left] != word[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n",
+    "examples": [
+      {
+        "args": [
+          "Level"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "apple"
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "a"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "Noon"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "ab"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "RaceCar"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "abca"
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "F30",
+    "type": "수정",
+    "title": "가장 많이 나온 글자",
+    "desc": "소문자로만 된 문자열 s 에서 가장 많이 나온 글자를 찾으려고 합니다. 가장 많이 나온 글자가 여럿이면 알파벳 순서로 가장 앞선 글자를 고릅니다.\n그 글자를 return 하는 solution 함수를 작성했습니다. s 는 빈 문자열이 아닙니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Most Frequent Letter",
+    "desc_en": "We want to find the letter that appears most often in a string s made only of lowercase letters. If several letters tie for most frequent, choose the one that comes first in alphabetical order.\nThe solution function returns that letter. s is not an empty string.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    best = \"\"\n    best_count = 0\n    for ch in sorted(counts):\n        if counts[ch] >= best_count:\n            best = ch\n            best_count = counts[ch]\n    return best\n",
+    "solution": "def solution(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    best = \"\"\n    best_count = 0\n    for ch in sorted(counts):\n        if counts[ch] > best_count:\n            best = ch\n            best_count = counts[ch]\n    return best\n",
+    "examples": [
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": "a"
+      },
+      {
+        "args": [
+          "abab"
+        ],
+        "expected": "a"
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          "z"
+        ],
+        "expected": "z"
+      },
+      {
+        "args": [
+          "mississippi"
+        ],
+        "expected": "i"
+      },
+      {
+        "args": [
+          "xyz"
+        ],
+        "expected": "x"
+      },
+      {
+        "args": [
+          "ccbbaa"
+        ],
+        "expected": "a"
+      },
+      {
+        "args": [
+          "zzzya"
+        ],
+        "expected": "z"
+      }
+    ]
+  },
+  {
+    "id": "F31",
+    "type": "수정",
+    "title": "자릿수 더하기",
+    "desc": "자연수의 각 자리 숫자를 모두 더하려고 합니다.\n0 이상의 정수 n 이 주어질 때, n 의 각 자리 숫자의 합을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Digit Sum",
+    "desc_en": "We want to add up all the digits of a number.\nGiven an integer n that is 0 or greater, the solution function returns the sum of the digits of n.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(n):\n    total = 0\n    while n > 0:\n        total += n // 10\n        n = n // 10\n    return total\n",
+    "solution": "def solution(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n // 10\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          123
+        ],
+        "expected": 6
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          1000
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          9999
+        ],
+        "expected": 36
+      },
+      {
+        "args": [
+          50505
+        ],
+        "expected": 15
+      }
+    ]
+  },
+  {
+    "id": "F32",
+    "type": "수정",
+    "title": "약수 개수 세기",
+    "desc": "사탕 n 개를 몇 명에게 똑같이 나누어 줄 수 있는지 알아보려고 합니다. 남김없이 똑같이 나눌 수 있는 사람 수는 n 의 약수입니다.\n자연수 n 이 주어질 때, n 의 약수의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count Divisors",
+    "desc_en": "We want to know among how many people n candies can be shared equally. The numbers of people that can share them equally with nothing left over are the divisors of n.\nGiven a natural number n, the solution function returns the number of divisors of n.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(n):\n    count = 0\n    for i in range(1, n + 1):\n        if i % n == 0:\n            count += 1\n    return count\n",
+    "solution": "def solution(n):\n    count = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          12
+        ],
+        "expected": 6
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          16
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          36
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 9
+      }
+    ]
+  },
+  {
+    "id": "F33",
+    "type": "수정",
+    "title": "소수 개수 세기",
+    "desc": "1보다 크고 1과 자기 자신으로만 나누어떨어지는 수를 소수라고 합니다.\n자연수 n 이 주어질 때, 2 이상 n 이하인 소수의 개수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Count Prime Numbers",
+    "desc_en": "A number greater than 1 that can only be divided evenly by 1 and itself is called a prime number.\nGiven a natural number n, the solution function returns how many prime numbers there are from 2 to n.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(n):\n    count = 0\n    for x in range(2, n + 1):\n        is_prime = True\n        for d in range(1, x):\n            if x % d == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n",
+    "solution": "def solution(n):\n    count = 0\n    for x in range(2, n + 1):\n        is_prime = True\n        for d in range(2, x):\n            if x % d == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n",
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          20
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          50
+        ],
+        "expected": 15
+      }
+    ]
+  },
+  {
+    "id": "F34",
+    "type": "수정",
+    "title": "점수로 등급 매기기",
+    "desc": "점수가 90점 이상이면 \"A\", 80점 이상이면 \"B\", 70점 이상이면 \"C\", 그 밖에는 \"F\" 등급입니다.\n점수 리스트 scores 가 주어질 때, 각 점수의 등급을 같은 순서로 담은 리스트를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Grades from Scores",
+    "desc_en": "A score of 90 or more gets grade \"A\", 80 or more gets \"B\", 70 or more gets \"C\", and anything else gets \"F\".\nGiven a list scores, the solution function returns a list of the grade for each score in the same order.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(scores):\n    grades = []\n    for s in scores:\n        if s >= 90:\n            grades.append(\"A\")\n        elif s > 80:\n            grades.append(\"B\")\n        elif s >= 70:\n            grades.append(\"C\")\n        else:\n            grades.append(\"F\")\n    return grades\n",
+    "solution": "def solution(scores):\n    grades = []\n    for s in scores:\n        if s >= 90:\n            grades.append(\"A\")\n        elif s >= 80:\n            grades.append(\"B\")\n        elif s >= 70:\n            grades.append(\"C\")\n        else:\n            grades.append(\"F\")\n    return grades\n",
+    "examples": [
+      {
+        "args": [
+          [
+            95,
+            80,
+            72,
+            40
+          ]
+        ],
+        "expected": [
+          "A",
+          "B",
+          "C",
+          "F"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            90
+          ]
+        ],
+        "expected": [
+          "A"
+        ]
+      },
+      {
+        "args": [
+          [
+            89,
+            81,
+            79
+          ]
+        ],
+        "expected": [
+          "B",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "args": [
+          [
+            70,
+            69,
+            100
+          ]
+        ],
+        "expected": [
+          "C",
+          "F",
+          "A"
+        ]
+      },
+      {
+        "args": [
+          [
+            80,
+            80
+          ]
+        ],
+        "expected": [
+          "B",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F35",
+    "type": "수정",
+    "title": "두 대각선의 합",
+    "desc": "n x n 크기의 숫자판 matrix 가 주어집니다. 왼쪽 위에서 오른쪽 아래로 가는 대각선과 오른쪽 위에서 왼쪽 아래로 가는 대각선에 놓인 수를 모두 더하려고 합니다.\n두 대각선이 겹치는 가운데 칸은 한 번만 더합니다. 그 합을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Sum of Both Diagonals",
+    "desc_en": "You are given an n x n number board matrix. We want to add all the numbers on the diagonal from top-left to bottom-right and on the diagonal from top-right to bottom-left.\nThe center cell where the two diagonals meet is added only once. The solution function returns that sum.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(matrix):\n    n = len(matrix)\n    total = 0\n    for i in range(n):\n        total += matrix[i][i]\n        total += matrix[i][n - i]\n    if n % 2 == 1:\n        total -= matrix[n // 2][n // 2]\n    return total\n",
+    "solution": "def solution(matrix):\n    n = len(matrix)\n    total = 0\n    for i in range(n):\n        total += matrix[i][i]\n        total += matrix[i][n - 1 - i]\n    if n % 2 == 1:\n        total -= matrix[n // 2][n // 2]\n    return total\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        ],
+        "expected": 25
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              5
+            ]
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              3,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              6,
+              0
+            ],
+            [
+              7,
+              0,
+              0,
+              8
+            ]
+          ]
+        ],
+        "expected": 36
+      },
+      {
+        "args": [
+          [
+            [
+              -1,
+              2,
+              -3
+            ],
+            [
+              4,
+              -5,
+              6
+            ],
+            [
+              -7,
+              8,
+              -9
+            ]
+          ]
+        ],
+        "expected": -25
+      }
+    ]
+  },
+  {
+    "id": "F36",
+    "type": "수정",
+    "title": "엘리베이터 이동 거리",
+    "desc": "엘리베이터가 1층에서 출발해 리스트 floors 에 적힌 층을 차례로 들릅니다.\n엘리베이터가 움직인 층 수의 합을 return 하는 solution 함수를 작성했습니다. 예를 들어 1층에서 4층으로 가면 3개 층을 움직인 것입니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Elevator Travel Distance",
+    "desc_en": "An elevator starts on floor 1 and visits the floors in the list floors in order.\nThe solution function returns the total number of floors the elevator moved. For example, going from floor 1 to floor 4 is moving 3 floors.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(floors):\n    now = 1\n    distance = 0\n    for f in floors:\n        distance += abs(f - now)\n        now = distance\n    return distance\n",
+    "solution": "def solution(floors):\n    now = 1\n    distance = 0\n    for f in floors:\n        distance += abs(f - now)\n        now = f\n    return distance\n",
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            2,
+            6
+          ]
+        ],
+        "expected": 9
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            10
+          ]
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            5,
+            1,
+            5,
+            1
+          ]
+        ],
+        "expected": 16
+      }
+    ]
+  },
+  {
+    "id": "F37",
+    "type": "수정",
+    "title": "짝수 번째와 홀수 번째의 차",
+    "desc": "리스트 nums 의 자리 번호를 0번부터 셉니다.\n짝수 번 자리에 있는 수의 합에서 홀수 번 자리에 있는 수의 합을 뺀 값을 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Even Index Minus Odd Index",
+    "desc_en": "Positions in the list nums are counted from 0.\nThe solution function returns the sum of the numbers at even positions minus the sum of the numbers at odd positions.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(nums):\n    even_sum = 0\n    odd_sum = 0\n    for i in range(len(nums)):\n        if i % 2 == 0:\n            even_sum += nums[i]\n        else:\n            odd_sum += i\n    return even_sum - odd_sum\n",
+    "solution": "def solution(nums):\n    even_sum = 0\n    odd_sum = 0\n    for i in range(len(nums)):\n        if i % 2 == 0:\n            even_sum += nums[i]\n        else:\n            odd_sum += nums[i]\n    return even_sum - odd_sum\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            3,
+            5,
+            8
+          ]
+        ],
+        "expected": 4
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            4,
+            9,
+            2,
+            0,
+            6
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            -5,
+            5,
+            -5,
+            5
+          ]
+        ],
+        "expected": -20
+      }
+    ]
+  },
+  {
+    "id": "F38",
+    "type": "수정",
+    "title": "버스 최대 승객 수",
+    "desc": "버스가 정류장을 차례로 지나갑니다. 각 정류장에서 [탄 사람 수, 내린 사람 수] 가 리스트 events 로 주어지며, 버스는 빈 상태로 출발합니다.\n정류장을 떠날 때마다 승객 수를 셀 때, 가장 많았던 승객 수를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Most Bus Passengers",
+    "desc_en": "A bus passes stops in order. For each stop, [people who got on, people who got off] is given in the list events, and the bus starts empty.\nCounting passengers each time the bus leaves a stop, the solution function returns the largest passenger count.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(events):\n    people = 0\n    most = 0\n    for on, off in events:\n        people = on - off\n        if people > most:\n            most = people\n    return most\n",
+    "solution": "def solution(events):\n    people = 0\n    most = 0\n    for on, off in events:\n        people += on - off\n        if people > most:\n            most = people\n    return most\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        ],
+        "expected": 7
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [
+              4,
+              0
+            ]
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            [
+              10,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        ],
+        "expected": 12
+      }
+    ]
+  },
+  {
+    "id": "F39",
+    "type": "수정",
+    "title": "노래 재생 시간 합치기",
+    "desc": "노래 길이가 \"분:초\" 모양의 문자열 리스트 tracks 로 주어집니다. 예를 들어 \"3:05\" 는 3분 5초입니다.\n모든 노래의 길이를 더해 [분, 초] 로 return 하는 solution 함수를 작성했습니다. 초는 0 이상 59 이하여야 합니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Total Song Length",
+    "desc_en": "Song lengths are given as a list tracks of strings shaped like \"minutes:seconds\". For example, \"3:05\" is 3 minutes 5 seconds.\nThe solution function adds up all song lengths and returns [minutes, seconds]. The seconds must be between 0 and 59.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(tracks):\n    total = 0\n    for t in tracks:\n        m, s = t.split(\":\")\n        total += int(m) * 60 + int(s)\n    minutes = total // 60\n    seconds = total // 60\n    return [minutes, seconds]\n",
+    "solution": "def solution(tracks):\n    total = 0\n    for t in tracks:\n        m, s = t.split(\":\")\n        total += int(m) * 60 + int(s)\n    minutes = total // 60\n    seconds = total % 60\n    return [minutes, seconds]\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "3:05",
+            "4:50"
+          ]
+        ],
+        "expected": [
+          7,
+          55
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          []
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            "0:59"
+          ]
+        ],
+        "expected": [
+          0,
+          59
+        ]
+      },
+      {
+        "args": [
+          [
+            "1:00",
+            "2:00"
+          ]
+        ],
+        "expected": [
+          3,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            "10:30",
+            "0:45",
+            "5:15"
+          ]
+        ],
+        "expected": [
+          16,
+          30
+        ]
+      },
+      {
+        "args": [
+          [
+            "59:59",
+            "0:01"
+          ]
+        ],
+        "expected": [
+          60,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F40",
+    "type": "수정",
+    "title": "괄호 짝 확인",
+    "desc": "\"(\" 와 \")\" 로만 이루어진 문자열 s 가 주어집니다. 여는 괄호와 닫는 괄호가 올바르게 짝을 이루는지 확인하려고 합니다.\n앞에서부터 읽을 때 닫는 괄호가 여는 괄호보다 많아진 적이 없고, 끝에서 두 괄호의 수가 같으면 올바른 것입니다. 올바르면 True, 아니면 False 를 return 하는 solution 함수를 작성했습니다.\n주어진 코드에서 한 줄만 고쳐 올바르게 동작하도록 만들어 주세요.",
+    "title_en": "Matching Parentheses",
+    "desc_en": "You are given a string s made only of \"(\" and \")\". We want to check whether the opening and closing parentheses pair up correctly.\nIt is correct if, reading from the front, closing parentheses never outnumber opening ones, and at the end both counts are equal. The solution function returns True if it is correct, and False otherwise.\nFix exactly one line of the given code so that it works correctly.",
+    "func": "solution",
+    "starter": "def solution(s):\n    depth = 0\n    for ch in s:\n        if ch == \"(\":\n            depth += 1\n        else:\n            depth -= 1\n        if depth < 0:\n            return False\n    return depth >= 0\n",
+    "solution": "def solution(s):\n    depth = 0\n    for ch in s:\n        if ch == \"(\":\n            depth += 1\n        else:\n            depth -= 1\n        if depth < 0:\n            return False\n    return depth == 0\n",
+    "examples": [
+      {
+        "args": [
+          "(())"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "(()"
+        ],
+        "expected": false
+      }
+    ],
+    "tests": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          ")("
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "()()"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "((())"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "(()())"
+        ],
+        "expected": true
+      }
+    ]
+  }
+]
