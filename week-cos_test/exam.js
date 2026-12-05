@@ -61,9 +61,11 @@ export function serverNow() { return Date.now() + offset; }
 export function myUid() { return uid; }
 
 // ---------- 감독관: 시험 만들기 ----------
-export async function createExam(adminName) {
+// mode: 'short'(25분 · 5문제) 또는 'full'(50분 · 10문제). 학생이 입장할 때 이 방식대로 문제를 뽑는다.
+export async function createExam(adminName, mode) {
   need();
   const name = checkName(adminName, 'create');
+  mode = mode === 'full' ? 'full' : 'short';
   for (let i = 0; i < 8; i++) {
     const code = randomCode();
     const ownerRef = F.ref(db, `${ROOMS}/${code}/owner`);
@@ -71,7 +73,7 @@ export async function createExam(adminName) {
       if ((await F.get(ownerRef)).exists()) continue;
       await F.set(ownerRef, uid);
       await F.set(F.ref(db, `${ROOMS}/${code}/members/${uid}`), { name, role: 'admin' });
-      await F.set(F.ref(db, `${ROOMS}/${code}/state`), { status: 'waiting', createdAt: F.serverTimestamp() });
+      await F.set(F.ref(db, `${ROOMS}/${code}/state`), { status: 'waiting', mode, createdAt: F.serverTimestamp() });
       enter(code, uid);
       return code;
     } catch (e) {
@@ -87,7 +89,7 @@ export async function createExam(adminName) {
 
 // ---------- 응시자: 시험 코드와 이름으로 들어가기 ----------
 // level: '2' 또는 '3' (응시자가 고른 급수)
-// pickIds(level): 이 사람에게 낼 문제 10개 번호를 고르는 함수(처음 들어올 때 한 번만 쓴다)
+// pickIds(level, mode): 이 사람에게 낼 문제 번호를 고르는 함수(처음 들어올 때 한 번만 쓴다)
 export async function joinExam(rawCode, rawName, level, pickIds) {
   need();
   const code = normalizeCode(rawCode);
@@ -109,7 +111,8 @@ export async function joinExam(rawCode, rawName, level, pickIds) {
       const mine = await F.get(F.ref(db, `${base}/members/${uid}`));
       const v = mine.val() || {};
       if (!Array.isArray(v.ids) || !v.level) {
-        await F.update(F.ref(db, `${base}/members/${uid}`), { level, ids: pickIds(level), joinedAt: F.serverTimestamp() });
+        const st = (await F.get(F.ref(db, `${base}/state`))).val() || {};   // 이제 이 시험 사람이라 읽을 수 있다
+        await F.update(F.ref(db, `${base}/members/${uid}`), { level, ids: pickIds(level, st.mode === 'full' ? 'full' : 'short'), joinedAt: F.serverTimestamp() });
       } else {
         myLevel = String(v.level);
       }
@@ -184,7 +187,7 @@ export async function finishExam(score) {
 // ---------- 감독관: 시작 · 종료 ----------
 export async function startExam(durationMin) {
   const r = needRoom('state');
-  try { await F.set(F.ref(db, `${r.path}/state`), { status: 'running', startAt: F.serverTimestamp(), durationMin: durationMin | 0 }); }
+  try { await F.update(F.ref(db, `${r.path}/state`), { status: 'running', startAt: F.serverTimestamp(), durationMin: durationMin | 0 }); }
   catch (e) { throw fail(e, 'state'); }
 }
 
@@ -256,7 +259,7 @@ function buildView() {
     .map(([id, m]) => ({
       uid: id,
       name: (m && typeof m.name === 'string') ? m.name : '?',
-      ids: Array.isArray(m && m.ids) ? m.ids.filter((x) => typeof x === 'string').slice(0, 5) : [],
+      ids: Array.isArray(m && m.ids) ? m.ids.filter((x) => typeof x === 'string').slice(0, 10) : [],
       answers: (m && m.answers && typeof m.answers === 'object') ? m.answers : {},
       results: (m && m.results && typeof m.results === 'object') ? m.results : {},
       score: m && Number.isFinite(m.score) ? m.score : null,
@@ -271,7 +274,8 @@ function buildView() {
   const state = {
     status: ['waiting', 'running', 'ended'].includes(st.status) ? st.status : 'waiting',
     startAt: Number.isFinite(st.startAt) ? st.startAt : null,
-    durationMin: Number.isFinite(st.durationMin) && st.durationMin > 0 ? st.durationMin : 25,
+    mode: st.mode === 'full' ? 'full' : 'short',
+    durationMin: Number.isFinite(st.durationMin) && st.durationMin > 0 ? st.durationMin : (st.mode === 'full' ? 50 : 25),
     endedAt: Number.isFinite(st.endedAt) ? st.endedAt : null,
   };
   state.endAt = state.startAt ? state.startAt + state.durationMin * 60000 : null;

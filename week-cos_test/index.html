@@ -173,8 +173,9 @@
   <span id="top-role" class="chip" hidden data-i18n="role.admin">감독관</span>
   <span id="top-code" class="chip" hidden></span>
   <span id="top-level" class="chip" hidden></span>
+  <span id="top-mode" class="chip" hidden></span>
   <span class="spacer"></span>
-  <div id="timer" class="timer" hidden><span class="label" data-i18n="exam.left">남은 시간</span><span id="clock" class="clock">25:00</span></div>
+  <div id="timer" class="timer" hidden><span class="label" data-i18n="exam.left">남은 시간</span><span id="clock" class="clock"></span></div>
   <span id="conn" class="conn"><span class="dot"></span><span id="conn-text">접속 준비 중…</span></span>
   <button id="lang" class="lang" type="button" data-i18n="lang.switch">English</button>
 </header>
@@ -201,7 +202,6 @@
               <button id="join" class="btn main" type="submit" data-i18n="lobby.enter">입장하기</button>
             </div>
             <p class="hint" data-i18n="lobby.privacy"></p>
-            <p class="hint"><a id="to-admin" href="./?admin" target="_blank" rel="noopener" data-i18n="lobby.admin.open">감독관이세요? 감독관 화면 열기</a></p>
           </form>
         </div>
         <div class="card">
@@ -217,9 +217,16 @@
       <div class="card" id="admin-card">
         <h2 data-i18n="lobby.admin.title">감독관</h2>
         <p class="hint" data-i18n="lobby.admin.only" style="margin:0 0 10px"></p>
-        <form id="admin-form" autocomplete="off" class="row">
-          <div class="grow"><label for="admin-name" data-i18n="lobby.admin.name">감독관 이름</label><input type="text" id="admin-name" maxlength="10" value="감독관"></div>
-          <button id="create" class="btn soft" type="submit" data-i18n="lobby.admin.create">새 시험 만들기</button>
+        <form id="admin-form" autocomplete="off">
+          <label data-i18n="mode.title">시험 방식</label>
+          <div class="levels" role="radiogroup">
+            <label class="level-opt"><input type="radio" name="mode" value="short" checked><span><b data-i18n="mode.short">25분 · 5문제</b><small data-i18n="mode.short.desc"></small></span></label>
+            <label class="level-opt"><input type="radio" name="mode" value="full"><span><b data-i18n="mode.full">50분 · 10문제</b><small data-i18n="mode.full.desc"></small></span></label>
+          </div>
+          <div class="row">
+            <div class="grow"><label for="admin-name" data-i18n="lobby.admin.name">감독관 이름</label><input type="text" id="admin-name" maxlength="10" value="감독관"></div>
+            <button id="create" class="btn main" type="submit" data-i18n="lobby.admin.create">새 시험 만들기</button>
+          </div>
         </form>
         <p class="hint" data-i18n="lobby.admin.note"></p>
         <p class="hint"><a id="to-student" href="./" data-i18n="lobby.student.open">응시자 화면으로 가기</a></p>
@@ -231,6 +238,7 @@
   <section id="wait" class="card" hidden>
     <h1 data-i18n="wait.title">시험 시작을 기다리는 중</h1>
     <p id="wait-hello"></p>
+    <p id="wait-mode" style="font-weight:700"></p>
     <p data-i18n="wait.body"></p>
     <ul class="rules">
       <li data-i18n="lobby.rules.1"></li>
@@ -284,6 +292,7 @@
           <div class="hint"><span data-i18n="admin.studentlink">학생에게 줄 주소</span>: <a id="student-link" target="_blank" rel="noopener"></a></div>
         </div>
         <span id="admin-status" class="status-pill"></span>
+        <span id="admin-mode" class="status-pill"></span>
         <span class="spacer"></span>
         <button id="admin-start" class="btn ok" type="button"></button>
         <button id="admin-end" class="btn danger" type="button" data-i18n="admin.end">시험 끝내기</button>
@@ -323,9 +332,12 @@ import { runCases, grade, warmUp, setRunnerStatus, allCases } from './runner.js'
 import { t, getLang, setLang, applyStatic, errorText, runErrorText } from './i18n.js';
 
 // ---------- 시험 규칙 ----------
-const DURATION_MIN = 25;                                 // 시험 시간 25분
-const PICK = { '빈칸': 2, '수정': 1, '작성': 2 };          // 5문제 = 빈칸 2 · 수정 1 · 작성 2
-const POINTS = 200;                                      // 문제마다 200점 → 1000점 만점
+// 감독관이 시험을 만들 때 둘 중 하나를 고른다. 1000점 만점을 문제 수로 나눈다.
+const MODES = {
+  short: { min: 25, pick: { '빈칸': 2, '수정': 1, '작성': 2 } },   // 25분 · 5문제 (문제마다 200점)
+  full:  { min: 50, pick: { '빈칸': 3, '수정': 3, '작성': 4 } },   // 50분 · 10문제 (문제마다 100점)
+};
+const pointsFor = (ids) => Math.round(1000 / Math.max(1, ids.length));
 const PASS = 600;                                        // 합격 기준(참고)
 const SAVE_DELAY = 1200;                                 // 고친 뒤 1.2초 지나면 서버에 저장
 const SNAPSHOT_EVERY = 60000;                            // 바뀐 코드가 있으면 1분마다 풀이 기록
@@ -359,8 +371,9 @@ async function loadModels(level) {
 function problemOf(pid) { return (bank['2'] && bank['2'][pid]) || (bank['3'] && bank['3'][pid]) || null; }
 function levelOfPid(pid) { return String(pid).startsWith('3') ? '3' : '2'; }
 
-// 급수마다 빈칸 2 · 수정 1 · 작성 2 를 무작위로
-function pickIds(level) {
+// 급수 문제 120개에서 시험 방식대로(5문제: 빈칸 2·수정 1·작성 2 / 10문제: 빈칸 3·수정 3·작성 4) 무작위로
+function pickIds(level, mode) {
+  const PICK = (MODES[mode] || MODES.short).pick;
   const list = Object.values(bank[level]);
   const out = [];
   for (const type of ['빈칸', '수정', '작성']) {
@@ -443,6 +456,7 @@ function toLobby(code) {
   // 학생 주소에는 응시자 입장만, 감독관 주소에는 시험 만들기만
   document.querySelector('.lobby > div:first-child').hidden = ROLE === 'admin';
   $('admin-card').hidden = ROLE !== 'admin';
+  $('top-mode').hidden = true;
   document.querySelector('.lobby').style.gridTemplateColumns = '1fr';
   $('top-code').hidden = true; $('top-level').hidden = true; $('timer').hidden = true;
   if (code) $('code-input').value = code;
@@ -496,7 +510,8 @@ $('admin-form').onsubmit = async (ev) => {
   $('create').disabled = true;
   try {
     opening++;
-    const code = await createExam($('admin-name').value);
+    const mode = (document.querySelector('input[name=mode]:checked') || {}).value || 'short';
+    const code = await createExam($('admin-name').value, mode);
     clearError();
     await entered({ code, isAdmin: true, name: $('admin-name').value });
   } catch (e) { showError(e); }
@@ -524,6 +539,11 @@ function redraw() {
   if (session) $('top-level').textContent = t('level.' + session.level);
   if (inCode) $('top-code').textContent = `${t('exam.code')} ${inCode}`;
   if (mode === 'lobby') return;
+  if (view && view.code === inCode && view.ready) {
+    const m = view.state.mode;
+    $('top-mode').textContent = t('mode.' + m); $('top-mode').hidden = false;
+    $('wait-mode').textContent = t('wait.mode', { mode: t('mode.' + m), desc: t('mode.' + m + '.desc') });
+  }
   if (!view || view.code !== inCode || !view.ready) return;
   if (view.isAdmin) drawAdmin();
   else drawTaker();
@@ -542,7 +562,7 @@ setInterval(() => {
   } else if (phase === 'ended') {
     $('timer').hidden = false; $('clock').textContent = '00:00'; $('timer').classList.add('low');
   } else {
-    $('timer').hidden = false; $('clock').textContent = clock((s.durationMin || DURATION_MIN) * 60000); $('timer').classList.remove('low');
+    $('timer').hidden = false; $('clock').textContent = clock(s.durationMin * 60000); $('timer').classList.remove('low');
   }
   // 시간이 다 되면 화면을 바꾼다
   if (!view.isAdmin && session && phase === 'ended' && !session.finalizing && view.me && !view.me.finishedAt) drawTaker();
@@ -743,6 +763,7 @@ async function finalize(reason) {
   const me = view.me;
   const ids = session.ids || me.ids;
   let score = 0;
+  const POINTS = pointsFor(ids);
   for (const pid of ids) {
     const p = problemOf(pid);
     const code = session.codes[pid] ?? (typeof me.answers[pid] === 'string' ? me.answers[pid] : '');
@@ -822,8 +843,9 @@ function drawAdmin() {
   const pill = $('admin-status');
   pill.className = 'status-pill ' + phase;
   pill.textContent = t('admin.status.' + phase);
-  const min = testMin || DURATION_MIN;
+  const min = testMin || MODES[s.mode].min;
   $('admin-start').textContent = t('admin.start', { min });
+  const am = $('admin-mode'); am.textContent = `${t('mode.' + s.mode)} · ${t('mode.' + s.mode + '.desc')}`;
   $('admin-start').disabled = phase !== 'waiting';
   $('admin-end').disabled = phase !== 'running';
   $('admin-count').textContent = t('admin.takers', { n: view.members.length });
@@ -875,7 +897,7 @@ function adminTick(phase) {
 
 $('admin-copy').onclick = async () => { try { await navigator.clipboard.writeText(view.code); notice(t('admin.copied')); setTimeout(() => notice(''), 1500); } catch (e) {} };
 $('admin-start').onclick = async () => {
-  const min = testMin || DURATION_MIN;
+  const min = testMin || MODES[view.state.mode].min;
   if (!confirm(t('admin.start.confirm', { min }))) return;
   try { await startExam(min); autoGraded = false; autoEnding = false; clearError(); } catch (e) { showError(e); }
 };
@@ -895,6 +917,7 @@ async function gradeAll(auto) {
   let done = 0;
   for (const m of members) {
     const per = {}; let score = 0;
+    const POINTS = pointsFor(m.ids);
     for (const pid of m.ids) {
       const p = problemOf(pid);
       const code = typeof m.answers[pid] === 'string' ? m.answers[pid] : '';
@@ -913,7 +936,8 @@ async function gradeAll(auto) {
 
 // CSV
 $('admin-csv').onclick = () => {
-  const rows = [['name', 'level', 'score(admin)', 'score(student)', 'result', 'submitted', 'q1', 'q2', 'q3', 'q4', 'q5']];
+  const n = Math.max(0, ...view.members.map((m) => m.ids.length));
+  const rows = [['name', 'level', 'score(admin)', 'score(student)', 'result', 'submitted', ...Array.from({ length: n }, (_, i) => 'q' + (i + 1))]];
   for (const m of view.members) {
     const g = adminGrades[m.uid];
     rows.push([m.name, m.level || '', g ? g.score : '', m.score ?? '', g ? (g.score >= PASS ? 'PASS' : 'FAIL') : '', m.finishedAt ? new Date(m.finishedAt).toISOString() : '',
